@@ -370,10 +370,15 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 #home .meta{font-size:12px;color:var(--mut,#9a8f93)}
 #modal.over{z-index:100}
 #pname{font-size:13px;color:var(--ink);opacity:.8;margin-left:6px}
+.ginp{display:block;width:100%;box-sizing:border-box;background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 11px;font:inherit;margin:0 0 8px}
+.gchat{height:300px;overflow-y:auto;background:#0a0709;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.gmsg{background:#1a1116;border-radius:8px;padding:6px 9px;max-width:85%;align-self:flex-start;font-size:14px}.gmsg.mine{align-self:flex-end;background:#2a1520}
+.gmsg b{display:block;font-size:12px;color:var(--gold)}.gmsg span{word-break:break-word}.gmsg small{display:block;font-size:10px;opacity:.5;text-align:right}
+.gsend{display:flex;gap:6px}.gsend .ginp{margin:0}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="camp">Campagne</button><button data-v="heros">Héros</button><button data-v="codex">Codex</button><button data-v="invent">Inventaire</button><button data-v="inv">Invocation</button><button data-v="daily">Chaque jour<span class="dot" id="ddot"></span></button><button data-v="tower">Tour</button><button data-v="ach">Succès<span class="dot" id="adot"></span></button><button id="music">Musique</button><button id="mute">Son : activé</button></nav>
+<nav id="nav"><button data-v="camp">Campagne</button><button data-v="heros">Héros</button><button data-v="codex">Codex</button><button data-v="invent">Inventaire</button><button data-v="inv">Invocation</button><button data-v="daily">Chaque jour<span class="dot" id="ddot"></span></button><button data-v="tower">Tour</button><button data-v="ach">Succès<span class="dot" id="adot"></span></button><button data-v="guild">Guilde</button><button id="music">Musique</button><button id="mute">Son : activé</button></nav>
 <main id="view"></main>
 <footer><span class="muted small">Prototype jouable. La progression est gardée dans ce navigateur.</span><span class="fbtns"><button id="fs">Plein écran</button><button id="reset">Recommencer la partie</button></span></footer>
 <div class="modal hide" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -743,7 +748,7 @@ const give=r=>{for(const k in r)S[k]=(S[k]||0)+r[k]};
 function daily(){const t=today();if(S.day===t)return;const y=yday();
  S.login.streak=S.login.last===y?S.login.streak%7+1:1;S.login.last=t;S.login.claimed=false;
  S.day=t;S.keys=5;S.tix=5;S.ckeys=3;if(!S.clan||S.clan.week!==wk())S.clan={week:wk(),dmg:0,got:[],best:0};S.dstat={};const pool=[...QP].sort(()=>Math.random()-.5).slice(0,3);S.q=pool.map(q=>({id:q.id,c:0}));S.qall=0;save()}
-function track(k,n){S.dstat[k]=(S.dstat[k]||0)+(n||1);S.life=S.life||{};S.life[k]=(S.life[k]||0)+(n||1);save();dotUpd()}
+function track(k,n){S.dstat[k]=(S.dstat[k]||0)+(n||1);S.life=S.life||{};S.life[k]=(S.life[k]||0)+(n||1);try{gpAdd(k,n)}catch(e){}save();dotUpd()}
 function claimable(){return !S.login.claimed||S.q.some(q=>!q.c&&(S.dstat[q.id]||0)>=QP.find(x=>x.id===q.id).g)||(!S.qall&&S.q.length&&S.q.every(q=>q.c))}
 function dotUpd(){const d=document.getElementById('ddot');if(d)d.classList.toggle('on',claimable());const a=document.getElementById('adot');if(a&&ACH)a.classList.toggle('on',ACH.some(x=>(S.ach||{})[x[0]]===1))}
 var ACH=null;
@@ -851,7 +856,7 @@ function vAch(){setBg('img/bg1.jpg');S.ach=S.ach||{};const done=ACH.filter(a=>S.
  <div style="min-width:220px"><div class="sbar"><span>${done}/${ACH.length}</span><div class="tr"><i style="width:${done/ACH.length*100}%;background:var(--gold)"></i></div><b>${Math.round(done/ACH.length*100)} %</b></div></div></div>
  <h3 class="sect" style="margin-top:14px">Titre</h3><div class="pills"><button data-ptitle="" class="${!S.title?'on':''}">Aucun</button>${tl.map(a=>`<button data-ptitle="${a[0]}" class="${S.title===a[0]?'on':''}">${a[5]}</button>`).join('')}${tl.length?'':'<span class="small muted" style="align-self:center">Récupère un succès qui donne un titre pour le débloquer.</span>'}</div>
  <div class="achg">${ACH.map(a=>{const st=S.ach[a[0]]||0,[c,m]=a[3](),p=Math.min(1,c/m);return `<div class="ach ${st===1?'done':''} ${st===2?'got':''}"><h4>${a[1]}</h4><p class="small muted">${a[2]}</p>${a[5]?`<span class="tl">Titre : ${a[5]}</span>`:''}<div class="xp" style="margin:4px 0"><i style="width:${p*100}%;${st?'background:var(--gold)':''}"></i></div><div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${fmt(Math.min(c,m))} / ${fmt(m)} · ${rwTxt(a[4])}</span><button class="mini-b" data-achc="${a[0]}" ${st!==1?'disabled':''}>${st===2?'Récupéré':st===1?'Récupérer':'En cours'}</button></div></div>`}).join('')}</div>`}
-function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v;musicMood(v);({camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
+function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v;musicMood(v);({camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
 const hc=(h,extra='')=>{const b=H[h.id];return `<button class="hc ${extra}" data-uid="${h.uid}" style="border-color:${RAR[b.rar].c}">${S.team.includes(h.uid)?'<span class="tag">Équipe</span>':''}<span class="pw">${portrait(b.look,b.aff)}</span><div class="hn">${b.n}</div><div class="hm"><span class="aff" style="color:${AFF[b.aff].c}">${AFF[b.aff].n}</span> · Niv. ${h.lvl}${h.ev?` · Éveil ${h.ev}`:''}</div></button>`};
 function vCamp(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);const cur=STG[Math.min(S.prog,STG.length-1)];if(!dOpen(S.diff))S.diff=0;const D=DIF[S.diff],P=pg(S.diff);setBg(`img/bg${cur.ch+1}.jpg`);
  $('#view').innerHTML=`<div class="banner bleed"><img class="scene" src="img/bg${cur.ch+1}.jpg" alt=""><div class="cap"><h2>${CH[cur.ch].n}</h2><p>${CH[cur.ch].d}</p></div></div>
@@ -1374,14 +1379,14 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
    {const e=2+Math.floor(c.f/6);S.ess+=e;lines.push(`${e} essences d’ascension`)}
    if(c.f>S.dfloor[c.fam]){S.dfloor[c.fam]=c.f;lines.push(`Étage ${c.f+1} débloqué dans l’aile ${FAMS_N[c.fam]}`)}
    btns=`${c.f<20&&S.keys>0?`<button class="prim" data-dun="${c.fam}|${c.f+1}">Étage suivant (1 clé)</button>`:''}<button data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Rejouer (1 clé)</button><button data-go="daily">Chaque jour</button>`}
-  else if(c.kind==='tower'){const first=c.f>(S.tower||0);giveXp(60+25*c.f,lines);
+  else if(c.kind==='tower'){track('tower');const first=c.f>(S.tower||0);giveXp(60+25*c.f,lines);
    if(first){S.tower=c.f;const r=trew(c.f);if(r.om)S.om+=r.om;if(r.te)S.te+=r.te;if(r.sa)S.sa+=r.sa;if(r.ess)S.ess+=r.ess;lines.push(trTxt(r));
     if(r.relic){const it=genItem(10+c.f/2,null,1);it.n=['Couronne des Damnés','Lame du Dixième Cercle','Suaire de la Tour','Cœur du Sommet'][(c.f/10-1)%4];it.rar='l';it.st=Object.fromEntries(Object.entries(it.st).map(([k,v])=>[k,Math.round(v*1.3)]));it.sub=genSub('l',it.lv);S.inv.push(it);lines.push(itLine(it))}
     if(r.hero){const own=new Set(S.heroes.map(h=>h.id)),pool=POOL.l.filter(id=>!own.has(id)),id=rnd(pool.length?pool:POOL.l);let nm;if(pool.length){addHero(id).asc=0;nm=`${H[id].n} rejoint vos rangs`}else{const x=pull('l','sa');nm=`${H[x.h.id].n} (${x.note})`}lines.push(`<b style="color:${RAR.l.c}">${nm}</b>`)}
     if(c.f===50){head='Le sommet';extra='<p>Vous avez vaincu la Tour des Damnés. Peu de héros de Morvane peuvent en dire autant.</p>'}}
    else{S.om+=100;lines.push('100 ombres')}
    towerSel=Math.min(50,c.f+1);btns=`${c.f<50?`<button class="prim" data-tower="${c.f+1}">Étage suivant</button>`:''}<button data-go="tower">La Tour</button>`}
-  else if(c.kind==='clan'){const bo=b.units.find(x=>x.anc),dmg=Math.round(bo.maxhp-bo.hp);head=b.units.some(u=>u.side==='a'&&u.hp>0)?'Le boss recule':'Équipe tombée';
+  else if(c.kind==='clan'){track('clan');const bo=b.units.find(x=>x.anc),dmg=Math.round(bo.maxhp-bo.hp);head=b.units.some(u=>u.side==='a'&&u.hp>0)?'Le boss recule':'Équipe tombée';
    S.clan.dmg+=dmg;S.clan.best=Math.max(S.clan.best||0,dmg);const om=Math.min(2000,150+Math.round(dmg/150)),es=Math.min(8,1+Math.floor(dmg/40000));S.om+=om;S.ess+=es;
    lines.push(`<b>${fmt(dmg)}</b> dégâts infligés`,`Total de la semaine : ${fmt(S.clan.dmg)}`,`${fmt(om)} ombres`,`${es} essences d’ascension`);const nx=CTI.find(t=>S.clan.dmg<t.d);if(nx)lines.push(`Prochain coffre à ${fmt(nx.d)}`);
    btns=`<button class="prim" data-go="daily">Récupérer les coffres</button>`}
@@ -1543,6 +1548,74 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.svimp){const ok=impCode($('#svin').value);const m=$('#svmsg');if(ok){m.textContent='Importé, rechargement…';m.style.color='var(--verd)';setTimeout(()=>location.reload(),600)}else{m.textContent='Code invalide.';m.style.color='var(--blood)'}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hname')leaveHome()});
 document.addEventListener('input',e=>{if(e.target.id==='rq'){rosterQ=e.target.value;const pos=e.target.selectionStart;vHeros();const n=document.getElementById('rq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}});
+/* ---------- guildes (Supabase) ---------- */
+const SB_URL='',SB_KEY='';// à remplir : Project URL et clé publishable (anon) de Supabase
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GP={win:1,boss:3,dun:2,arena:2,clan:3,tower:2},GQT=[{p:60,r:{om:600}},{p:180,r:{te:2}},{p:400,r:{sa:1}}],GIFT=150;
+const G={st:'idle',err:'',list:null,me:null,guild:null,members:[],chat:[],gifts:[],sentToday:0,tab:'chat',busy:false};
+function sbImpl(){let sb=null,uid=null,subs=[];
+ const load=()=>new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>ko(new Error('script'));document.head.appendChild(s)});
+ const chk=r=>{if(r.error)throw r.error;return r.data};
+ return {
+  async init(){if(!SB_URL||!SB_KEY)throw new Error('config');await load();sb=window.supabase.createClient(SB_URL,SB_KEY);let {data}=await sb.auth.getSession();if(!data.session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;data=r.data}uid=(data.session||data).user.id;return uid},
+  uid:()=>uid,
+  async me(){return chk(await sb.from('members').select('*').eq('user_id',uid).maybeSingle())},
+  async list(){return chk(await sb.from('guilds').select('id,name,motto,created_at,members(count)').order('created_at',{ascending:false}).limit(50)).map(g=>({...g,n:(g.members&&g.members[0]&&g.members[0].count)||0}))},
+  async guild(id){return chk(await sb.from('guilds').select('*').eq('id',id).single())},
+  async members(id){return chk(await sb.from('members').select('*').eq('guild_id',id).order('pts',{ascending:false}))},
+  async chat(id){return chk(await sb.from('chat').select('*').eq('guild_id',id).order('id',{ascending:false}).limit(60)).reverse()},
+  async gifts(){return chk(await sb.from('gifts').select('*').eq('to_user',uid).eq('claimed',false))},
+  async sentToday(){return chk(await sb.from('gifts').select('id,to_user').eq('from_user',uid).eq('day',new Date().toISOString().slice(0,10)))},
+  async create(name,motto,row){const g=chk(await sb.from('guilds').insert({name,motto}).select().single());try{await this.join(g.id,row)}catch(e){await sb.from('guilds').delete().eq('id',g.id);throw e}return g},
+  async join(gid,row){return chk(await sb.from('members').insert({guild_id:gid,...row}).select().single())},
+  async leave(){return chk(await sb.from('members').delete().eq('user_id',uid))},
+  async kick(u){return chk(await sb.from('members').delete().eq('user_id',u))},
+  async transfer(gid,u){return chk(await sb.from('guilds').update({owner:u}).eq('id',gid))},
+  async delGuild(gid){return chk(await sb.from('guilds').delete().eq('id',gid))},
+  async push(row){return chk(await sb.from('members').update(row).eq('user_id',uid))},
+  async send(gid,nick,body){return chk(await sb.from('chat').insert({guild_id:gid,nick,body}))},
+  async gift(gid,nick,to){return chk(await sb.from('gifts').insert({guild_id:gid,from_nick:nick,to_user:to}))},
+  async claim(id){return chk(await sb.from('gifts').update({claimed:true}).eq('id',id).eq('claimed',false).select())},
+  watch(gid,h){subs.forEach(c=>sb.removeChannel(c));subs=[];if(!gid)return;
+   subs.push(sb.channel('g-'+gid).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat',filter:'guild_id=eq.'+gid},p=>h.chat(p.new)).on('postgres_changes',{event:'*',schema:'public',table:'members',filter:'guild_id=eq.'+gid},()=>h.members()).on('postgres_changes',{event:'INSERT',schema:'public',table:'gifts',filter:'to_user=eq.'+uid},()=>h.gifts()).subscribe())}}}
+const NET=window.__NET_MOCK||sbImpl();
+const gRow=()=>{const tm=S.heroes.filter(h=>S.team.includes(h.uid));const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);return {nick:(S.name||'Commandant').slice(0,18),title:a?a[5]:'',lvl:Math.max(1,...S.heroes.map(h=>h.lvl)),pow:tm.reduce((s,h)=>s+power(h),0),week:wk(),pts:(S.gp&&S.gp.week===wk())?S.gp.pts:0}};
+function gpAdd(k,n){if(!GP[k])return;if(!S.gp||S.gp.week!==wk())S.gp={week:wk(),pts:0};S.gp.pts+=GP[k]*(n||1);gPushSoon()}
+let gPushT=null;function gPushSoon(){if(G.st!=='in')return;clearTimeout(gPushT);gPushT=setTimeout(()=>{NET.push({...gRow(),seen_at:new Date().toISOString()}).catch(()=>{})},4000)}
+async function gRefresh(){const id=G.me&&G.me.guild_id;if(!id)return;const [g,m,c,f,s]=await Promise.all([NET.guild(id),NET.members(id),NET.chat(id),NET.gifts(),NET.sentToday()]);Object.assign(G,{guild:g,members:m,chat:c,gifts:f,sent:s})}
+async function gStart(){if(G.st==='loading')return;G.st='loading';G.err='';try{await NET.init();G.me=await NET.me();if(G.me){G.st='in';await gRefresh();NET.watch(G.me.guild_id,{chat:m=>{if(!G.chat.some(x=>x.id===m.id))G.chat.push(m);G.chat=G.chat.slice(-80);if(view==='guild')gChatDraw()},members:async()=>{G.members=await NET.members(G.me.guild_id);G.me=G.members.find(x=>x.user_id===NET.uid())||null;if(!G.me){G.st='out';NET.watch(null)}if(view==='guild')vGuild()},gifts:async()=>{G.gifts=await NET.gifts();if(view==='guild')vGuild()}});gPushSoon()}else{G.st='out';G.list=await NET.list()}}catch(e){G.st='off';G.err=(e&&e.message)||String(e)}if(view==='guild')vGuild()}
+const gWeekPts=()=>G.members.filter(m=>m.week===wk()).reduce((a,m)=>a+m.pts,0);
+function gChatDraw(){const box=document.getElementById('gchat');if(!box)return;const me=NET.uid();box.innerHTML=G.chat.length?G.chat.map(m=>`<div class="gmsg ${m.user_id===me?'mine':''}"><b>${esc(m.nick)}</b><span>${esc(m.body)}</span><small>${new Date(m.created_at).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="muted small">Aucun message. Dis bonjour à ta guilde.</p>';box.scrollTop=box.scrollHeight}
+function vGuild(){setBg('img/bg1.jpg');const V=$('#view');
+ if(G.st==='idle'){gStart();}
+ if(G.st==='idle'||G.st==='loading'){V.innerHTML='<h2>Guilde</h2><p class="lore">Connexion à Morvane…</p>';return}
+ if(G.st==='off'){V.innerHTML=`<h2>Guilde</h2><section class="panel"><p>${G.err==='config'?'Le multijoueur n’est pas encore branché sur un serveur.':'Impossible de joindre le serveur des guildes.'}</p><p class="muted small">${G.err==='config'?'Il sera actif dès que le serveur Supabase sera configuré.':'Les guildes fonctionnent sur la version en ligne du jeu. Vérifie ta connexion puis réessaie.'}</p><button data-gretry="1">Réessayer</button></section>`;return}
+ if(G.st==='out'){const L=G.list||[];V.innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Guildes</h2><p class="lore" style="margin:6px 0 0">Rejoins d’autres commandants : un chat, des cadeaux chaque jour et une quête de guilde chaque semaine.</p></div></div>
+  ${S.name?'':'<p class="small" style="color:var(--gold)">Choisis d’abord ton nom de commandant dans le Menu.</p>'}
+  <div class="dgrid"><section class="panel"><h3>Fonder une guilde</h3><input id="gname" maxlength="24" placeholder="Nom (3 à 24 lettres)" class="ginp"><input id="gmotto" maxlength="80" placeholder="Devise (facultatif)" class="ginp"><button class="prim" data-gcreate="1" ${S.name?'':'disabled'}>Fonder</button><p class="small" id="gerr" style="color:var(--blood)"></p></section>
+  <section class="panel"><h3>Rejoindre</h3>${L.length?L.map(g=>`<div class="opp"><div><b>${esc(g.name)}</b> <span class="muted small">${g.n}/20</span><br><span class="muted small">${esc(g.motto)}</span></div><button data-gjoin="${esc(g.id)}" ${g.n>=20||!S.name?'disabled':''}>Rejoindre</button></div>`).join(''):'<p class="muted small">Aucune guilde pour l’instant. Fonde la première.</p>'}<div class="row-btn"><button data-glist="1">Actualiser</button></div></section></div>`;return}
+ const g=G.guild||{},me=NET.uid(),chief=g.owner===me,wp=gWeekPts(),sent=(G.sent||[]),left=3-sent.length;S.gq=S.gq&&S.gq.week===wk()?S.gq:{week:wk(),got:[]};
+ V.innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">${esc(g.name)}</h2><p class="lore" style="margin:6px 0 0">${esc(g.motto)||'Une guilde de Morvane.'} · ${G.members.length}/20 membres</p></div><div><button data-gleave="1" class="mini-b">${G.leaveArm?'Confirmer le départ':'Quitter la guilde'}</button></div></div>
+ <section class="panel" style="margin-top:12px"><h3>Quête de guilde de la semaine</h3><p class="muted small" style="margin:0 0 6px">Chaque victoire rapporte des points à toute la guilde : combat 1, Crypte 2, arène 2, Tour 2, boss 3, boss de clan 3. Tes points cette semaine : <b>${(S.gp&&S.gp.week===wk())?S.gp.pts:0}</b>.</p>
+  <div class="xp"><i style="width:${Math.min(100,wp/GQT[2].p*100)}%;background:var(--gold)"></i></div><div class="row-btn">${GQT.map((t,k)=>`<button data-gq="${k}" ${wp<t.p||S.gq.got.includes(k)?'disabled':''}>${S.gq.got.includes(k)?'Récupéré':`${fmt(Math.min(wp,t.p))}/${t.p} · ${rwTxt(t.r)}`}</button>`).join('')}</div></section>
+ ${G.gifts.length?`<section class="panel" style="margin-top:12px;border-color:var(--gold)"><h3>Cadeaux reçus</h3>${G.gifts.map(f=>`<div class="opp"><div><b>${esc(f.from_nick)}</b> t’envoie ${GIFT} ombres</div><button class="prim" data-gclaim="${f.id}">Récupérer</button></div>`).join('')}</section>`:''}
+ <div class="dgrid" style="margin-top:12px"><section class="panel"><h3>Chat</h3><div id="gchat" class="gchat"></div><div class="gsend"><input id="gmsg" maxlength="300" placeholder="Écris à ta guilde…" class="ginp"><button class="prim" data-gsend="1">Envoyer</button></div><p class="small muted" style="margin:4px 0 0">Sois respectueux. Le chef peut exclure un membre.</p></section>
+ <section class="panel"><h3>Membres</h3><p class="muted small" style="margin:0 0 6px">Cadeaux restants aujourd’hui : ${left}/3 (${GIFT} ombres chacun, offerts par Morvane).</p>${G.members.map(m=>`<div class="opp"><div><b>${esc(m.nick)}</b>${m.user_id===g.owner?' <span class="tl">Chef</span>':''}${m.title?` <span class="muted small">${esc(m.title)}</span>`:''}<br><span class="muted small">Niv. ${m.lvl} · puissance ${fmt(m.pow)} · ${m.week===wk()?m.pts:0} pts</span></div><div class="row-btn">${m.user_id!==me?`<button data-ggift="${esc(m.user_id)}" ${left<1||sent.some(x=>x.to_user===m.user_id)?'disabled':''}>Cadeau</button>${chief?`<button data-gkick="${esc(m.user_id)}" class="mini-b">Exclure</button>`:''}`:''}</div></div>`).join('')}</section></div>`;
+ gChatDraw()}
+async function gAct(fn,okMsg){if(G.busy)return;G.busy=true;try{await fn();if(okMsg)toast(okMsg)}catch(e){const m=(e&&e.message)||'Erreur';toast(/duplicate|unique/i.test(m)?'Ce nom est déjà pris.':/row-level/i.test(m)?'Action refusée.':m)}G.busy=false;if(view==='guild')vGuild()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||view!=='guild')return;const d=t.dataset;
+ if(d.gretry){G.st='idle';vGuild()}
+ if(d.glist)gAct(async()=>{G.list=await NET.list()});
+ if(d.gcreate){const n=$('#gname').value.trim(),m=$('#gmotto').value.trim();if(n.length<3){$('#gerr').textContent='Le nom doit faire au moins 3 lettres.';return}gAct(async()=>{await NET.create(n,m,gRow());G.st='idle';await gStart()},'Guilde fondée')}
+ if(d.gjoin)gAct(async()=>{await NET.join(d.gjoin,gRow());G.st='idle';await gStart()},'Bienvenue dans la guilde');
+ if(d.gleave){if(!G.leaveArm){G.leaveArm=1;return vGuild()}G.leaveArm=0;gAct(async()=>{const g=G.guild,me=NET.uid(),others=G.members.filter(m=>m.user_id!==me);if(g&&g.owner===me){if(others.length)await NET.transfer(g.id,others[0].user_id);else{await NET.delGuild(g.id)}}await NET.leave().catch(()=>{});NET.watch(null);Object.assign(G,{me:null,guild:null,members:[],chat:[],gifts:[]});G.st='out';G.list=await NET.list()},'Tu as quitté la guilde')}
+ if(d.gsend){const i=$('#gmsg'),v=i.value.trim();if(!v)return;i.value='';gAct(async()=>{await NET.send(G.me.guild_id,(S.name||'Commandant').slice(0,18),v.slice(0,300))})}
+ if(d.ggift)gAct(async()=>{await NET.gift(G.me.guild_id,(S.name||'Commandant').slice(0,18),d.ggift);G.sent=await NET.sentToday()},'Cadeau envoyé');
+ if(d.gclaim)gAct(async()=>{const r=await NET.claim(+d.gclaim);if(r&&r.length){S.om+=GIFT;save();renderRes()}G.gifts=await NET.gifts()},'+'+GIFT+' ombres');
+ if(d.gkick)gAct(async()=>{await NET.kick(d.gkick);G.members=await NET.members(G.me.guild_id)},'Membre exclu');
+ if(d.gq!==undefined){const k=+d.gq,tq=GQT[k];if(gWeekPts()>=tq.p&&!S.gq.got.includes(k)){S.gq.got.push(k);give(tq.r);save();renderRes();toast('Récompense de guilde : '+rwTxt(tq.r));vGuild()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gmsg'){const b=document.querySelector('[data-gsend]');if(b)b.click()}});
+
 go('camp');showHome();
 }
 </script></body></html>
