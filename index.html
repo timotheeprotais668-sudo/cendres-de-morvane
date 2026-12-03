@@ -1549,7 +1549,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hname')leaveHome()});
 document.addEventListener('input',e=>{if(e.target.id==='rq'){rosterQ=e.target.value;const pos=e.target.selectionStart;vHeros();const n=document.getElementById('rq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}});
 /* ---------- guildes (Supabase) ---------- */
-const SB_URL='',SB_KEY='';// à remplir : Project URL et clé publishable (anon) de Supabase
+const SB_URL='https://fhntvgyavcegatblmddi.supabase.co',SB_KEY='sb_publishable_crq_7tI1Hm00zCtW5Zy6PQ_G9RuHrQY';// à remplir : Project URL et clé publishable (anon) de Supabase
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GP={win:1,boss:3,dun:2,arena:2,clan:3,tower:2},GQT=[{p:60,r:{om:600}},{p:180,r:{te:2}},{p:400,r:{sa:1}}],GIFT=150;
 const G={st:'idle',err:'',list:null,me:null,guild:null,members:[],chat:[],gifts:[],sentToday:0,tab:'chat',busy:false};
