@@ -721,9 +721,10 @@ const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+h.ev*2+Math.floor(h.lvl/5)+(
 let S;const KEY='cendres-morvane-v1';
 function fresh(){S={om:400,te:4,sa:1,heroes:[],team:[],inv:[],prog:0,nid:1,tut:0};['tibalt','grisaille','corbeau'].forEach(id=>addHero(id));S.team=S.heroes.map(h=>h.uid)}
 function addHero(id){const h={uid:S.nid++,id,lvl:1,xp:0,ev:0};S.heroes.push(h);return h}
-function save(){try{achCheck()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{achCheck()}catch(e){}if(S)S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.heroes)fresh();
+{const now=Date.now();if(S.last){const h=Math.min(12,(now-S.last)/36e5);if(h>=.25){const p=S.prog||0,o=S.off||{om:0,xp:0,h:0};o.h=Math.min(12,o.h+h);o.om=Math.round(Math.min(12*(40+12*p),o.om+h*(40+12*p)));o.xp=Math.round(Math.min(12*(30+10*p),o.xp+h*(30+10*p)));S.off=o}}S.last=now}
 const FAMS=['suaire','cendre','puits','noyes','carmin','meute','ronces','ossuaire','voile','airain'];
 const FAMC={suaire:'#e3d6bf',cendre:'#e48a4c',puits:'#d4485f',noyes:'#62bdb8',carmin:'#c0506e',meute:'#9cc4e4',ronces:'#7fae5a',ossuaire:'#b9a2d9',voile:'#6f74c9',airain:'#c8955a'};
 const FAMS_N={suaire:'Suaire',cendre:'Cendre',puits:'Puits',noyes:'Noyés',carmin:'Carmin',meute:'Meute',ronces:'Ronces',ossuaire:'Ossuaire',voile:'Voile',airain:'Airain'};
@@ -969,16 +970,17 @@ const hi=t=>t.replace(/(\+?\d+(?:,\d+)? ?%|\+?\d+ tours?|1 PV)/g,'<b class="num"
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg>';
 const rstars=r=>`<span class="rstars" style="--rc:${RAR[r].c}">${STAR.repeat(RAR[r].i+1)}</span>`;
 const skCards=(id)=>{const b=H[id];return `<div class="skgrid"><div class="skc pas"><h4><span class="ab">Passif</span>${PAS[id][0]}</h4><p>${hi(PAS[id][1])}</p></div>${b.sk.map((s,k)=>`<div class="skc"><h4><span class="ab">A${k+1}</span>${s.n}<span class="tag2">${s.cd?`recharge ${s.cd} tours`:s.tg==='ae'?'zone':'attaque de base'}</span></h4><p>${hi(s.d)}</p></div>`).join('')}</div>`};
-let rosterFam='all';
-function vHeros(){const hs=[...S.heroes].sort((a,b)=>RAR[H[b.id].rar].i-RAR[H[a.id].rar].i||b.lvl-a.lvl);if(!selHero||!S.heroes.find(h=>h.uid===selHero))selHero=hs[0].uid;
+let rosterFam='all',rosterSort='rar',rosterQ='';
+function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[...S.heroes].sort(rosterSort==='lvl'?(a,b)=>b.lvl-a.lvl||RAR[H[b.id].rar].i-RAR[H[a.id].rar].i:rosterSort==='pow'?(a,b)=>pw[b.uid]-pw[a.uid]:rosterSort==='name'?(a,b)=>H[a.id].n.localeCompare(H[b.id].n,'fr'):(a,b)=>RAR[H[b.id].rar].i-RAR[H[a.id].rar].i||b.lvl-a.lvl);if(!selHero||!S.heroes.find(h=>h.uid===selHero))selHero=hs[0].uid;
  const h=S.heroes.find(x=>x.uid===selHero),b=H[h.id],st=stats(h),inT=S.team.includes(h.uid),cost=30*h.lvl;setBg(b.look.img);
  const gear=k=>S.inv.find(i=>i.on===h.uid&&i.slot===k);
  const free=slotPick?S.inv.filter(i=>i.slot===slotPick).sort((a,b)=>RAR[b.rar].i-RAR[a.rar].i||b.lv-a.lv):[];
  const all=S.heroes.map(h=>stats(h)),mx=k=>Math.max(...all.map(x=>x[k]));
  const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
- const shown=hs.filter(x=>rosterFam==='all'||H[x.id].fac===rosterFam);
+ const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
  $('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
+  <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
   <div class="rgrid">${shown.map(x=>`<button class="rc ${x.uid===selHero?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="">${S.team.includes(x.uid)?'<i></i>':''}<span>Niv. ${x.lvl}</span></button>`).join('')}</div></div>
  <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
   <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}<span class="fam">${FAC[b.fac]}</span></div></div>
@@ -1020,11 +1022,14 @@ function openCodex(id){const b=H[id],o=S.heroes.find(h=>h.id===id);
   <div class="row-btn" style="margin-top:14px">${o?`<button class="prim" data-uid="${o.uid}" data-closem="1">Voir sa fiche</button>`:`<button class="prim" data-go="inv">Aller au Puits aux âmes</button>`}</div>`;
  $('#modal').classList.remove('hide')}
 let invSlot='all',invSet='all',invSort='rar';
+let recyArm=null;
+const recyList=r=>S.inv.filter(i=>!i.on&&RAR[i.rar].i<=RAR[r].i&&(i.rar==='c'||!i.up));
 function vInvent(){setBg('img/bg3.jpg');let list=S.inv.filter(i=>(invSlot==='all'||i.slot===invSlot)&&(invSet==='all'||i.fam===invSet));
  list.sort(invSort==='rar'?(a,b)=>RAR[b.rar].i-RAR[a.rar].i||b.lv-a.lv:invSort==='up'?(a,b)=>b.up-a.up||RAR[b.rar].i-RAR[a.rar].i:(a,b)=>b.lv-a.lv);
  const freeC=S.inv.filter(i=>!i.on&&i.rar==='c');
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Inventaire</h2><p class="lore" style="margin:6px 0 0">${S.inv.length} objets. Améliorez-les jusqu’à +10, chaque niveau ajoute 12 % de leurs stats.</p></div>
-  ${freeC.length?`<button data-sellc="1">Vendre ${freeC.length>1?`les ${freeC.length} objets communs libres`:'l’objet commun libre'} · ${fmt(freeC.reduce((a,i)=>a+sellV(i),0))} ombres</button>`:''}</div>
+  </div>
+  <section class="panel" style="margin-top:12px"><h3 style="margin:0 0 4px">Recyclage</h3><p class="muted small" style="margin:0 0 8px">Démonte d’un coup les objets libres (non portés) jusqu’à la rareté choisie. Les objets améliorés sont protégés, sauf les communs.</p><div class="row-btn">${['c','r','e'].map(r=>{const l=recyList(r),v=l.reduce((a,i)=>a+sellV(i),0);return `<button data-recy="${r}" ${l.length?'':'disabled'} ${recyArm===r?'class="prim"':''}>${recyArm===r?`Confirmer : ${l.length} objets · ${fmt(v)} ombres`:`${r==='c'?'Communs':r==='r'?'Jusqu’aux rares':'Jusqu’aux épiques'} (${l.length})`}</button>`}).join('')}</div></section>
   <div class="setleg">${FAMS.map(f=>`<div style="--fc:${FAMC[f]}"><b>Set ${FAMS_N[f]}</b><br><span class="small">2 pièces : ${SET[f].t2}<br>3 pièces : ${SET[f].t3}</span></div>`).join('')}</div>
   <div class="pills">${[['all','Tout'],['arme','Armes'],['armure','Armures'],['talisman','Talismans']].map(([k,t])=>`<button data-islot="${k}" class="${invSlot===k?'on':''}">${t}</button>`).join('')}<span style="width:12px"></span>${[['all','Tous les sets'],...FAMS.map(f=>[f,FAMS_N[f]])].map(([k,t])=>`<button data-iset="${k}" class="${invSet===k?'on':''}" ${k!=='all'?`style="color:${FAMC[k]}"`:''}>${t}</button>`).join('')}<span style="width:12px"></span>${[['rar','Par rareté'],['up','Par amélioration'],['lv','Par puissance']].map(([k,t])=>`<button data-isort="${k}" class="${invSort===k?'on':''}">${t}</button>`).join('')}</div>
   ${list.length?`<div class="igrid">${list.map(i=>{const w=i.on?S.heroes.find(x=>x.uid===i.on):null;return `<div class="icard" id="it${i.uid}" style="--rc:${RAR[i.rar].c}">${ITI[i.n]?`<img class="big" src="img/${ITI[i.n]}.jpg" alt="">`:'<div class="noimg">objet</div>'}<div><h4 style="color:${RAR[i.rar].c}">${iname(i)}</h4><p>${RAR[i.rar].n} · ${SLN[i.slot]} · ${setTag(i)}</p><p style="color:var(--ink)">${stTxt(i)}</p><div class="uplv">${Array.from({length:10},(_,k)=>`<i class="${k<i.up?'on':''}"></i>`).join('')}</div><p>${w?`Porté par ${H[w.id].n}`:'Libre'}</p></div>
@@ -1033,12 +1038,16 @@ const stTxt=i=>Object.entries(itemSt(i)).map(([k,v])=>`${STN[k]} +${fmt(v)}`).co
 const sellV=i=>30*(RAR[i.rar].i+1)+12*i.lv+Math.round(upCost(i)*i.up*.3);
 const iname=i=>`${i.n}${i.up?' +'+i.up:''}`;
 const setTag=i=>`<span class="setl" style="color:${FAMC[i.fam]}">Set ${FAMS_N[i.fam]}</span>`;
+const pityBar=k=>{const p=(S.pity||{})[k]||0,P=PITY[k],left=P.n-p;return `<p class="small" style="margin:0 0 4px">${P.r==='l'?'Légendaire':'Épique'} garanti dans <b style="color:${RAR[P.r].c}">${left}</b> invocation${left>1?'s':''}</p><div class="xp" style="margin:0 0 10px"><i style="width:${p/P.n*100}%;background:${RAR[P.r].c}"></i></div>`};
 function vInv(){setBg('img/bg2.jpg');$('#view').innerHTML=`<div class="split"><section class="panel"><h2 style="font-size:28px">Le Puits aux âmes</h2><p class="muted">Brisez un éclat au-dessus du puits pour rappeler un héros de Morvane. Un doublon éveille le héros déjà possédé (+8 % de stats, jusqu’à 5).</p>
  <div class="portal"><div class="well"><img src="img/puits.jpg" alt=""><i class="wglow"></i></div></div>
  <div class="reveal" id="reveal">${lastSum.join('')}</div></section>
- <section><div class="sum"><div class="panel"><h3 style="font-size:20px">${ICO.te.replace('<svg','<svg width="20" height="20"')} Éclat terne</h3><p class="muted small">Commun 55 %, rare 38 %, épique 6,5 %, légendaire 0,5 %. ×10 : au moins un rare.</p><div class="row-btn"><button class="prim" data-sum="te" ${S.te<1?'disabled':''}>Invoquer (${S.te})</button><button class="prim" data-sum="te" data-n="10" ${S.te<10?'disabled':''} title="Au moins un rare garanti">×10</button><button data-buy="te" ${S.om<350?'disabled':''}>Acheter · 350 ombres</button></div></div>
- <div class="panel"><h3 style="font-size:20px">${ICO.sa.replace('<svg','<svg width="20" height="20"')} Éclat sanglant</h3><p class="muted small">Rare 62 %, épique 32 %, légendaire 6 %. ×10 : au moins un épique.</p><div class="row-btn"><button class="prim" data-sum="sa" ${S.sa<1?'disabled':''}>Invoquer (${S.sa})</button><button class="prim" data-sum="sa" data-n="10" ${S.sa<10?'disabled':''} title="Au moins un épique garanti">×10</button><button data-buy="sa" ${S.om<1800?'disabled':''}>Acheter · 1 800 ombres</button></div></div>
- <div class="panel"><h3 style="font-size:18px">Héros de Morvane</h3><p class="muted small" style="margin:0">${Object.keys(H).length} héros dans 4 factions. Vous en possédez ${new Set(S.heroes.map(h=>h.id)).size}.</p><p class="small" style="margin:8px 0 0">${Object.values(FAC).join(' · ')}</p></div></div></section></div>`}
+ <section><div class="sum"><div class="panel"><h3 style="font-size:20px">${ICO.te.replace('<svg','<svg width="20" height="20"')} Éclat terne</h3><p class="muted small">Commun 55 %, rare 38 %, épique 6,5 %, légendaire 0,5 %. ×10 : au moins un rare.</p>${pityBar('te')}<div class="row-btn"><button class="prim" data-sum="te" ${S.te<1?'disabled':''}>Invoquer (${S.te})</button><button class="prim" data-sum="te" data-n="10" ${S.te<10?'disabled':''} title="Au moins un rare garanti">×10</button><button data-buy="te" ${S.om<350?'disabled':''}>Acheter · 350 ombres</button></div></div>
+ <div class="panel"><h3 style="font-size:20px">${ICO.sa.replace('<svg','<svg width="20" height="20"')} Éclat sanglant</h3><p class="muted small">Rare 62 %, épique 32 %, légendaire 6 %. ×10 : au moins un épique.</p>${pityBar('sa')}<div class="row-btn"><button class="prim" data-sum="sa" ${S.sa<1?'disabled':''}>Invoquer (${S.sa})</button><button class="prim" data-sum="sa" data-n="10" ${S.sa<10?'disabled':''} title="Au moins un épique garanti">×10</button><button data-buy="sa" ${S.om<1800?'disabled':''}>Acheter · 1 800 ombres</button></div></div>
+ <div class="panel" style="--fc:${FAMC[featF()]};border-color:var(--fc)"><h3 style="font-size:18px;color:var(--fc)">Famille de la semaine : ${FAC[featF()]}</h3><p class="muted small" style="margin:0">Ses héros ont deux fois plus de chances de sortir, à rareté égale, jusqu’à lundi. Quête de la semaine dans Chaque jour.</p></div>
+ <div class="panel"><h3 style="font-size:18px">Héros de Morvane</h3><p class="muted small" style="margin:0">${Object.keys(H).length} héros dans ${FAMS.length} familles. Vous en possédez ${new Set(S.heroes.map(h=>h.id)).size}.</p><p class="small" style="margin:8px 0 0">${Object.values(FAC).join(' · ')}</p></div></div></section></div>`}
+const FWG=15,FWR={sa:1,om:800};
+function fwPanel(){const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};const n=Math.min(S.fw.n,FWG);return `<section class="panel" style="--fc:${FAMC[f]};border-color:var(--fc)"><h3 style="color:var(--fc)">Quête de la semaine : ${FAC[f]}</h3><p class="muted small" style="margin:0">Gagne ${FWG} combats avec au moins 2 héros ${FAMS_N[f]} dans l’équipe. Ses héros sortent aussi deux fois plus souvent à l’invocation.</p><div class="qst"><div><b>${n} / ${FWG} victoires</b> <span class="muted small">${rwTxt(FWR)}</span></div><div class="xp"><i style="width:${n/FWG*100}%;background:var(--fc)"></i></div><button data-fwc="1" ${n<FWG||S.fw.got?'disabled':''}>${S.fw.got?'Récupéré':'Récupérer'}</button></div></section>`}
 function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=S.login.streak;
  const qs=S.q.map((q,k)=>{const d=QP.find(x=>x.id===q.id),v=Math.min(d.g,S.dstat[q.id]||0);return `<div class="qst"><div><b>${d.n}</b> <span class="muted small">${v}/${d.g} · ${rwTxt(d.r)}</span></div><div class="xp"><i style="width:${v/d.g*100}%"></i></div><button data-claimq="${k}" ${q.c||v<d.g?'disabled':''}>${q.c?'Récupéré':'Récupérer'}</button></div>`}).join('');
  const all=S.q.length&&S.q.every(q=>q.c);
@@ -1054,6 +1063,7 @@ function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=
   <div class="pills">${Array.from({length:maxF},(_,k)=>k+1).slice(-8).map(f=>`<button data-floor="${f}" class="${dunFloor===f?'on':''}">Étage ${f}${f<=S.dfloor[dunFam]?' ✓':''}</button>`).join('')}</div>
   <p class="small" style="margin:4px 0 10px">Étage ${dunFloor} : ennemis niv. ${flvl(dunFloor)}${dunFloor%5===0?', boss de garde':''}. Set ${SET[dunFam].t2} (2 pièces), ${SET[dunFam].t3} (3 pièces).</p>
   <button class="prim" data-dun="${dunFam}|${dunFloor}" ${S.keys<1||!S.team.length?'disabled':''}>Entrer (1 clé)</button></section>
+ ${fwPanel()}
  ${clanPanel()}
  <section class="panel wide"><h3>Arène</h3><p class="muted small" style="margin:0">Rang <b style="color:var(--gold)">${rank(S.glory)}</b> · ${fmt(S.glory)} points de gloire · tickets : <b style="color:var(--ink)">${S.tix}/5</b>. Une défaite coûte 5 points.</p>
   ${arenaOpp.map((o,k)=>`<div class="opp"><div class="minis">${o.team.map(h=>`<div class="mini" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</div>`).join('')}</div><div><b>${o.n}</b><br><span class="muted small">Niv. ${o.lvl} · ${['facile','moyen','difficile'][k]} · +${o.g} gloire, ${o.om} ombres</span>${synTxt(o.team.map(h=>h.id))?`<br><span class="syn">${synTxt(o.team.map(h=>h.id))}</span>`:''}</div><button data-arena="${k}" ${S.tix<1||!S.team.length?'disabled':''}>Combattre</button></div>`).join('')}
@@ -1090,10 +1100,14 @@ function startTower(f){const m=tmod(f);if(startFight({kind:'tower',f,mod:m.k,tit
  B.units.filter(u=>u.side==='a').forEach(u=>{if(m.k==='poison'){u.fx.push({t:'poison',d:3},{t:'poison',d:3})}if(m.k==='weak')u.fx.push({t:'weak',d:3})});upd()}}
 let summoning=false;
 function rollRar(k){const r=Math.random();return k==='te'?(r<.005?'l':r<.07?'e':r<.45?'r':'c'):(r<.06?'l':r<.38?'e':'r')}
-function pull(rar,k){const id=rnd(POOL[rar]);let h=S.heroes.find(x=>x.id===id),note,nw=false;
+const PITY={te:{r:'e',n:30},sa:{r:'l',n:40}};
+const featF=()=>{let h=7;for(const c of wk())h=(h*31+c.charCodeAt(0))%100003;return FAMS[h%FAMS.length]};
+function pickId(rar){const p=POOL[rar],f=p.filter(id=>H[id].fac===featF()),o=p.filter(id=>H[id].fac!==featF());if(!f.length)return rnd(p);return Math.random()<2*f.length/(2*f.length+o.length)?rnd(f):rnd(o)}
+function pull(rar,k){const id=pickId(rar);let h=S.heroes.find(x=>x.id===id),note,nw=false;
  if(!h){h=addHero(id);h.asc=0;note='Nouveau';nw=true}else if(h.ev<5){h.ev++;note=`Éveil ${h.ev}`}else{const om=k==='sa'?500:100,es=[2,4,8,15][RAR[rar].i];S.om+=om;S.ess=(S.ess||0)+es;note=`+${om} ombres, +${es} essences`}return {h,rar,note,nw}}
 function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;track('sum',n);if(S.tut===3)S.tut=4;
  const rs=Array.from({length:n},()=>rollRar(k));if(n===10){const floor=k==='te'?1:2;if(!rs.some(r=>RAR[r].i>=floor)){const j=Math.floor(Math.random()*10);rs[j]=k==='te'?'r':'e'}}
+ S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
  const res=rs.map(r=>pull(r,k)),best=res.reduce((a,b)=>RAR[b.rar].i>RAR[a.rar].i?b:a);save();renderRes();
  const col=RAR[best.rar].c,bi=RAR[best.rar].i;let o=document.getElementById('sumo');if(o)o.remove();o=document.createElement('div');o.id='sumo';o.style.setProperty('--sc','#d04558');o.className='r'+bi;
  o.innerHTML=`<div class="sp-rays"></div><div class="sp-portal"><div class="sp-spin"><i class="sp-img"></i>${['c','r','e','l'].map(r=>`<i class="sp-lay" data-r="${r}" style="background-image:url(img/sceau_${r}.jpg)"></i>`).join('')}</div><i class="sp-core"></i>${Array.from({length:14},(_,i)=>`<b style="--a:${i*360/14}deg;--d:${(i%5)*.12}s"></b>`).join('')}</div><p class="sp-txt">${k==='te'?'L’éclat terne se brise…':'L’éclat sanglant se brise…'}</p>`;
@@ -1347,7 +1361,7 @@ function giveXp(xp,lines){S.team.forEach(uid=>{const h=S.heroes.find(x=>x.uid===
 const itLine=it=>`${ico(it).replace('class="iico"','class="iico sm"')}<span style="color:${RAR[it.rar].c}">${it.n}</span> (${SLN[it.slot].toLowerCase()}, set ${FAMS_N[it.fam]}, ${stTxt(it)})`;
 function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lines=[],btns='',head='Victoire',extra='';
  const alive=b.units.filter(u=>u.side==='a'&&u.hp>0).length,tot=b.units.filter(u=>u.side==='a').length,stars=alive===tot?3:alive*2>=tot?2:1;
- if(r==='win'){track('win');if(S.tut<2&&c.kind==='camp')S.tut=2;
+ if(r==='win'){track('win');{const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};if(S.team.map(u=>S.heroes.find(x=>x.uid===u)).filter(x=>x&&H[x.id].fac===f).length>=2)S.fw.n++}if(S.tut<2&&c.kind==='camp')S.tut=2;
   if(c.kind==='camp'){const dd=c.diff||0,D=DIF[dd],st=STG[c.si],first=c.si>=pg(dd),om=Math.round((120+70*c.si)*D.r),xp=Math.round((70+45*c.si)*D.r);S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);
    if(st.boss)track('boss');
    if(Math.random()<.75+dd*.1){const it=genItem(c.si+dd*5,null,D.b);S.inv.push(it);lines.push(itLine(it))}
@@ -1464,16 +1478,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.cx)return openCodex(d.cx);
  if(d.cxf){cxF=d.cxf;return vCodex()}
  if(d.rfam){rosterFam=d.rfam;return vHeros()}
+ if(d.rsort){rosterSort=d.rsort;return vHeros()}
  if(d.team1){return go('camp')}
  if(d.islot){invSlot=d.islot;return vInvent()}
  if(d.iset){invSet=d.iset;return vInvent()}
  if(d.isort){invSort=d.isort;return vInvent()}
+ if(d.recy){const r=d.recy;if(recyArm!==r){recyArm=r;return vInvent()}recyArm=null;const c=recyList(r);S.om+=c.reduce((a,i)=>a+sellV(i),0);S.inv=S.inv.filter(i=>!c.includes(i));play('heal');save();renderRes();toast(`${c.length} objets recyclés`);return vInvent()}
  if(d.sellc){const c=S.inv.filter(i=>!i.on&&i.rar==='c');S.om+=c.reduce((a,i)=>a+sellV(i),0);S.inv=S.inv.filter(i=>!c.includes(i));play('heal');save();renderRes();return vInvent()}
  if(d.tutok){S.tut++;if(S.tut===5&&view!=='daily'){}save();return showTut()}
  if(d.tutskip){S.tut=99;save();return showTut()}
  if(d.upg){const it=S.inv.find(i=>i.uid===+d.upg),c=upCost(it);if(it.up<10&&S.om>=c){S.om-=c;it.up++;track('up');play('shield');save();renderRes()}if(view==='invent'){vInvent();const e=document.getElementById('it'+d.upg);if(e)e.classList.add('flash');return}return vHeros()}
  if(d.achc){const a=ACH.find(x=>x[0]===d.achc);if(a&&S.ach[a[0]]===1){give(a[4]);S.ach[a[0]]=2;play('heal');save();renderRes();dotUpd()}return vAch()}
  if(d.ptitle!==undefined){S.title=d.ptitle||'';save();renderRes();return vAch()}
+ if(d.fwc){if(S.fw&&S.fw.n>=FWG&&!S.fw.got){S.fw.got=1;give(FWR);play('heal');save();renderRes()}return vDaily()}
  if(d.claimlogin){if(!S.login.claimed){give(LOGIN[S.login.streak-1]);S.login.claimed=true;play('heal');save();renderRes()}return vDaily()}
  if(d.claimq!==undefined){const q=S.q[+d.claimq],qd=QP.find(x=>x.id===q.id);if(!q.c&&(S.dstat[q.id]||0)>=qd.g){q.c=1;give(qd.r);play('heal');save();renderRes()}dotUpd();return vDaily()}
  if(d.claimall){if(!S.qall&&S.q.every(q=>q.c)){S.qall=1;give({te:1,om:300});play('reveal','e');save();renderRes()}dotUpd();return vDaily()}
@@ -1514,15 +1531,18 @@ function showHome(){if(document.getElementById('home'))return;const d=document.c
  <input id="hname" maxlength="18" placeholder="Ton nom de commandant" value="${(S.name||'').replace(/"/g,'&quot;')}">
  <button class="prim" data-hgo="1">${started?'Continuer':'Commencer l’aventure'}</button>
  ${started?`<div class="meta">${S.heroes.length} héros · niveau max ${lv} · campagne ${pg(0)}/${STG.length}</div>`:''}
+ ${S.off&&S.off.om?`<div class="panel" style="text-align:left"><b style="color:var(--gold)">Pendant ton absence</b> <span class="small muted">(${S.off.h>=1?Math.floor(S.off.h)+' h':Math.round(S.off.h*60)+' min'}, 12 h max)</span><br><span class="small">Ton équipe a récolté ${fmt(S.off.om)} ombres et ${fmt(S.off.xp)} XP par héros.</span><button class="prim" data-hoff="1" style="width:100%;margin-top:8px">Récupérer</button></div>`:''}
  <button data-hsave="1">Sauvegarde</button></div>`;document.body.appendChild(d);try{musicMood('camp')}catch(e){}}
 function leaveHome(){const i=document.getElementById('hname');if(i){S.name=i.value.trim().slice(0,18);save()}const h=document.getElementById('home');if(h)h.remove();renderRes();go(view&&view!=='combat'?view:'camp')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.hoff&&S.off){const L=[];S.om+=S.off.om;giveXp(S.off.xp,L);S.off=null;save();renderRes();play('heal');toast('Récolte récupérée'+(L.length?' · '+L.join(', '):''));t.closest('.panel').remove()}
  if(d.hgo)leaveHome();if(d.hsave)saveBox();if(t.id==='menu'){if(B){B.dead=1;B=null}showHome()}
  if(d.svcopy){const ta=$('#svout');ta.select();(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>t.textContent='Copié ✓',()=>{document.execCommand('copy');t.textContent='Copié ✓'})}
  if(d.svdl){const fn='cendres-de-morvane-'+new Date().toISOString().slice(0,10)+'.txt',data=expCode();const blob=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=fn;a.click()};
   if(window.claude&&window.claude.use)window.claude.use('downloads').then(dl=>dl?dl.save({filename:fn,data}):blob()).catch(()=>{});else blob()}
  if(d.svimp){const ok=impCode($('#svin').value);const m=$('#svmsg');if(ok){m.textContent='Importé, rechargement…';m.style.color='var(--verd)';setTimeout(()=>location.reload(),600)}else{m.textContent='Code invalide.';m.style.color='var(--blood)'}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hname')leaveHome()});
+document.addEventListener('input',e=>{if(e.target.id==='rq'){rosterQ=e.target.value;const pos=e.target.selectionStart;vHeros();const n=document.getElementById('rq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}});
 go('camp');showHome();
 }
 </script></body></html>
