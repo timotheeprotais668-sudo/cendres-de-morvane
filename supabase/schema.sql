@@ -110,5 +110,11 @@ end $$;
 drop trigger if exists chat_guard on public.chat;
 create trigger chat_guard before insert on public.chat for each row execute function public.chat_guard();
 
+-- ---------- droits d'acces ----------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.guilds, public.members, public.chat, public.gifts to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.my_guild(), public.guild_size(uuid), public.gifts_today() to authenticated;
+
 -- ---------- temps reel ----------
 alter publication supabase_realtime add table public.chat, public.members, public.gifts;
