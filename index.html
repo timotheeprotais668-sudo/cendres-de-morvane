@@ -375,6 +375,17 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .gmsg{background:#1a1116;border-radius:8px;padding:6px 9px;max-width:85%;align-self:flex-start;font-size:14px}.gmsg.mine{align-self:flex-end;background:#2a1520}
 .gmsg b{display:block;font-size:12px;color:var(--gold)}.gmsg span{word-break:break-word}.gmsg small{display:block;font-size:10px;opacity:.5;text-align:right}
 .gsend{display:flex;gap:6px}.gsend .ginp{margin:0}
+#avpick{position:fixed;inset:0;z-index:96;overflow:auto;background:#050306 center/cover no-repeat;display:flex;justify-content:center;padding:30px 12px}
+#avpick:before{content:'';position:fixed;inset:0;background:#050306dd}
+#avpick .avb{position:relative;max-width:1000px;width:100%;text-align:center}
+#avpick h2{font-size:clamp(28px,5vw,46px);margin:0}
+#avpick .lore{margin:8px auto;max-width:640px}
+.avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.avc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px;border:2px solid #3a2c34;border-radius:12px;background:#120c10;cursor:pointer;transition:transform .2s,border-color .2s}
+.avc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%;border-radius:8px}
+.avc b{font-size:15px}.avc small{color:var(--fc)}.avc span{font-size:12px;opacity:.75;line-height:1.35}
+.avc.on{border-color:var(--rc);transform:translateY(-4px);box-shadow:0 0 24px color-mix(in srgb,var(--rc) 50%,transparent)}
+.setrules summary{cursor:pointer;color:var(--mute,#9a8f93);font-size:13px;margin:14px 0 6px}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -724,7 +735,7 @@ const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+h.ev*2+Math.floor(h.lvl/5)+(
 
 /* ---------- état ---------- */
 let S;const KEY='cendres-morvane-v1';
-function fresh(){S={om:400,te:4,sa:1,heroes:[],team:[],inv:[],prog:0,nid:1,tut:0};['tibalt','grisaille','corbeau'].forEach(id=>addHero(id));S.team=S.heroes.map(h=>h.uid)}
+function fresh(){S={om:400,te:3,sa:1,gem:0,heroes:[],team:[],inv:[],prog:0,nid:1,tut:0};['tibalt','grisaille','corbeau'].forEach(id=>addHero(id));S.team=S.heroes.map(h=>h.uid)}
 function addHero(id){const h={uid:S.nid++,id,lvl:1,xp:0,ev:0};S.heroes.push(h);return h}
 function save(){try{achCheck()}catch(e){}if(S)S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -738,18 +749,18 @@ function migrate(){if(S.tut===undefined)S.tut=S.prog>0?99:0;S.inv.forEach(i=>{if
  S.login=S.login||{last:'',streak:0,claimed:true};S.dfloor=S.dfloor||{};FAMS.forEach(f=>{if(S.dfloor[f]===undefined)S.dfloor[f]=0});S.glory=S.glory||0;S.pd=S.pd||[0,0,0];S.presets=S.presets||[null,null,null];if(!S.clan)S.clan={week:wk(),dmg:0,got:[],best:0};if(S.ckeys===undefined)S.ckeys=3;S.diff=S.diff||0;S.ess=S.ess||0;S.heroes.forEach(h=>{if(!h.asc)h.asc=0});S.dstat=S.dstat||{};S.q=S.q||[]}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const QP=[{id:'win',n:'Gagner 5 combats',g:5,r:{om:300}},{id:'boss',n:'Vaincre un boss de campagne',g:1,r:{te:1}},{id:'sum',n:'Invoquer 2 héros',g:2,r:{om:250}},{id:'up',n:'Améliorer 3 fois un objet',g:3,r:{om:300}},{id:'dun',n:'Terminer 3 étages de la Crypte',g:3,r:{te:1}},{id:'arena',n:'Gagner 2 combats d’arène',g:2,r:{om:400}},{id:'inf',n:'Infuser 3 niveaux',g:3,r:{om:200}}];
-const LOGIN=[{om:200},{te:1},{om:400},{te:1},{om:600},{te:2},{sa:1}];
-const rwTxt=r=>Object.entries(r).map(([k,v])=>k==='om'?`${fmt(v)} ombres`:k==='te'?`${v} éclat${v>1?'s':''} terne${v>1?'s':''}`:k==='ess'?`${v} essences`:`${v} éclat${v>1?'s':''} sanglant${v>1?'s':''}`).join(', ');
+const QP=[{id:'win',n:'Gagner 5 combats',g:5,r:{om:300}},{id:'boss',n:'Vaincre un boss de campagne',g:1,r:{gem:3}},{id:'sum',n:'Invoquer 2 héros',g:2,r:{om:250}},{id:'up',n:'Améliorer 3 fois un objet',g:3,r:{om:300}},{id:'dun',n:'Terminer 3 étages de la Crypte',g:3,r:{gem:3}},{id:'arena',n:'Gagner 2 combats d’arène',g:2,r:{om:400}},{id:'inf',n:'Infuser 3 niveaux',g:3,r:{om:200}}];
+const LOGIN=[{te:1,om:200},{te:1,om:300},{te:1,om:400},{te:1,om:500},{te:1,om:600},{te:1,om:800},{te:1,gem:15}];
+const rwTxt=r=>Object.entries(r).map(([k,v])=>k==='om'?`${fmt(v)} ombres`:k==='te'?`${v} éclat${v>1?'s':''} terne${v>1?'s':''}`:k==='ess'?`${v} essences`:k==='gem'?`${v} gemme${v>1?'s':''}`:`${v} éclat${v>1?'s':''} sanglant${v>1?'s':''}`).join(', ');
 const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const CLB=['prevot','nebreuse','azhrak'];const clanId=()=>CLB[Math.floor(new Date(wk()).getTime()/6048e5)%3];
-const CTI=[{d:15000,r:{om:600}},{d:50000,r:{te:1,ess:5}},{d:120000,r:{te:2,ess:10}},{d:300000,r:{sa:1,ess:15}},{d:750000,r:{sa:1,te:3,ess:25}},{d:2e6,r:{sa:2,ess:40}}];
+const CTI=[{d:15000,r:{om:600}},{d:50000,r:{gem:2,ess:5}},{d:120000,r:{gem:4,ess:10}},{d:300000,r:{gem:8,ess:15}},{d:750000,r:{gem:12,ess:25}},{d:2e6,r:{gem:20,ess:40}}];
 const give=r=>{for(const k in r)S[k]=(S[k]||0)+r[k]};
 function daily(){const t=today();if(S.day===t)return;const y=yday();
  S.login.streak=S.login.last===y?S.login.streak%7+1:1;S.login.last=t;S.login.claimed=false;
  S.day=t;S.keys=5;S.tix=5;S.ckeys=3;if(!S.clan||S.clan.week!==wk())S.clan={week:wk(),dmg:0,got:[],best:0};S.dstat={};const pool=[...QP].sort(()=>Math.random()-.5).slice(0,3);S.q=pool.map(q=>({id:q.id,c:0}));S.qall=0;save()}
 function track(k,n){S.dstat[k]=(S.dstat[k]||0)+(n||1);S.life=S.life||{};S.life[k]=(S.life[k]||0)+(n||1);try{gpAdd(k,n)}catch(e){}save();dotUpd()}
-function claimable(){return !S.login.claimed||S.q.some(q=>!q.c&&(S.dstat[q.id]||0)>=QP.find(x=>x.id===q.id).g)||(!S.qall&&S.q.length&&S.q.every(q=>q.c))}
+function claimable(){if(S.wsa!==wk())return true;return !S.login.claimed||S.q.some(q=>!q.c&&(S.dstat[q.id]||0)>=QP.find(x=>x.id===q.id).g)||(!S.qall&&S.q.length&&S.q.every(q=>q.c))}
 function dotUpd(){const d=document.getElementById('ddot');if(d)d.classList.toggle('on',claimable());const a=document.getElementById('adot');if(a&&ACH)a.classList.toggle('on',ACH.some(x=>(S.ach||{})[x[0]]===1))}
 var ACH=null;
 function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}d.innerHTML=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),2600)}
@@ -813,44 +824,45 @@ const SCENE=()=>`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice
 <path d="M0 262 Q300 244 600 258 T1200 254 V300 H0Z" fill="#08060a"/>
 <g fill="#100b0e"><path d="M210 262 v-24 q10 -12 20 0 v24z"/><path d="M262 264 h6 v-30 h10 v-6 h-10 v-10 h-6 v10 h-10 v6 h10z"/><path d="M820 262 v-20 q9 -10 18 0 v20z"/><path d="M900 266 h5 v-26 h9 v-5 h-9 v-9 h-5 v9 h-9 v5 h9z"/><path d="M380 266 v-18 q8 -9 16 0 v18z"/><path d="M960 264 v-22 q10 -11 20 0 v22z"/></g>
 <g class="fog" fill="#c9a6a6"><ellipse cx="260" cy="250" rx="260" ry="16" opacity=".07"/><ellipse cx="760" cy="244" rx="320" ry="18" opacity=".07"/><ellipse cx="1180" cy="256" rx="240" ry="14" opacity=".06"/></g></svg>`;
-const ICO={ess:'<svg viewBox="0 0 20 20"><path d="M10 2 C14 7 15 10 15 13 A5 5 0 0 1 5 13 C5 10 6 7 10 2Z" fill="#4a7fd0" stroke="#bfe0ff" stroke-width="1.2"/><circle cx="8.5" cy="12.5" r="1.6" fill="#e8f6ff"/></svg>',om:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3a2a3a" stroke="#b9a4c4" stroke-width="1.5"/><path d="M10 5 C7 8 7 12 10 15 C13 12 13 8 10 5Z" fill="#b9a4c4"/></svg>',te:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#6f7d84" stroke="#b9c6cc"/></svg>',sa:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#8e1d2e" stroke="#f08090"/></svg>'};
+const GEMP={te:60,sa:400};
+const ICO={gem:'<svg viewBox="0 0 20 20"><path d="M5 3h10l3 5-8 10L2 8z" fill="#3fb98f" stroke="#c8ffe9" stroke-width="1.1"/><path d="M2 8h16M7 3l3 5 3-5M10 8v10" stroke="#c8ffe9" stroke-width=".8" fill="none" opacity=".7"/></svg>',ess:'<svg viewBox="0 0 20 20"><path d="M10 2 C14 7 15 10 15 13 A5 5 0 0 1 5 13 C5 10 6 7 10 2Z" fill="#4a7fd0" stroke="#bfe0ff" stroke-width="1.2"/><circle cx="8.5" cy="12.5" r="1.6" fill="#e8f6ff"/></svg>',om:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3a2a3a" stroke="#b9a4c4" stroke-width="1.5"/><path d="M10 5 C7 8 7 12 10 15 C13 12 13 8 10 5Z" fill="#b9a4c4"/></svg>',te:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#6f7d84" stroke="#b9c6cc"/></svg>',sa:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#8e1d2e" stroke="#f08090"/></svg>'};
 
 /* ---------- interface ---------- */
 let view='camp',selHero=null,slotPick=null,lastSum=[];
-function renderRes(){const pt=document.getElementById('ptitle');if(pt){const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);pt.textContent=(S.name?S.name+(a?' · ':''):'')+(a?a[5]:'')}$('#res').innerHTML=`<span title="Ombres">${ICO.om}${fmt(S.om)}</span><span title="Éclats ternes">${ICO.te}${S.te}</span><span title="Éclats sanglants">${ICO.sa}${S.sa}</span><span title="Essences d’ascension">${ICO.ess}${fmt(S.ess||0)}</span>`}
+function renderRes(){const pt=document.getElementById('ptitle');if(pt){const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);pt.textContent=(S.name?S.name+(a?' · ':''):'')+(a?a[5]:'')}$('#res').innerHTML=`<span title="Ombres">${ICO.om}${fmt(S.om)}</span><span title="Éclats ternes">${ICO.te}${S.te}</span><span title="Éclats sanglants">${ICO.sa}${S.sa}</span><span title="Essences d’ascension">${ICO.ess}${fmt(S.ess||0)}</span><span title="Gemmes">${ICO.gem}${fmt(S.gem||0)}</span>`}
 {const own=()=>new Set(S.heroes.map(h=>h.id)),nr=r=>S.heroes.filter(h=>H[h.id]&&H[h.id].rar===r).length,L=k=>(S.life||{})[k]||0,mx=a=>a.length?Math.max(...a):0,N=STG.length;
 ACH=[
 ['w1','Premier sang','Gagner un combat.',()=>[L('win'),1],{om:300}],
-['w50','Vétéran','Gagner 50 combats.',()=>[L('win'),50],{te:2}],
-['w250','Fléau de Morvane','Gagner 250 combats.',()=>[L('win'),250],{sa:1},'Fléau de Morvane'],
+['w50','Vétéran','Gagner 50 combats.',()=>[L('win'),50],{gem:50}],
+['w250','Fléau de Morvane','Gagner 250 combats.',()=>[L('win'),250],{gem:100},'Fléau de Morvane'],
 ['c1','Les tombes refermées','Terminer le chapitre 1 en Normal.',()=>[Math.min(pg(0),4),4],{om:500}],
-['c3','Fin du premier acte','Terminer le chapitre 3 en Normal.',()=>[Math.min(pg(0),12),12],{te:3}],
-['cn','Libérateur','Terminer la campagne en Normal.',()=>[pg(0),N],{sa:1},'Libérateur'],
-['cc','Sans peur','Terminer la campagne en Cauchemar.',()=>[pg(1),N],{sa:2},'Sans peur'],
-['ce','Revenu des Enfers','Terminer la campagne en Enfer.',()=>[pg(2),N],{sa:3},'Revenu des Enfers'],
+['c3','Fin du premier acte','Terminer le chapitre 3 en Normal.',()=>[Math.min(pg(0),12),12],{gem:75}],
+['cn','Libérateur','Terminer la campagne en Normal.',()=>[pg(0),N],{gem:100},'Libérateur'],
+['cc','Sans peur','Terminer la campagne en Cauchemar.',()=>[pg(1),N],{gem:200},'Sans peur'],
+['ce','Revenu des Enfers','Terminer la campagne en Enfer.',()=>[pg(2),N],{gem:300},'Revenu des Enfers'],
 ['h10','Une petite troupe','Posséder 10 héros différents.',()=>[own().size,10],{om:500}],
-['h25','Une compagnie','Posséder 25 héros différents.',()=>[own().size,25],{te:3}],
-['h50','Collectionneur','Posséder 50 héros différents.',()=>[own().size,50],{sa:1},'Collectionneur'],
-['h100','Gardien du Codex','Posséder les 100 héros.',()=>[own().size,Object.keys(H).length],{sa:5},'Gardien du Codex'],
-['l1','Une légende s’éveille','Obtenir un héros légendaire.',()=>[nr('l'),1],{te:2}],
-['l5','Maître des légendes','Obtenir 5 héros légendaires.',()=>[nr('l'),5],{sa:2},'Maître des légendes'],
-['fam','Chef de famille','Réunir les 10 héros d’une même famille.',()=>{const o=own();return [mx(FAMS.map(f=>Object.keys(H).filter(id=>H[id].fac===f&&o.has(id)).length)),10]},{sa:1},'Chef de famille'],
+['h25','Une compagnie','Posséder 25 héros différents.',()=>[own().size,25],{gem:75}],
+['h50','Collectionneur','Posséder 50 héros différents.',()=>[own().size,50],{gem:100},'Collectionneur'],
+['h100','Gardien du Codex','Posséder les 100 héros.',()=>[own().size,Object.keys(H).length],{gem:500},'Gardien du Codex'],
+['l1','Une légende s’éveille','Obtenir un héros légendaire.',()=>[nr('l'),1],{gem:50}],
+['l5','Maître des légendes','Obtenir 5 héros légendaires.',()=>[nr('l'),5],{gem:200},'Maître des légendes'],
+['fam','Chef de famille','Réunir les 10 héros d’une même famille.',()=>{const o=own();return [mx(FAMS.map(f=>Object.keys(H).filter(id=>H[id].fac===f&&o.has(id)).length)),10]},{gem:100},'Chef de famille'],
 ['lv40','Aguerri','Monter un héros au niveau 40.',()=>[mx(S.heroes.map(h=>h.lvl)),40],{om:1000}],
 ['as1','Au-delà des limites','Faire une ascension.',()=>[mx(S.heroes.map(h=>h.asc||0)),1],{ess:10}],
-['as5','Transcendé','Ascensionner un héros 5 fois.',()=>[mx(S.heroes.map(h=>h.asc||0)),5],{sa:2},'Transcendé'],
+['as5','Transcendé','Ascensionner un héros 5 fois.',()=>[mx(S.heroes.map(h=>h.asc||0)),5],{gem:200},'Transcendé'],
 ['s10','Premier vœu','Faire 10 invocations.',()=>[L('sum'),10],{om:300}],
-['s100','Puisatier','Faire 100 invocations.',()=>[L('sum'),100],{sa:1},'Puisatier'],
-['up','Forgé dans le sang','Améliorer un objet à +10.',()=>[mx(S.inv.map(i=>i.up||0)),10],{te:2}],
+['s100','Puisatier','Faire 100 invocations.',()=>[L('sum'),100],{gem:100},'Puisatier'],
+['up','Forgé dans le sang','Améliorer un objet à +10.',()=>[mx(S.inv.map(i=>i.up||0)),10],{gem:50}],
 ['il','Relique sacrée','Obtenir un objet légendaire.',()=>[S.inv.filter(i=>i.rar==='l').length,1],{om:800}],
-['d10','Pilleur','Atteindre l’étage 10 d’une aile de la Crypte.',()=>[mx(Object.values(S.dfloor||{})),10],{te:2}],
-['d20','Pilleur de cryptes','Vaincre l’étage 20 d’une aile de la Crypte.',()=>[mx(Object.values(S.dfloor||{})),20],{sa:1},'Pilleur de cryptes'],
-['t10','Ascension de la Tour','Vaincre l’étage 10 de la Tour des Damnés.',()=>[S.tower||0,10],{te:2}],
-['t50','Seigneur de la Tour','Vaincre l’étage 50 de la Tour des Damnés.',()=>[S.tower||0,50],{sa:3},'Seigneur de la Tour'],
+['d10','Pilleur','Atteindre l’étage 10 d’une aile de la Crypte.',()=>[mx(Object.values(S.dfloor||{})),10],{gem:50}],
+['d20','Pilleur de cryptes','Vaincre l’étage 20 d’une aile de la Crypte.',()=>[mx(Object.values(S.dfloor||{})),20],{gem:100},'Pilleur de cryptes'],
+['t10','Ascension de la Tour','Vaincre l’étage 10 de la Tour des Damnés.',()=>[S.tower||0,10],{gem:50}],
+['t50','Seigneur de la Tour','Vaincre l’étage 50 de la Tour des Damnés.',()=>[S.tower||0,50],{gem:300},'Seigneur de la Tour'],
 ['a1','Gladiateur','Atteindre le rang Argent en arène.',()=>[S.glory||0,100],{om:500}],
-['a3','Champion de l’Arène','Atteindre le rang Sang en arène.',()=>[S.glory||0,500],{sa:2},'Champion de l’Arène'],
-['k1','Tueur de bêtes','Infliger 100 000 dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e5],{te:2}],
-['k2','Tueur de titans','Infliger 1 000 000 de dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e6],{sa:2},'Tueur de titans'],
-['lg7','Fidèle','Se connecter 7 jours de suite.',()=>[(S.login&&S.login.streak)||0,7],{sa:1},'Fidèle']]}
+['a3','Champion de l’Arène','Atteindre le rang Sang en arène.',()=>[S.glory||0,500],{gem:200},'Champion de l’Arène'],
+['k1','Tueur de bêtes','Infliger 100 000 dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e5],{gem:50}],
+['k2','Tueur de titans','Infliger 1 000 000 de dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e6],{gem:200},'Tueur de titans'],
+['lg7','Fidèle','Se connecter 7 jours de suite.',()=>[(S.login&&S.login.streak)||0,7],{gem:100},'Fidèle']]}
 function vAch(){setBg('img/bg1.jpg');S.ach=S.ach||{};const done=ACH.filter(a=>S.ach[a[0]]).length,tl=ACH.filter(a=>a[5]&&S.ach[a[0]]===2);
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Succès</h2><p class="lore" style="margin:6px 0 0">Chaque exploit rapporte une récompense. Certains donnent un titre à afficher sous le nom du jeu.</p></div>
  <div style="min-width:220px"><div class="sbar"><span>${done}/${ACH.length}</span><div class="tr"><i style="width:${done/ACH.length*100}%;background:var(--gold)"></i></div><b>${Math.round(done/ACH.length*100)} %</b></div></div></div>
@@ -1034,11 +1046,13 @@ function vInvent(){setBg('img/bg3.jpg');let list=S.inv.filter(i=>(invSlot==='all
  const freeC=S.inv.filter(i=>!i.on&&i.rar==='c');
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Inventaire</h2><p class="lore" style="margin:6px 0 0">${S.inv.length} objets. Améliorez-les jusqu’à +10, chaque niveau ajoute 12 % de leurs stats.</p></div>
   </div>
-  <section class="panel" style="margin-top:12px"><h3 style="margin:0 0 4px">Recyclage</h3><p class="muted small" style="margin:0 0 8px">Démonte d’un coup les objets libres (non portés) jusqu’à la rareté choisie. Les objets améliorés sont protégés, sauf les communs.</p><div class="row-btn">${['c','r','e'].map(r=>{const l=recyList(r),v=l.reduce((a,i)=>a+sellV(i),0);return `<button data-recy="${r}" ${l.length?'':'disabled'} ${recyArm===r?'class="prim"':''}>${recyArm===r?`Confirmer : ${l.length} objets · ${fmt(v)} ombres`:`${r==='c'?'Communs':r==='r'?'Jusqu’aux rares':'Jusqu’aux épiques'} (${l.length})`}</button>`}).join('')}</div></section>
-  <div class="setleg">${FAMS.map(f=>`<div style="--fc:${FAMC[f]}"><b>Set ${FAMS_N[f]}</b><br><span class="small">2 pièces : ${SET[f].t2}<br>3 pièces : ${SET[f].t3}</span></div>`).join('')}</div>
+
+
   <div class="pills">${[['all','Tout'],['arme','Armes'],['armure','Armures'],['talisman','Talismans']].map(([k,t])=>`<button data-islot="${k}" class="${invSlot===k?'on':''}">${t}</button>`).join('')}<span style="width:12px"></span>${[['all','Tous les sets'],...FAMS.map(f=>[f,FAMS_N[f]])].map(([k,t])=>`<button data-iset="${k}" class="${invSet===k?'on':''}" ${k!=='all'?`style="color:${FAMC[k]}"`:''}>${t}</button>`).join('')}<span style="width:12px"></span>${[['rar','Par rareté'],['up','Par amélioration'],['lv','Par puissance']].map(([k,t])=>`<button data-isort="${k}" class="${invSort===k?'on':''}">${t}</button>`).join('')}</div>
   ${list.length?`<div class="igrid">${list.map(i=>{const w=i.on?S.heroes.find(x=>x.uid===i.on):null;return `<div class="icard" id="it${i.uid}" style="--rc:${RAR[i.rar].c}">${ITI[i.n]?`<img class="big" src="img/${ITI[i.n]}.jpg" alt="">`:'<div class="noimg">objet</div>'}<div><h4 style="color:${RAR[i.rar].c}">${iname(i)}</h4><p>${RAR[i.rar].n} · ${SLN[i.slot]} · ${setTag(i)}</p><p style="color:var(--ink)">${stTxt(i)}</p><div class="uplv">${Array.from({length:10},(_,k)=>`<i class="${k<i.up?'on':''}"></i>`).join('')}</div><p>${w?`Porté par ${H[w.id].n}`:'Libre'}</p></div>
-   <div class="ibtns">${i.up<10?`<button class="prim" data-upg="${i.uid}" ${S.om<upCost(i)?'disabled':''}>Améliorer +${i.up+1} · ${fmt(upCost(i))}</button>`:'<button disabled>Amélioration max</button>'}<button data-sell="${i.uid}">Vendre · ${fmt(sellV(i))}</button></div></div>`}).join('')}</div>`:`<p class="lore muted">Aucun objet ici. La campagne et la Crypte des reliques en font tomber.</p>`}`}
+   <div class="ibtns">${i.up<10?`<button class="prim" data-upg="${i.uid}" ${S.om<upCost(i)?'disabled':''}>Améliorer +${i.up+1} · ${fmt(upCost(i))}</button>`:'<button disabled>Amélioration max</button>'}<button data-sell="${i.uid}">Vendre · ${fmt(sellV(i))}</button></div></div>`}).join('')}</div>`:`<p class="lore muted">Aucun objet ici. La campagne et la Crypte des reliques en font tomber.</p>`}
+  <section class="panel" style="margin-top:12px"><h3 style="margin:0 0 4px">Recyclage</h3><p class="muted small" style="margin:0 0 8px">Démonte d’un coup les objets libres (non portés) jusqu’à la rareté choisie. Les objets améliorés sont protégés, sauf les communs.</p><div class="row-btn">${['c','r','e'].map(r=>{const l=recyList(r),v=l.reduce((a,i)=>a+sellV(i),0);return `<button data-recy="${r}" ${l.length?'':'disabled'} ${recyArm===r?'class="prim"':''}>${recyArm===r?`Confirmer : ${l.length} objets · ${fmt(v)} ombres`:`${r==='c'?'Communs':r==='r'?'Jusqu’aux rares':'Jusqu’aux épiques'} (${l.length})`}</button>`}).join('')}</div></section>
+  <details class="setrules"><summary>Bonus des sets d’équipement</summary><div class="setleg">${FAMS.map(f=>`<div style="--fc:${FAMC[f]}"><b>Set ${FAMS_N[f]}</b><br><span class="small">2 pièces : ${SET[f].t2}<br>3 pièces : ${SET[f].t3}</span></div>`).join('')}</div></details>`}
 const stTxt=i=>Object.entries(itemSt(i)).map(([k,v])=>`${STN[k]} +${fmt(v)}`).concat(subTxt(i)?[`<span class="sub">${subTxt(i)}</span>`]:[]).join(' · ');
 const sellV=i=>30*(RAR[i.rar].i+1)+12*i.lv+Math.round(upCost(i)*i.up*.3);
 const iname=i=>`${i.n}${i.up?' +'+i.up:''}`;
@@ -1047,11 +1061,12 @@ const pityBar=k=>{const p=(S.pity||{})[k]||0,P=PITY[k],left=P.n-p;return `<p cla
 function vInv(){setBg('img/bg2.jpg');$('#view').innerHTML=`<div class="split"><section class="panel"><h2 style="font-size:28px">Le Puits aux âmes</h2><p class="muted">Brisez un éclat au-dessus du puits pour rappeler un héros de Morvane. Un doublon éveille le héros déjà possédé (+8 % de stats, jusqu’à 5).</p>
  <div class="portal"><div class="well"><img src="img/puits.jpg" alt=""><i class="wglow"></i></div></div>
  <div class="reveal" id="reveal">${lastSum.join('')}</div></section>
- <section><div class="sum"><div class="panel"><h3 style="font-size:20px">${ICO.te.replace('<svg','<svg width="20" height="20"')} Éclat terne</h3><p class="muted small">Commun 55 %, rare 38 %, épique 6,5 %, légendaire 0,5 %. ×10 : au moins un rare.</p>${pityBar('te')}<div class="row-btn"><button class="prim" data-sum="te" ${S.te<1?'disabled':''}>Invoquer (${S.te})</button><button class="prim" data-sum="te" data-n="10" ${S.te<10?'disabled':''} title="Au moins un rare garanti">×10</button><button data-buy="te" ${S.om<350?'disabled':''}>Acheter · 350 ombres</button></div></div>
- <div class="panel"><h3 style="font-size:20px">${ICO.sa.replace('<svg','<svg width="20" height="20"')} Éclat sanglant</h3><p class="muted small">Rare 62 %, épique 32 %, légendaire 6 %. ×10 : au moins un épique.</p>${pityBar('sa')}<div class="row-btn"><button class="prim" data-sum="sa" ${S.sa<1?'disabled':''}>Invoquer (${S.sa})</button><button class="prim" data-sum="sa" data-n="10" ${S.sa<10?'disabled':''} title="Au moins un épique garanti">×10</button><button data-buy="sa" ${S.om<1800?'disabled':''}>Acheter · 1 800 ombres</button></div></div>
+ <section><div class="sum"><div class="panel"><h3 style="font-size:20px">${ICO.te.replace('<svg','<svg width="20" height="20"')} Éclat terne</h3><p class="muted small">Commun 70 %, rare 27 %, épique 2,8 %, légendaire 0,2 %. ×10 : au moins un rare.</p>${pityBar('te')}<div class="row-btn"><button class="prim" data-sum="te" ${S.te<1?'disabled':''}>Invoquer (${S.te})</button><button class="prim" data-sum="te" data-n="10" ${S.te<10?'disabled':''} title="Au moins un rare garanti">×10</button><button data-buy="te" ${(S.gem||0)<GEMP.te?'disabled':''}>Acheter · ${GEMP.te} gemmes</button></div></div>
+ <div class="panel"><h3 style="font-size:20px">${ICO.sa.replace('<svg','<svg width="20" height="20"')} Éclat sanglant</h3><p class="muted small">Rare 70 %, épique 25 %, légendaire 5 %. ×10 : au moins un épique.</p>${pityBar('sa')}<div class="row-btn"><button class="prim" data-sum="sa" ${S.sa<1?'disabled':''}>Invoquer (${S.sa})</button><button class="prim" data-sum="sa" data-n="10" ${S.sa<10?'disabled':''} title="Au moins un épique garanti">×10</button><button data-buy="sa" ${(S.gem||0)<GEMP.sa?'disabled':''}>Acheter · ${GEMP.sa} gemmes</button></div></div>
  <div class="panel" style="--fc:${FAMC[featF()]};border-color:var(--fc)"><h3 style="font-size:18px;color:var(--fc)">Famille de la semaine : ${FAC[featF()]}</h3><p class="muted small" style="margin:0">Ses héros ont deux fois plus de chances de sortir, à rareté égale, jusqu’à lundi. Quête de la semaine dans Chaque jour.</p></div>
  <div class="panel"><h3 style="font-size:18px">Héros de Morvane</h3><p class="muted small" style="margin:0">${Object.keys(H).length} héros dans ${FAMS.length} familles. Vous en possédez ${new Set(S.heroes.map(h=>h.id)).size}.</p><p class="small" style="margin:8px 0 0">${Object.values(FAC).join(' · ')}</p></div></div></section></div>`}
-const FWG=15,FWR={sa:1,om:800};
+const FWG=15,FWR={gem:25,om:800};
+function wsaPanel(){const ok=S.wsa!==wk();return `<section class="panel"><h3>Éclat sanglant de la semaine</h3><p class="muted small" style="margin:0 0 8px">Un éclat sanglant offert chaque semaine. Le prochain arrive lundi.</p><button class="prim" data-wsa="1" ${ok?'':'disabled'}>${ok?'Récupérer 1 éclat sanglant':'Déjà récupéré cette semaine'}</button></section>`}
 function fwPanel(){const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};const n=Math.min(S.fw.n,FWG);return `<section class="panel" style="--fc:${FAMC[f]};border-color:var(--fc)"><h3 style="color:var(--fc)">Quête de la semaine : ${FAC[f]}</h3><p class="muted small" style="margin:0">Gagne ${FWG} combats avec au moins 2 héros ${FAMS_N[f]} dans l’équipe. Ses héros sortent aussi deux fois plus souvent à l’invocation.</p><div class="qst"><div><b>${n} / ${FWG} victoires</b> <span class="muted small">${rwTxt(FWR)}</span></div><div class="xp"><i style="width:${n/FWG*100}%;background:var(--fc)"></i></div><button data-fwc="1" ${n<FWG||S.fw.got?'disabled':''}>${S.fw.got?'Récupéré':'Récupérer'}</button></div></section>`}
 function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=S.login.streak;
  const qs=S.q.map((q,k)=>{const d=QP.find(x=>x.id===q.id),v=Math.min(d.g,S.dstat[q.id]||0);return `<div class="qst"><div><b>${d.n}</b> <span class="muted small">${v}/${d.g} · ${rwTxt(d.r)}</span></div><div class="xp"><i style="width:${v/d.g*100}%"></i></div><button data-claimq="${k}" ${q.c||v<d.g?'disabled':''}>${q.c?'Récupéré':'Récupérer'}</button></div>`}).join('');
@@ -1059,15 +1074,16 @@ function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=
  const maxF=Math.min(20,S.dfloor[dunFam]+1);if(dunFloor>maxF)dunFloor=maxF;
  $('#view').innerHTML=`<h2 style="font-size:clamp(24px,3vw,32px)">Chaque jour</h2><p class="muted" style="margin:6px 0 0">Tout se recharge à minuit : récompense de connexion, 3 quêtes, 5 clés de Crypte et 5 tickets d’arène.</p>
  <div class="dgrid">
- <section class="panel"><h3>Connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Reviens chaque jour pour monter jusqu’à l’éclat sanglant du jour 7.</p>
+ <section class="panel"><h3>Connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Chaque jour donne un éclat terne, et le jour 7 ajoute 15 gemmes.</p>
   <div class="days">${LOGIN.map((r,k)=>`<div class="${k+1<ld||(k+1===ld&&S.login.claimed)?'got':''} ${k+1===ld?'now':''}"><b>J${k+1}</b>${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="18" height="18" style="display:block;margin:2px auto"')}${fmt(v)}</span>`).join('')}</div>`).join('')}</div>
   <button class="prim" data-claimlogin="1" ${S.login.claimed?'disabled':''}>${S.login.claimed?'Déjà récupéré aujourd’hui':'Récupérer : '+rwTxt(LOGIN[ld-1])}</button></section>
- <section class="panel"><h3>Quêtes du jour</h3>${qs}<div class="qst"><div><b>Toutes les quêtes</b> <span class="muted small">1 éclat terne et 300 ombres</span></div><div class="xp"><i style="width:${S.q.filter(q=>q.c).length/3*100}%"></i></div><button data-claimall="1" ${!all||S.qall?'disabled':''}>${S.qall?'Récupéré':'Récupérer'}</button></div></section>
+ <section class="panel"><h3>Quêtes du jour</h3>${qs}<div class="qst"><div><b>Toutes les quêtes</b> <span class="muted small">3 gemmes et 300 ombres</span></div><div class="xp"><i style="width:${S.q.filter(q=>q.c).length/3*100}%"></i></div><button data-claimall="1" ${!all||S.qall?'disabled':''}>${S.qall?'Récupéré':'Récupérer'}</button></div></section>
  <section class="panel"><h3>Crypte des reliques</h3><p class="muted small" style="margin:0">Chaque aile donne des objets de son set, plus rares à chaque étage. Un étage de garde avec un boss tous les 5 étages. Clés : <b style="color:var(--ink)">${S.keys}/5</b>.</p>
   <div class="pills">${FAMS.map(f=>`<button data-fam="${f}" class="${dunFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}</div>
   <div class="pills">${Array.from({length:maxF},(_,k)=>k+1).slice(-8).map(f=>`<button data-floor="${f}" class="${dunFloor===f?'on':''}">Étage ${f}${f<=S.dfloor[dunFam]?' ✓':''}</button>`).join('')}</div>
   <p class="small" style="margin:4px 0 10px">Étage ${dunFloor} : ennemis niv. ${flvl(dunFloor)}${dunFloor%5===0?', boss de garde':''}. Set ${SET[dunFam].t2} (2 pièces), ${SET[dunFam].t3} (3 pièces).</p>
   <button class="prim" data-dun="${dunFam}|${dunFloor}" ${S.keys<1||!S.team.length?'disabled':''}>Entrer (1 clé)</button></section>
+ ${wsaPanel()}
  ${fwPanel()}
  ${clanPanel()}
  <section class="panel wide"><h3>Arène</h3><p class="muted small" style="margin:0">Rang <b style="color:var(--gold)">${rank(S.glory)}</b> · ${fmt(S.glory)} points de gloire · tickets : <b style="color:var(--ink)">${S.tix}/5</b>. Une défaite coûte 5 points.</p>
@@ -1089,8 +1105,8 @@ function trand(f){let x=f*9301+49297;return ()=>{x=(x*9301+49297)%233280;return 
 function tFoes(f){const r=trand(f),m=tmod(f),n=m.k==='swarm'?5:f%10===0?3:Math.min(4,2+Math.floor(f/8));const L=tlvl(f);
  return Array.from({length:n},(_,k)=>{if(f%10===0&&k===0)return {base:EN[TBOSS[(f/10-1)%TBOSS.length]],lvl:L+2,mod:{hp:2.6,atk:1.12,def:1.05,spd:5,boss:1}};const b=EN[TREG[Math.floor(r()*TREG.length)]];
   const mod={hp:1.15,atk:1.15,def:1,spd:2};if(m.k==='brut')mod.atk*=1.3;if(m.k==='iron')mod.def*=1.4;if(m.k==='fast')mod.spd+=20;if(m.k==='swarm'){mod.hp*=.7;mod.atk*=.8}if(m.k==='giant'&&k===0)mod.hp*=2;return {base:b,lvl:L,mod}})}
-const trew=f=>f%10===0?(f===50?{sa:3,ess:40,hero:1}:{sa:1,ess:15,relic:1}):f%5===0?{te:2,ess:6}:{om:200+f*40,ess:1+Math.floor(f/10)};
-const trTxt=r=>[r.om?`${fmt(r.om)} ombres`:'',r.te?`${r.te} éclats ternes`:'',r.sa?`${r.sa} éclat${r.sa>1?'s':''} sanglant${r.sa>1?'s':''}`:'',r.ess?`${r.ess} essences`:'',r.relic?'1 relique légendaire unique':'',r.hero?'1 héros légendaire au choix du destin':''].filter(Boolean).join(', ');
+const trew=f=>f%10===0?(f===50?{gem:100,ess:40,hero:1}:{gem:25,ess:15,relic:1}):f%5===0?{gem:8,ess:6}:{om:200+f*40,ess:1+Math.floor(f/10)};
+const trTxt=r=>[r.om?`${fmt(r.om)} ombres`:'',r.gem?`${r.gem} gemmes`:'',r.ess?`${r.ess} essences`:'',r.relic?'1 relique légendaire unique':'',r.hero?'1 héros légendaire au choix du destin':''].filter(Boolean).join(', ');
 let towerSel=null;
 function vTower(){setBg('img/bg6.jpg');const top=S.tower||0;if(towerSel===null||towerSel>top+1)towerSel=Math.min(50,top+1);const f=towerSel,m=tmod(f),foes=tFoes(f);
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">La Tour des Damnés</h2><p class="lore" style="margin:6px 0 0">Cinquante étages vers le ciel noir. Chaque étage impose sa règle, chaque dixième garde un boss. Les récompenses ne se gagnent qu’une fois.</p></div><div class="tprog"><b>${top}</b>/50<small>étages vaincus</small></div></div>
@@ -1104,8 +1120,8 @@ function vTower(){setBg('img/bg6.jpg');const top=S.tower||0;if(towerSel===null||
 function startTower(f){const m=tmod(f);if(startFight({kind:'tower',f,mod:m.k,title:`Tour des Damnés, étage ${f}`,sub:`${m.n} : ${m.d}`,bg:6,foes:tFoes(f)})){
  B.units.filter(u=>u.side==='a').forEach(u=>{if(m.k==='poison'){u.fx.push({t:'poison',d:3},{t:'poison',d:3})}if(m.k==='weak')u.fx.push({t:'weak',d:3})});upd()}}
 let summoning=false;
-function rollRar(k){const r=Math.random();return k==='te'?(r<.005?'l':r<.07?'e':r<.45?'r':'c'):(r<.06?'l':r<.38?'e':'r')}
-const PITY={te:{r:'e',n:30},sa:{r:'l',n:40}};
+function rollRar(k){const r=Math.random();return k==='te'?(r<.002?'l':r<.03?'e':r<.30?'r':'c'):(r<.05?'l':r<.30?'e':'r')}
+const PITY={te:{r:'e',n:60},sa:{r:'l',n:40}};
 const featF=()=>{let h=7;for(const c of wk())h=(h*31+c.charCodeAt(0))%100003;return FAMS[h%FAMS.length]};
 function pickId(rar){const p=POOL[rar],f=p.filter(id=>H[id].fac===featF()),o=p.filter(id=>H[id].fac!==featF());if(!f.length)return rnd(p);return Math.random()<2*f.length/(2*f.length+o.length)?rnd(f):rnd(o)}
 function pull(rar,k){const id=pickId(rar);let h=S.heroes.find(x=>x.id===id),note,nw=false;
@@ -1371,7 +1387,7 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
    if(st.boss)track('boss');
    if(Math.random()<.75+dd*.1){const it=genItem(c.si+dd*5,null,D.b);S.inv.push(it);lines.push(itLine(it))}
    if(dd&&Math.random()<.5){const e=1+dd;S.ess+=e;lines.push(`${e} essences d’ascension`)}
-   if(first){spg(dd,c.si+1);S.te+=1+dd;lines.push(`${1+dd} éclat${dd?'s':''} terne${dd?'s':''} (première victoire)`);if(st.boss){S.sa++;lines.push('1 éclat sanglant (boss vaincu)')}}else if(Math.random()<.15){S.te++;lines.push('1 éclat terne')}
+   if(first){spg(dd,c.si+1);if(st.boss){S.te++;lines.push('1 éclat terne (boss final vaincu)')}}
    const fin=first&&c.si===STG.length-1;if(first&&c.si===11&&!dd)extra='<p>Azhrak est tombé. Trois nouveaux chapitres s’ouvrent, et le Cauchemar aussi.</p>';if(fin){head=dd===2?'L’Enfer est vaincu':'Morvane respire';extra=dd<2?`<p>Le Colosse est tombé, la campagne est terminée. La difficulté <b style="color:${DIF[dd+1].c}">${DIF[dd+1].n}</b> est maintenant ouverte dans la Campagne : mêmes lieux, ennemis bien plus forts, meilleures récompenses.</p>`:'<p>Vous avez terminé la campagne dans sa difficulté la plus dure. Respect.</p>'}
    btns=`${c.si+1<STG.length&&c.si+1<=pg(dd)?`<button class="prim" data-stage="${c.si+1}">Niveau suivant</button>`:''}<button data-stage="${c.si}">Rejouer</button><button data-go="camp">Campagne</button>`}
   else if(c.kind==='dun'){const om=80+30*c.f,xp=50+30*c.f;S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);track('dun');
@@ -1380,7 +1396,7 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
    if(c.f>S.dfloor[c.fam]){S.dfloor[c.fam]=c.f;lines.push(`Étage ${c.f+1} débloqué dans l’aile ${FAMS_N[c.fam]}`)}
    btns=`${c.f<20&&S.keys>0?`<button class="prim" data-dun="${c.fam}|${c.f+1}">Étage suivant (1 clé)</button>`:''}<button data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Rejouer (1 clé)</button><button data-go="daily">Chaque jour</button>`}
   else if(c.kind==='tower'){track('tower');const first=c.f>(S.tower||0);giveXp(60+25*c.f,lines);
-   if(first){S.tower=c.f;const r=trew(c.f);if(r.om)S.om+=r.om;if(r.te)S.te+=r.te;if(r.sa)S.sa+=r.sa;if(r.ess)S.ess+=r.ess;lines.push(trTxt(r));
+   if(first){S.tower=c.f;const r=trew(c.f);if(r.om)S.om+=r.om;if(r.gem)S.gem=(S.gem||0)+r.gem;if(r.ess)S.ess+=r.ess;lines.push(trTxt(r));
     if(r.relic){const it=genItem(10+c.f/2,null,1);it.n=['Couronne des Damnés','Lame du Dixième Cercle','Suaire de la Tour','Cœur du Sommet'][(c.f/10-1)%4];it.rar='l';it.st=Object.fromEntries(Object.entries(it.st).map(([k,v])=>[k,Math.round(v*1.3)]));it.sub=genSub('l',it.lv);S.inv.push(it);lines.push(itLine(it))}
     if(r.hero){const own=new Set(S.heroes.map(h=>h.id)),pool=POOL.l.filter(id=>!own.has(id)),id=rnd(pool.length?pool:POOL.l);let nm;if(pool.length){addHero(id).asc=0;nm=`${H[id].n} rejoint vos rangs`}else{const x=pull('l','sa');nm=`${H[x.h.id].n} (${x.note})`}lines.push(`<b style="color:${RAR.l.c}">${nm}</b>`)}
     if(c.f===50){head='Le sommet';extra='<p>Vous avez vaincu la Tour des Damnés. Peu de héros de Morvane peuvent en dire autant.</p>'}}
@@ -1405,34 +1421,34 @@ function genItem(s,fam,boost){const slot=rnd(Object.keys(SLN)),r=Math.random()-(
 
 
 /* ---------- histoire ---------- */
-const SPK={n:{n:''},vesperine:{e:'vesperine'},tibalt:{h:'tibalt'},grisaille:{h:'grisaille'},corbeau:{h:'corbeau'},prevot:{e:'prevot'},nebreuse:{e:'nebreuse'},azhrak:{e:'azhrak'},acolyte:{e:'acolyte'},noye:{e:'noye'},creux:{e:'creux'}};
+const SPK={n:{n:''},vesperine:{e:'vesperine'},tibalt:{h:'tibalt'},grisaille:{h:'grisaille'},corbeau:{h:'corbeau'},prevot:{e:'prevot'},nebreuse:{e:'nebreuse'},azhrak:{e:'azhrak'},acolyte:{e:'acolyte'},sorciere:{e:'sorciere'},forgeron:{e:'forgeron'},noye:{e:'noye'},creux:{e:'creux'}};
 const STORY={
-0:{i:[['n','Ourle, la nuit où les cloches se sont tues. Sous la terre, quelque chose gratte.'],['tibalt','Trente ans que je creuse ici. Trente ans que les morts restent couchés. Et ce soir, ils frappent au bois.'],['grisaille','Alors ferme ta pelle et ouvre les yeux, fossoyeur. Ils sortent.'],['corbeau','Mes corbeaux tournent au-dessus des tombes. Ils ne mangent pas. Ils ont peur.']],o:[['tibalt','Des goules. Encore chaudes de cendre.'],['corbeau','Elles ne se sont pas levées seules. Quelqu’un les appelle, plus bas, sous la colline.']]},
-1:{i:[['n','La chapelle d’Ourle. Les cierges brûlent à l’envers, la flamme tournée vers le sol.'],['acolyte','Le Puits a soif. Le Puits boit les prières. Vos prières.'],['grisaille','Des acolytes. Je déteste les gens qui parlent au pluriel d’un trou.']],o:[['corbeau','Ils portaient le sceau du Prévôt. Le vieux gardien du cimetière est mort il y a dix hivers.'],['tibalt','Je l’ai enterré moi-même. Bien profond.']]},
-2:{i:[['n','Le mur des gisants. Les statues de pierre ont tourné la tête vers les vivants.'],['creux','…'],['tibalt','Un chevalier creux. L’armure tient debout, mais il n’y a plus personne dedans.'],['grisaille','Parfait. Personne pour crier.']],o:[['corbeau','Derrière le mur, la crypte du Prévôt est ouverte. J’entends une cloche.']]},
-3:{i:[['n','Au fond de la crypte, un glas sonne pour des morts qui ne veulent plus mourir.'],['prevot','Fossoyeur. Tu m’as couché dans la terre. Le Puits m’en a sorti. Il me paie mieux que toi.'],['tibalt','Tu étais un homme juste, Prévôt.'],['prevot','J’étais un homme. Maintenant je suis une promesse. Morvane entière descendra.']],o:[['prevot','Le Puits… ne vous laissera pas…'],['corbeau','Il a parlé du Puits. Les vieux contes disaient qu’il dort sous les Marais de Velne.'],['grisaille','Alors on va se mouiller les pieds.']]},
-4:{i:[['n','Les Marais de Velne. L’eau est noire et immobile, comme un miroir qui aurait oublié le ciel.'],['noye','Venez danser… la reine vous attend… sous l’eau il fait si calme…'],['grisaille','Je connais cette voix. Je l’ai entendue le jour où je me suis noyé.']],o:[['tibalt','Noyé ? Tu ne m’avais jamais dit ça.'],['grisaille','Tu ne m’avais jamais demandé pourquoi je n’ai pas froid.']]},
-5:{i:[['n','Des aboiements sans souffle traversent la brume. Des chiens faits d’os, lâchés pour la chasse.'],['corbeau','Les molosses de la reine. Ils ne mordent pas pour tuer. Ils mordent pour ramener.']],o:[['corbeau','La meute fuyait vers le centre du marais. Vers une lumière sous l’eau.']]},
-6:{i:[['n','Le bal englouti. Des couples de noyés tournent lentement, à mi-hauteur, au-dessus de l’eau.'],['grisaille','Ma sœur dansait comme ça. Avant.'],['tibalt','Reste avec nous, Grisaille. Ne regarde pas leurs visages.']],o:[['grisaille','Elle n’était pas parmi eux. Tant mieux. Ou tant pis.']]},
-7:{i:[['n','Nébreuse, reine des Brumes, se lève au milieu du marais. Sa robe est faite de l’eau elle-même.'],['nebreuse','Grisaille. Mon chevalier perdu. Tu es revenu prendre ta place à ma cour.'],['grisaille','Je suis revenu reprendre ce que tu m’as volé.'],['nebreuse','Ton souffle ? Il est au fond, avec les autres. Le Puits les garde tous.']],o:[['nebreuse','Le Puits… s’éveille… il vous avalera, comme il m’a avalée…'],['grisaille','Elle aussi, il l’avait prise. Personne ne choisit d’être reine des noyés.'],['corbeau','Alors il faut descendre jusqu’à lui. Jusqu’à la Bouche.']]},
-8:{i:[['n','Sous Morvane s’ouvre une gorge de pierre. L’air est chaud, et il respire.'],['tibalt','J’ai creusé toute ma vie. Jamais aussi profond.'],['corbeau','Mes corbeaux refusent d’aller plus loin. Je vais devoir voir avec mes propres yeux.']],o:[['grisaille','Les murs bougent. Comme une gorge qui avale.']]},
-9:{i:[['n','Des chevaliers creux montent la garde, alignés comme des dents.'],['creux','…'],['tibalt','Ce sont les armures des templiers du Suaire. Ils sont descendus il y a un siècle. Aucun n’est remonté.']],o:[['tibalt','Reposez enfin, frères. Je finirai votre garde à votre place.']]},
-10:{i:[['n','Le ventre du monde. Des os, des cloches, des couronnes de noyés. Tout ce que le Puits a mangé.'],['corbeau','Tout ce qui est mort à Morvane finit ici. Ce n’est pas un monstre. C’est une faim.'],['grisaille','Une faim, ça se tue aussi. On arrête de la nourrir.']],o:[['corbeau','Je le sens. Il est juste en dessous. Et il sait que nous venons.']]},
-11:{i:[['n','Au fond du Puits, Azhrak ouvre les yeux. Ils sont aussi grands que des portes.'],['azhrak','Petites flammes. Vous avez marché si loin pour vous offrir. Je vous remercie.'],['tibalt','On ne vient pas s’offrir. On vient te reboucher.'],['azhrak','J’ai mangé des rois, des saints et des reines. Je mangerai un fossoyeur.']],o:[['n','Azhrak s’effondre dans sa propre gorge. Pour la première fois depuis mille hivers, le Puits se tait.'],['grisaille','J’ai froid. C’est la première fois depuis que je suis mort.'],['corbeau','Ton souffle t’est rendu, petit. Profite. Morvane respire, pour l’instant.'],['tibalt','Pour l’instant ?'],['corbeau','Un trou pareil ne se ferme jamais tout à fait. Dans le Cauchemar, il rêve encore de nous.']]},
-12:{i:[['n','Trois lunes après la chute d’Azhrak. Au nord, un palais en ruine s’est rallumé.'],['corbeau','Quand un grand prédateur meurt, les petits sortent de leurs trous. Et ceux-là ont soif.'],['grisaille','Des vampires. Au moins, eux, ils respirent encore. Enfin, presque.']],o:[['tibalt','Ces servants portaient des livrées. Quelqu’un tient une cour ici.']]},
-13:{i:[['n','Une galerie de portraits. Sur chaque toile, les yeux suivent les vivants.'],['grisaille','Je n’aime pas qu’on me regarde quand je me bats.'],['corbeau','Alors frappe vite.']],o:[['corbeau','Le dernier portrait est vide. Le cadre porte un nom : Vespérine.']]},
-14:{i:[['n','Le bal des affamés. Les musiciens jouent avec des os, la musique a le goût du sang.'],['tibalt','On n’est pas invités.'],['grisaille','On ne l’a jamais été nulle part.']],o:[['n','La musique s’arrête net. Au fond de la salle, une femme applaudit lentement.']]},
-15:{i:[['vesperine','Des invités, enfin. Le Puits nourrissait tout le monde. Depuis que vous l’avez tué, ma cour a faim.'],['tibalt','Alors c’est nous que tu veux manger.'],['vesperine','Vous, puis Morvane. On m’a appris à finir mon assiette.'],['corbeau','Son sang la protège. Il faudra frapper plus fort que son bouclier.']],o:[['vesperine','Le sang… se souvient… la forêt… boira le reste…'],['corbeau','La forêt ? Il n’y a pas de forêt au sud. Il n’y en avait pas hier.']]},
-16:{i:[['n','En une nuit, une forêt a poussé sur les tombes d’Ourle. Les arbres ont des visages.'],['tibalt','Mon cimetière. Ils ont planté des arbres dans mon cimetière.'],['corbeau','Pas planté. Poussé. Les racines boivent les morts.']],o:[['grisaille','Les ronces repoussent derrière nous. Cette forêt ne veut pas qu’on reparte.']]},
-17:{i:[['n','Un cercle de sorcières danse autour d’un feu vert.'],['corbeau','Mes sœurs du Sabbat… Je les ai connues avant qu’elles ne parlent aux arbres.'],['grisaille','Tu les connais ? Dis-leur de se pousser.'],['corbeau','Elles ne m’entendent plus.']],o:[['corbeau','Elles servent l’Arbre-Mère. Il pousse là où le Puits a saigné.']]},
-18:{i:[['n','Le cœur des épines. Le sol bat comme un cœur, sous l’écorce.'],['tibalt','Reste derrière moi, Corbeau. Les ronces visent les plus fragiles.']],o:[['corbeau','Le voilà. Le premier arbre. Celui dont tous les autres sont nés.']]},
-19:{i:[['n','L’Arbre-Mère se penche. Ses branches sont des bras, ses fruits sont des crânes.'],['corbeau','Tant que ses ronces vivent, il ne sent presque rien. Coupez les ronces d’abord.'],['tibalt','Un arbre, c’est du bois. Le bois, ça se coupe.']],o:[['n','L’Arbre-Mère se fend en deux. De la sève de bronze coule de son tronc.'],['grisaille','Du bronze ? Dans un arbre ?'],['corbeau','Quelqu’un l’a nourri. Avec du métal fondu. Ça vient des montagnes.']]},
-20:{i:[['n','Les portes de la Cité d’Airain. Derrière, des marteaux frappent sans jamais s’arrêter.'],['tibalt','Une forge qui travaille seule depuis mille ans.'],['grisaille','Et elle fabrique quoi ?'],['corbeau','Des soldats qui n’ont jamais été vivants. Donc qui ne mourront jamais.']],o:[['tibalt','Ils se relèvent si on ne brise pas le noyau. Visez la poitrine.']]},
-21:{i:[['n','La salle des engrenages. Chaque roue fait tourner une autre roue, jusqu’au fond de la montagne.'],['grisaille','Tout est relié. Si on casse le bon rouage…'],['corbeau','… tout s’arrête. Ou tout explose.']],o:[['grisaille','J’ai entendu une voix dans les machines. Elle compte.']]},
-22:{i:[['n','La fournaise. La chaleur fait fondre les cendres sur les épaules de Tibalt.'],['tibalt','Le Suaire est descendu ici aussi. Je reconnais leurs boucliers, fondus dans le métal.']],o:[['corbeau','Au-delà, quelque chose de très grand change de couleur à chaque battement.']]},
-23:{i:[['n','Le Colosse changeant se redresse. Son cœur passe du rouge au bleu, puis au gris acier.'],['corbeau','Il change d’affinité. Aucun de nous ne pourra le battre seul.'],['grisaille','Ça tombe bien. On n’est jamais seuls.'],['tibalt','Pour Ourle. Pour les marais. Pour tous ceux qu’on a enterrés.']],o:[['n','Le Colosse s’effondre. Les marteaux de la Cité se taisent un à un.'],['grisaille','Le Puits, les vampires, la forêt, la forge. Tout ça venait de la même blessure.'],['corbeau','Et la blessure est refermée. Morvane peut dormir.'],['tibalt','Moi aussi, j’espère. Enfin un cimetière calme.']]}
+0:{i:[['n','Ourle, la nuit où les cloches se sont tues. Sous la terre, quelque chose gratte.'],['m','Je suis arrivé au cimetière avec une poignée de compagnons et un éclat de sang dans la poche. On m’a dit que Morvane avait besoin de quelqu’un. Personne n’a dit pourquoi.'],['m','Les tombes s’ouvrent. Les morts sortent. Bon. Au moins, c’est clair.']],o:[['m','Des goules, encore chaudes de cendre. Elles ne se sont pas levées seules. Quelque chose les appelle, plus bas, sous la colline.']]},
+1:{i:[['n','La chapelle d’Ourle. Les cierges brûlent à l’envers, la flamme tournée vers le sol.'],['acolyte','Le Puits a soif. Le Puits boit les prières. Tes prières.'],['m','Des gens qui parlent au pluriel d’un trou. Je n’aime déjà pas cette histoire.']],o:[['m','Ils portaient tous le même sceau, celui du Prévôt. Le gardien du cimetière, mort il y a dix hivers, d’après les registres.']]},
+2:{i:[['n','Le mur des gisants. Les statues de pierre ont tourné la tête vers les vivants.'],['creux','…'],['m','Une armure qui marche, sans personne dedans. Au moins, elle ne criera pas.']],o:[['m','Derrière le mur, la crypte du Prévôt est ouverte. J’entends une cloche qui sonne toute seule.']]},
+3:{i:[['n','Au fond de la crypte, un glas sonne pour des morts qui ne veulent plus mourir.'],['prevot','Un étranger. Le Puits m’a sorti de terre, petit. Il paie mieux que les vivants.'],['m','Tu étais le gardien de ces tombes.'],['prevot','J’étais un homme. Maintenant je suis une promesse. Morvane entière descendra.']],o:[['prevot','Le Puits… ne te laissera pas…'],['m','Le Puits. Les vieux contes disent qu’il dort sous les Marais de Velne. Je vais me mouiller les pieds.']]},
+4:{i:[['n','Les Marais de Velne. L’eau est noire et immobile, comme un miroir qui aurait oublié le ciel.'],['noye','Viens danser… la reine t’attend… sous l’eau il fait si calme…'],['m','Non merci. Je danse mal, et je respire encore.']],o:[['m','Chaque noyé que je renvoie au fond me regarde comme s’il me reconnaissait. Je n’aime pas ça du tout.']]},
+5:{i:[['n','Des aboiements sans souffle traversent la brume. Des chiens faits d’os, lâchés pour la chasse.'],['m','Ils ne mordent pas pour tuer. Ils mordent pour ramener. Quelqu’un veut me voir.']],o:[['m','La meute fuyait vers le centre du marais, vers une lumière qui brille sous l’eau.']]},
+6:{i:[['n','Le bal englouti. Des couples de noyés tournent lentement, à mi-hauteur, au-dessus de l’eau.'],['m','Ne pas regarder leurs visages. Ne pas compter. Avancer.']],o:[['m','La musique s’éteint. Au milieu du marais, l’eau se soulève comme une robe.']]},
+7:{i:[['n','Nébreuse, reine des Brumes, se lève au milieu du marais. Sa robe est faite de l’eau elle-même.'],['nebreuse','Un vivant, à ma cour. Reste. Tu verras, on oublie vite le goût de l’air.'],['m','Je ne suis pas venu danser. Je suis venu trouver ce qui t’a fait reine.'],['nebreuse','Le Puits. Il garde nos souffles au fond. Le tien aussi, bientôt.']],o:[['nebreuse','Le Puits… s’éveille… il t’avalera, comme il m’a avalée…'],['m','Personne ne choisit d’être reine des noyés. Elle aussi, il l’avait prise. Alors je descends jusqu’à lui.']]},
+8:{i:[['n','Sous Morvane s’ouvre une gorge de pierre. L’air est chaud, et il respire.'],['m','Chaque pas plus bas, la lumière de mes torches devient plus petite. Mes compagnons ne disent plus rien.']],o:[['m','Les murs bougent. Comme une gorge qui avale.']]},
+9:{i:[['n','Des chevaliers creux montent la garde, alignés comme des dents.'],['creux','…'],['m','Les armures portent un vieux sceau. Des templiers descendus il y a un siècle. Aucun n’est remonté.']],o:[['m','Reposez enfin. Je finirai votre garde à votre place.']]},
+10:{i:[['n','Le ventre du monde. Des os, des cloches, des couronnes de noyés. Tout ce que le Puits a mangé.'],['m','Ce n’est pas un monstre. C’est une faim. Et une faim, on arrête de la nourrir.']],o:[['m','Je le sens. Il est juste en dessous. Et il sait que je viens.']]},
+11:{i:[['n','Au fond du Puits, Azhrak ouvre les yeux. Ils sont aussi grands que des portes.'],['azhrak','Petite flamme. Tu as marché si loin pour t’offrir. Je te remercie.'],['m','Je ne viens pas m’offrir. Je viens te reboucher.'],['azhrak','J’ai mangé des rois, des saints et des reines. Je mangerai un inconnu.']],o:[['n','Azhrak s’effondre dans sa propre gorge. Pour la première fois depuis mille hivers, le Puits se tait.'],['m','Morvane respire. Pour l’instant. Un trou pareil ne se referme jamais tout à fait. Dans le Cauchemar, il rêve encore de moi.']]},
+12:{i:[['n','Trois lunes après la chute d’Azhrak. Au nord, un palais en ruine s’est rallumé.'],['m','Quand un grand prédateur meurt, les petits sortent de leurs trous. Et ceux-là ont soif.']],o:[['m','Ces servants portaient des livrées propres. Quelqu’un tient une cour ici, et tient à ses manières.']]},
+13:{i:[['n','Une galerie de portraits. Sur chaque toile, les yeux suivent les vivants.'],['m','Je n’aime pas qu’on me regarde quand je me bats. Alors je vais frapper vite.']],o:[['m','Le dernier cadre est vide. Il porte un nom gravé dans l’or : Vespérine.']]},
+14:{i:[['n','Le bal des affamés. Les musiciens jouent avec des os, et la musique a le goût du sang.'],['m','Je ne suis pas invité. Je ne l’ai jamais été nulle part. Ça ne m’a jamais arrêté.']],o:[['n','La musique s’arrête net. Au fond de la salle, une femme applaudit lentement.']]},
+15:{i:[['vesperine','Un invité, enfin. Le Puits nourrissait tout le monde. Depuis que tu l’as tué, ma cour a faim.'],['m','Alors c’est moi que tu veux manger.'],['vesperine','Toi, puis Morvane. On m’a appris à finir mon assiette.'],['m','Son sang la protège comme une armure. Il faudra frapper plus fort que son bouclier.']],o:[['vesperine','Le sang… se souvient… la forêt… boira le reste…'],['m','Une forêt ? Il n’y avait pas de forêt au sud. Pas hier.']]},
+16:{i:[['n','En une nuit, une forêt a poussé sur les tombes d’Ourle. Les arbres ont des visages.'],['m','Le cimetière où tout a commencé. Les racines boivent les morts que j’ai rendormis.']],o:[['m','Les ronces repoussent derrière moi. Cette forêt ne veut pas que je reparte.']]},
+17:{i:[['n','Un cercle de sorcières danse autour d’un feu vert.'],['sorciere','Encore un qui croit pouvoir couper la forêt. Les racines ont une longue mémoire, voyageur.'],['m','Moi aussi. Et j’ai une hache.']],o:[['m','Elles servaient toutes l’Arbre-Mère. Il pousse là où le Puits a saigné.']]},
+18:{i:[['n','Le cœur des épines. Le sol bat comme un cœur, sous l’écorce.'],['m','Les ronces visent toujours les plus fragiles de mon équipe. Je reste devant.']],o:[['m','Le voilà. Le premier arbre. Celui dont tous les autres sont nés.']]},
+19:{i:[['n','L’Arbre-Mère se penche. Ses branches sont des bras, ses fruits sont des crânes.'],['m','Tant que ses ronces vivent, il ne sent presque rien. Couper les ronces d’abord, le tronc ensuite.']],o:[['n','L’Arbre-Mère se fend en deux. De la sève de bronze coule de son tronc.'],['m','Du bronze, dans un arbre. Quelqu’un l’a nourri avec du métal fondu. Ça vient des montagnes.']]},
+20:{i:[['n','Les portes de la Cité d’Airain. Derrière, des marteaux frappent sans jamais s’arrêter.'],['m','Une forge qui travaille seule depuis mille ans, et qui fabrique des soldats qui n’ont jamais été vivants.']],o:[['m','Ils se relèvent tant que leur noyau tient. Viser la poitrine.']]},
+21:{i:[['n','La salle des engrenages. Chaque roue fait tourner une autre roue, jusqu’au fond de la montagne.'],['m','Tout est relié. Si je casse le bon rouage, tout s’arrête. Ou tout explose.']],o:[['m','Il y a une voix dans les machines. Elle compte. Elle compte à rebours.']]},
+22:{i:[['n','La fournaise. La chaleur fait fondre la cendre sur mes épaules.'],['forgeron','Du métal neuf ! Viens, viens, je vais te donner une forme utile.']],o:[['m','Au-delà de la fournaise, quelque chose de très grand change de couleur à chaque battement.']]},
+23:{i:[['n','Le Colosse changeant se redresse. Son cœur passe du rouge au bleu, puis au gris acier.'],['m','Il change d’affinité à chaque battement. Un seul héros ne suffira pas. Il me faut une vraie équipe.'],['m','Pour Ourle. Pour les marais. Pour tous ceux que Morvane a avalés.']],o:[['n','Le Colosse s’effondre. Les marteaux de la Cité se taisent un à un.'],['m','Le Puits, les vampires, la forêt, la forge. Tout venait de la même blessure. Elle est refermée.'],['m','Morvane peut dormir. Moi, je garde mon équipe prête. Les blessures, ici, se rouvrent toujours.']]}
 };
-function spkInfo(k){const o=SPK[k]||{};if(o.h)return {n:H[o.h].n,img:H[o.h].look.img,c:FAMC[H[o.h].fac],side:'l'};if(o.e)return {n:EN[o.e].n.split(',')[0],img:EN[o.e].look.img,c:'#d04558',side:'r'};return {n:'',img:null,c:'var(--mute)',side:'n'}}
+function spkInfo(k){if(k==='m'){const a=S.avatar&&H[S.avatar];return {n:S.name||'Toi',img:a?a.look.img:null,c:a?FAMC[a.fac]:'var(--gold)',side:'l'}}const o=SPK[k]||{};if(o.h)return {n:H[o.h].n,img:H[o.h].look.img,c:FAMC[H[o.h].fac],side:'l'};if(o.e)return {n:EN[o.e].n.split(',')[0],img:EN[o.e].look.img,c:'#d04558',side:'r'};return {n:'',img:null,c:'var(--mute)',side:'n'}}
 function showStory(lines,bg,done){let o=document.getElementById('story');if(o)o.remove();o=document.createElement('div');o.id='story';let i=0,typing=null,full='';
  o.innerHTML=`<div class="stbg" style="background-image:url('${bg}')"></div><button class="stskip">Passer ›</button><div class="stpor"></div><div class="stbox"><b class="stn"></b><p class="stt"></p><span class="stnext">Toucher pour continuer</span></div>`;document.body.appendChild(o);
  const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),300);done&&done()};
@@ -1441,9 +1457,9 @@ function showStory(lines,bg,done){let o=document.getElementById('story');if(o)o.
   const el=o.querySelector('.stt');full=t;el.textContent='';let j=0;clearInterval(typing);typing=setInterval(()=>{j+=2;el.textContent=full.slice(0,j);if(j>=full.length){clearInterval(typing);typing=null}},18);try{tone(sp.side==='r'?110:220,sp.side==='r'?90:240,.08,'triangle',.03)}catch(e){}};
  o.addEventListener('click',e=>{e.stopPropagation();if(e.target.classList.contains('stskip')){clearInterval(typing);return end()}if(typing){clearInterval(typing);typing=null;o.querySelector('.stt').textContent=full;return}i++;if(i>=lines.length)return end();show()});show()}
 /* ---------- tutoriel ---------- */
-const TUT={0:['camp','Bienvenue à Morvane','Ton équipe de départ t’attend : Tibalt le tank, Grisaille l’attaquant, Mère Corbeau la soigneuse. Lance le niveau 1-1 pour ton premier combat.'],
+const TUT={0:['camp','Bienvenue à Morvane','Ton équipe de départ t’attend : ton avatar, Tibalt le tank, Grisaille l’attaquant et Mère Corbeau la soigneuse. Lance le niveau 1-1 pour ton premier combat.'],
 1:['combat','Ton premier combat','Un héros joue quand sa jauge dorée est pleine : plus il est rapide, plus il joue souvent. Choisis une compétence en bas, puis touche un ennemi. Les A2 et A3 sont plus fortes mais ont une recharge. Vise l’affinité faible : Sang bat Givre, Givre bat Fer, Fer bat Sang. Un ennemi qui provoque doit être visé en premier.'],
-2:['camp','Bien joué','Tu as gagné un éclat terne. Ouvre l’onglet Invocation pour appeler un nouveau héros.'],
+2:['camp','Bien joué','Tu as des éclats ternes en réserve. Ouvre l’onglet Invocation pour appeler un nouveau héros.'],
 3:['inv','Le Puits aux âmes','Brise ton éclat terne. Un doublon n’est jamais perdu : il éveille le héros que tu as déjà.'],
 4:['heros','Renforce ton équipe','Ici tu infuses des niveaux, tu équipes et améliores les objets, et tu composes l’équipe (4 héros max). 2 héros d’une même famille donnent une synergie, 2 objets d’un même set un bonus.'],
 5:['daily','Chaque jour','Récupère ta récompense de connexion et tes quêtes. La Crypte donne l’équipement des sets, l’Arène de la gloire et des ombres. Bonne chasse.']};
@@ -1495,10 +1511,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.upg){const it=S.inv.find(i=>i.uid===+d.upg),c=upCost(it);if(it.up<10&&S.om>=c){S.om-=c;it.up++;track('up');play('shield');save();renderRes()}if(view==='invent'){vInvent();const e=document.getElementById('it'+d.upg);if(e)e.classList.add('flash');return}return vHeros()}
  if(d.achc){const a=ACH.find(x=>x[0]===d.achc);if(a&&S.ach[a[0]]===1){give(a[4]);S.ach[a[0]]=2;play('heal');save();renderRes();dotUpd()}return vAch()}
  if(d.ptitle!==undefined){S.title=d.ptitle||'';save();renderRes();return vAch()}
+ if(d.wsa){if(S.wsa!==wk()){S.wsa=wk();S.sa++;play('heal');save();renderRes()}return vDaily()}
  if(d.fwc){if(S.fw&&S.fw.n>=FWG&&!S.fw.got){S.fw.got=1;give(FWR);play('heal');save();renderRes()}return vDaily()}
  if(d.claimlogin){if(!S.login.claimed){give(LOGIN[S.login.streak-1]);S.login.claimed=true;play('heal');save();renderRes()}return vDaily()}
  if(d.claimq!==undefined){const q=S.q[+d.claimq],qd=QP.find(x=>x.id===q.id);if(!q.c&&(S.dstat[q.id]||0)>=qd.g){q.c=1;give(qd.r);play('heal');save();renderRes()}dotUpd();return vDaily()}
- if(d.claimall){if(!S.qall&&S.q.every(q=>q.c)){S.qall=1;give({te:1,om:300});play('reveal','e');save();renderRes()}dotUpd();return vDaily()}
+ if(d.claimall){if(!S.qall&&S.q.every(q=>q.c)){S.qall=1;give({gem:3,om:300});play('reveal','e');save();renderRes()}dotUpd();return vDaily()}
  if(d.fam){dunFam=d.fam;dunFloor=Math.min(20,S.dfloor[dunFam]+1);return vDaily()}
  if(d.floor){dunFloor=+d.floor;return vDaily()}
  if(d.dun){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}const [f,n]=d.dun.split('|');return startDungeon(f,+n)}
@@ -1508,7 +1525,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.clan){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}return startClan()}
  if(d.ctier!==undefined){const k=+d.ctier,t=CTI[k];if(S.clan.dmg>=t.d&&!S.clan.got.includes(k)){S.clan.got.push(k);give(t.r);play('reveal','e');save();renderRes()}return vDaily()}
  if(d.reroll){genArena();return vDaily()}
- if(d.buy){const c=d.buy==='te'?350:1800;if(S.om>=c){S.om-=c;S[d.buy]++;save();renderRes();vInv()}return}
+ if(d.buy){const c=GEMP[d.buy];if((S.gem||0)>=c){S.gem-=c;S[d.buy]++;save();renderRes();vInv()}return}
  if(t.id==='reset'){if(t.dataset.c){localStorage.removeItem&&(()=>{try{localStorage.removeItem(KEY)}catch(e){}})();fresh();save();t.textContent='Recommencer la partie';delete t.dataset.c;selHero=null;lastSum=[];return go('camp')}t.dataset.c=1;t.textContent='Confirmer : tout effacer';return}
  if(!B)return;
  if(t.id==='bAuto'){B.auto=B0.auto=!B.auto;t.classList.toggle('on',B.auto);if(B.wait&&B.auto)B.wait(ai(B.cur));upd();return}
@@ -1538,10 +1555,15 @@ function showHome(){if(document.getElementById('home'))return;const d=document.c
  ${started?`<div class="meta">${S.heroes.length} héros · niveau max ${lv} · campagne ${pg(0)}/${STG.length}</div>`:''}
  ${S.off&&S.off.om?`<div class="panel" style="text-align:left"><b style="color:var(--gold)">Pendant ton absence</b> <span class="small muted">(${S.off.h>=1?Math.floor(S.off.h)+' h':Math.round(S.off.h*60)+' min'}, 12 h max)</span><br><span class="small">Ton équipe a récolté ${fmt(S.off.om)} ombres et ${fmt(S.off.xp)} XP par héros.</span><button class="prim" data-hoff="1" style="width:100%;margin-top:8px">Récupérer</button></div>`:''}
  <button data-hsave="1">Sauvegarde</button></div>`;document.body.appendChild(d);try{musicMood('camp')}catch(e){}}
-function leaveHome(){const i=document.getElementById('hname');if(i){S.name=i.value.trim().slice(0,18);save()}const h=document.getElementById('home');if(h)h.remove();renderRes();go(view&&view!=='combat'?view:'camp')}
+const AVC=['ysolde','seraphine','colosseos','kaelis'];let avSel=null;
+function showAvatar(){let d=document.getElementById('avpick');if(d)d.remove();d=document.createElement('div');d.id='avpick';d.style.backgroundImage='url("img/bg1.jpg")';
+ d.innerHTML=`<div class="avb"><h2>Choisis ton avatar</h2><p class="lore">C’est toi qui raconteras cette histoire. Ton éclat sanglant fera venir le héros choisi dans ton équipe.</p><div class="avg">${AVC.map(id=>{const b=H[id];return `<button class="avc ${avSel===id?'on':''}" data-av="${id}" style="--fc:${FAMC[b.fac]};--rc:${RAR[b.rar].c}"><img src="${b.look.img}" alt=""><b>${b.n}</b><small>${b.role} · ${FAC[b.fac]}</small><span>${LORE[id]?LORE[id][0]:''}</span></button>`}).join('')}</div>
+ <button class="prim" data-avgo="1" ${avSel?'':'disabled'} style="padding:13px 26px;font-size:16px">${avSel?'Briser l’éclat sanglant pour '+H[avSel].n.split(' ')[0]:'Choisis un héros'}</button></div>`;document.body.appendChild(d)}
+function pickAvatar(){if(!avSel)return;const id=avSel;S.avatar=id;if(!S.heroes.some(h=>h.id===id)){S.sa=Math.max(0,(S.sa||0)-1);const h=addHero(id);h.asc=0;S.team=[h.uid,...S.team.filter(u=>u!==h.uid)].slice(0,4)}else{const h=S.heroes.find(x=>x.id===id);if(!S.team.includes(h.uid))S.team=[h.uid,...S.team].slice(0,4)}save();renderRes();const d=document.getElementById('avpick');if(d)d.remove();try{play('summon')}catch(e){}toast(`${H[id].n} rejoint ton équipe`);go('camp')}
+function leaveHome(){const iN=document.getElementById('hname');if(iN){S.name=iN.value.trim().slice(0,18);save()}if(!S.avatar){const h=document.getElementById('home');if(h)h.remove();renderRes();return showAvatar()}const i=document.getElementById('hname');if(i){S.name=i.value.trim().slice(0,18);save()}const h=document.getElementById('home');if(h)h.remove();renderRes();go(view&&view!=='combat'?view:'camp')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.hoff&&S.off){const L=[];S.om+=S.off.om;giveXp(S.off.xp,L);S.off=null;save();renderRes();play('heal');toast('Récolte récupérée'+(L.length?' · '+L.join(', '):''));t.closest('.panel').remove()}
- if(d.hgo)leaveHome();if(d.hsave)saveBox();if(t.id==='menu'){if(B){B.dead=1;B=null}showHome()}
+ if(d.hgo)leaveHome();if(d.av){avSel=d.av;showAvatar()}if(d.avgo)pickAvatar();if(d.hsave)saveBox();if(t.id==='menu'){if(B){B.dead=1;B=null}showHome()}
  if(d.svcopy){const ta=$('#svout');ta.select();(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>t.textContent='Copié ✓',()=>{document.execCommand('copy');t.textContent='Copié ✓'})}
  if(d.svdl){const fn='cendres-de-morvane-'+new Date().toISOString().slice(0,10)+'.txt',data=expCode();const blob=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=fn;a.click()};
   if(window.claude&&window.claude.use)window.claude.use('downloads').then(dl=>dl?dl.save({filename:fn,data}):blob()).catch(()=>{});else blob()}
@@ -1551,7 +1573,7 @@ document.addEventListener('input',e=>{if(e.target.id==='rq'){rosterQ=e.target.va
 /* ---------- guildes (Supabase) ---------- */
 const SB_URL='https://fhntvgyavcegatblmddi.supabase.co',SB_KEY='sb_publishable_crq_7tI1Hm00zCtW5Zy6PQ_G9RuHrQY';// à remplir : Project URL et clé publishable (anon) de Supabase
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GP={win:1,boss:3,dun:2,arena:2,clan:3,tower:2},GQT=[{p:60,r:{om:600}},{p:180,r:{te:2}},{p:400,r:{sa:1}}],GIFT=150;
+const GP={win:1,boss:3,dun:2,arena:2,clan:3,tower:2},GQT=[{p:60,r:{om:600}},{p:180,r:{gem:10}},{p:400,r:{gem:25}}],GIFT=150;
 const G={st:'idle',err:'',list:null,me:null,guild:null,members:[],chat:[],gifts:[],sentToday:0,tab:'chat',busy:false};
 function sbImpl(){let sb=null,uid=null,subs=[];
  const load=()=>new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>ko(new Error('script'));document.head.appendChild(s)});
