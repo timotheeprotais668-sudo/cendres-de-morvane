@@ -651,6 +651,12 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .art.evfx::after{content:'';position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 60%,#ffd27a,#ff7a2a 30%,transparent 65%);mix-blend-mode:screen;animation:cfl 1.2s forwards;pointer-events:none}
 .art.evfx img{animation:evpop .9s ease-out}@keyframes evpop{30%{transform:scale(1.04);filter:brightness(1.4)}}
 .evdot{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 8px #ff8a3c;z-index:2}
+
+.tourf{position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--tf) center/100% 100% no-repeat}
+.sc:has(.tourf),.cx:has(.tourf){border-color:transparent!important}
+.sc:has(.tourf){border-width:0!important;background:transparent}.sc:has(.tourf) .scb{z-index:4;top:7%;right:10%}.sc:has(.tourf) .scn{z-index:2;padding-left:10%;padding-right:10%;padding-bottom:17%}
+.cx:has(.tourf) .cxn{z-index:2;padding-left:10%;padding-right:10%;padding-bottom:13%}
+.art:has(.tourf){box-shadow:0 0 50px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 60px #000a}.art:has(.tourf) .artcap{z-index:2;left:10%;right:10%;bottom:12%}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1341,7 +1347,7 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
   <div class="rgrid big">${cards}</div></div>
 `;return}
  $('#view').innerHTML=`<div class="hbar"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher un héros" value="${rosterQ.replace(/"/g,'&quot;')}"></div><div class="hlay"><aside class="hside"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
-  <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>
+  <div class="art"><img src="${b.look.img}" alt="">${tourF(b.rar)}<div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>
   <div>
    <div class="badges"><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><span class="badge" style="color:${AFF[b.aff].c}">◆ ${AFF[b.aff].n}</span><span class="badge">${b.role}</span>${h.ev?`<span class="badge" style="color:var(--gold)">Éveil ${h.ev}/5</span>`:''}${inT?'<span class="badge" style="color:var(--verd)">Dans l’équipe</span>':''}</div>
    <h2 class="hname">${b.n}</h2>
@@ -1372,7 +1378,7 @@ function ascBox(h){const a=h.asc||0,c=ascCost(h),atMax=h.lvl>=maxL(h),can=a<5&&a
 function setBg(src){const l=document.getElementById('bgl');if(!l)return;if(!src){l.style.backgroundImage='none';return}l.style.backgroundImage=`url("${src}")`;const m=src.match(/img\/([a-z]+)\.jpg/);if(m&&H[m[1]]){const im=new Image();im.onerror=()=>{l.style.backgroundImage=`url("img/f_${H[m[1]].fac}.jpg")`};im.src=src}}
 let cxF='all';
 function vCodex(){setBg('img/bg1.jpg');const own={};S.heroes.forEach(h=>own[h.id]=h);const ids=Object.keys(H),n=ids.filter(id=>own[id]).length;
- const card=id=>{const b=H[id],o=own[id];return `<button class="cx ${o?'own':'miss'}" data-cx="${id}" style="border-color:${o?RAR[b.rar].c:'#3a2c34'}"><img src="${b.look.img}" alt="" loading="lazy">${o?'':'<span class="lock">Non obtenu</span>'}<span class="cxn">${rstars(b.rar)}<b>${b.n}</b><small>${o?`Niv. ${o.lvl}${o.ev?` · Éveil ${o.ev}`:''}`:`${RAR[b.rar].n} · ${b.role}`}</small></span></button>`};
+ const card=id=>{const b=H[id],o=own[id];return `<button class="cx ${o?'own':'miss'}" data-cx="${id}" style="border-color:${o?RAR[b.rar].c:'#3a2c34'}"><img src="${b.look.img}" alt="" loading="lazy">${o?tourF(b.rar):'<span class="lock">Non obtenu</span>'}<span class="cxn">${rstars(b.rar)}<b>${b.n}</b><small>${o?`Niv. ${o.lvl}${o.ev?` · Éveil ${o.ev}`:''}`:`${RAR[b.rar].n} · ${b.role}`}</small></span></button>`};
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">${cxF==='best'?'Bestiaire':'Codex des héros'}</h2><p class="lore" style="margin:6px 0 0">Tous les héros de Morvane. Ceux qui manquent attendent au fond du Puits aux âmes.</p></div>
   <div style="min-width:220px"><div class="sbar"><span>${n}/${ids.length}</span><div class="tr"><i style="width:${n/ids.length*100}%;background:var(--gold)"></i></div><b>${Math.round(n/ids.length*100)} %</b></div></div></div>
   <div class="pills" style="margin-top:14px">${[['all','Tous'],['own','Obtenus'],['miss','Manquants'],['best','Bestiaire']].map(([k,t])=>`<button data-cxf="${k}" class="${cxF===k?'on':''} ${k==='best'?'cxbest':''}">${t}</button>`).join('')}</div>
@@ -1546,7 +1552,7 @@ function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;t
  S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
  const res=rs.map(r=>pull(r,k)),best=res.reduce((a,b)=>RAR[b.rar].i>RAR[a.rar].i?b:a);save();renderRes();
  sumCine(k,n,res,best)}
-let cineT=[];
+let cineT=[];const tourF=r=>`<i class="tourf" style="--tf:url(img/tour_${r}.webp)"></i>`;
 function sumCine(k,n,res,best){
  const bi=RAR[best.rar].i;let o=document.getElementById('sumo');if(o)o.remove();cineT.forEach(clearTimeout);cineT=[];
  o=document.createElement('div');o.id='sumo';o.className='cine';
@@ -1562,7 +1568,7 @@ function sumCine(k,n,res,best){
   <i class="cfl"></i><p class="ctx">${k==='te'?'L’éclat terne':'L’éclat sanglant'} frémit…</p><div class="crev"></div><small class="cskip">Toucher pour passer</small>`;
  document.body.appendChild(o);
  const ctx=o.querySelector('.ctx'),say=(s,c)=>{ctx.textContent=s;ctx.style.color=c||'';ctx.classList.remove('pop');void ctx.offsetWidth;ctx.classList.add('pop')};
- const card=x=>`<div class="sc ${x.rar}" style="--rc:${RAR[x.rar].c}"><img src="${H[x.h.id].look.img}" alt=""><div class="scn">${rstars(H[x.h.id].rar)}<b>${H[x.h.id].n}</b><small>${RAR[x.rar].n} · ${FAC[H[x.h.id].fac]}</small></div><span class="scb ${x.nw?'nw':''}">${x.note}</span></div>`;
+ const card=x=>`<div class="sc ${x.rar}" style="--rc:${RAR[x.rar].c}"><img src="${H[x.h.id].look.img}" alt=""><div class="scn">${rstars(H[x.h.id].rar)}<b>${H[x.h.id].n}</b><small>${RAR[x.rar].n} · ${FAC[H[x.h.id].fac]}</small></div><span class="scb ${x.nw?'nw':''}">${x.note}</span>${tourF(H[x.h.id].rar)}</div>`;
  let revealed=false,doneB=false;
  const btns=()=>{if(doneB)return;doneB=true;o.classList.add('end');o.querySelector('.crev').insertAdjacentHTML('beforeend',`<div class="row-btn cbtn"><button class="prim" data-sclose="1">Continuer</button>${S[k]>=n?`<button data-sum="${k}" data-n="${n}">Encore ×${n} (${S[k]})</button>`:''}</div>`)};
  const done=()=>{summoning=false;lastSum=res.slice(0,n>1?10:1).map(x=>`<div>${hc(x.h)}</div>`);if(n===1)lastSum.push(`<div><b style="color:${RAR[best.rar].c};font-family:Cinzel,serif;font-size:22px">${RAR[best.rar].n}</b><br><span>${best.note}</span></div>`);if(view==='inv')vInv()};
