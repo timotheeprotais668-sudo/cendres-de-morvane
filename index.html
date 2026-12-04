@@ -1555,7 +1555,7 @@ function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;t
  S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
  const res=rs.map(r=>pull(r,k)),best=res.reduce((a,b)=>RAR[b.rar].i>RAR[a.rar].i?b:a);save();renderRes();
  sumCine(k,n,res,best)}
-let cineT=[];const tourF=(r,im)=>`${im?`<i class="tmat" style="background-image:url('${im}')"></i>`:''}<i class="tourf t-${r}" style="--tf:url(img/tour_${r}.webp)"></i>`;
+let cineT=[];const tourF=(r,im)=>`${im?`<i class="tmat" style="background-image:url('${im}')"></i>`:''}<i class="tourf t-${r}" style="--tf:url(img/tour_${r}.webp?v=3)"></i>`;
 function sumCine(k,n,res,best){
  const bi=RAR[best.rar].i;let o=document.getElementById('sumo');if(o)o.remove();cineT.forEach(clearTimeout);cineT=[];
  o=document.createElement('div');o.id='sumo';o.className='cine';
@@ -1578,14 +1578,14 @@ function sumCine(k,n,res,best){
  const reveal=fast=>{if(revealed)return;revealed=true;done();o.classList.add('rev');o.style.setProperty('--rc',RAR[best.rar].c);if(fast){ctx.textContent='';o.classList.add('wg','pil')}if(!fast){play('reveal',best.rar);if(bi>=3){play('boom');shake(8)}}
   const rv=o.querySelector('.crev');
   if(n===1){const x=best;
-   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
+   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
    const c1=rv.querySelector('.cone'),flip=()=>{c1.classList.remove('cpr');c1.classList.add('on');btns()};
    if(fast){c1.classList.add('fast','on');btns()}
    else{ctx.textContent='';noise(1.2,600,.06);tone(220,660,1.4,'sine',.05);
     T(()=>{c1.classList.add('cpr');tone(330,340,.6,'triangle',.04)},1750);
     T(()=>{flip();say(RAR[x.rar].n+(bi>=2?' !':''),RAR[x.rar].c);const f=[392,440,523,659][bi];tone(f,f*2,.5,'triangle',.1);tone(f*1.5,f*3,.6,'sine',.05,.08);if(bi>=2)shake(4+bi*2)},1750+(bi>=3?1000:bi>=2?650:300))}}
   else{const ord=res.map((x,j)=>j).sort((a,b)=>RAR[res[a].rar].i-RAR[res[b].rar].i||a-b);
-   rv.innerHTML=`<div class="cgrid">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
+   rv.innerHTML=`<div class="cgrid">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
    const fl=[...rv.querySelectorAll('.cflip')];
    if(fast){fl.forEach(c=>c.classList.add('on'));btns()}
    else{ctx.textContent='';let t=700;ord.forEach((j,m)=>{const ri=RAR[res[j].rar].i,last=m===ord.length-1;if(ri>=2||last){T(()=>fl[j].classList.add('cpr'),t);t+=ri>=3?900:ri>=2?500:300}
