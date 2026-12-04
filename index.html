@@ -401,6 +401,8 @@ input,textarea{cursor:text}
 .rgrid.big .rc span{padding:24px 6px 6px}
 .hlay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
 .hside{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:8px}
+.hbar{display:grid;grid-template-columns:240px minmax(0,260px);gap:22px;margin-bottom:12px}.hbar input{background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit}
+.hside .rgrid.side{padding-top:0}.hmain>.show{margin-top:0}
 .hside input{background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit}
 .hback{min-height:38px;padding:6px 12px;text-align:left}
 .rgrid.side{flex-direction:column;overflow-y:auto;overflow-x:hidden;scroll-snap-type:none;padding:4px 6px 4px 2px;gap:6px}
@@ -1070,7 +1072,7 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
   <div class="rgrid big">${cards}</div></div>
 `;return}
- $('#view').innerHTML=`<div class="hlay"><aside class="hside"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher" value="${rosterQ.replace(/"/g,'&quot;')}"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
+ $('#view').innerHTML=`<div class="hbar"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher un héros" value="${rosterQ.replace(/"/g,'&quot;')}"></div><div class="hlay"><aside class="hside"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
   <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}<span class="fam">${FAC[b.fac]}</span></div></div>
   <div>
    <div class="badges"><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><span class="badge" style="color:${AFF[b.aff].c}">◆ ${AFF[b.aff].n}</span><span class="badge">${b.role}</span>${h.ev?`<span class="badge" style="color:var(--gold)">Éveil ${h.ev}/5</span>`:''}${inT?'<span class="badge" style="color:var(--verd)">Dans l’équipe</span>':''}</div>
