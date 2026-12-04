@@ -417,12 +417,20 @@ nav{align-items:center}
 #where:not(:empty)::before{content:"›";color:var(--gold,#d1a84e);margin-right:10px}
 .navsp{flex:1}
 #music,#mute{font-size:12px;min-height:34px;padding:4px 10px;opacity:.75}
+.v-hub main{max-width:1600px}
 .hub{position:relative;aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;border:1px solid #3a2c34;background:radial-gradient(ellipse at 50% 55%,#3a121a 0,#120c10 55%,#08060a 100%);box-shadow:0 20px 60px #000c;background-size:cover;background-position:center}
+.hub.img .hubfog{background:radial-gradient(ellipse at 50% 50%,transparent 60%,#0008 100%)}
 .hub:not(.img)::before{content:"";position:absolute;inset:0;background:url('img/bg5.jpg') center/cover;opacity:.28;filter:blur(2px) saturate(.7)}
 .hubfog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 40%,#000a 100%)}
 .hspot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:0;min-height:0;z-index:2}
 .hmed{width:clamp(64px,8vw,104px);aspect-ratio:1;border-radius:50%;background-size:cover;background-position:50% 20%;border:3px solid #6a4a2e;box-shadow:0 0 0 2px #0008,0 0 24px #000,inset 0 0 18px #000c;transition:transform .2s,border-color .2s,box-shadow .2s}
-.hub.img .hmed{width:clamp(44px,5vw,64px);opacity:.92}
+.hub.img .hmed{display:none}
+.hub.img .hspot::before{content:'';position:absolute;left:50%;top:50%;width:clamp(140px,16vw,240px);aspect-ratio:1;transform:translate(-50%,-60%);border-radius:50%;background:radial-gradient(circle,#ffd68a40 0,#ffd68a14 40%,transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.hub.img .hspot:hover::before{opacity:1}
+.hub.img .hspot .hdot{top:-6px;right:-6px}
+.hub.img .hspot.pulse .hlab{animation:hpulse2 1.6s ease-in-out infinite}
+@keyframes hpulse2{0%,100%{box-shadow:0 4px 12px #000a}50%{box-shadow:0 0 22px #d1a84ecc;border-color:#d1a84e}}
+.hub.img .hlab{backdrop-filter:blur(2px)}
 .hlab{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#1c1418f2,#0e0a0cf2);border:1px solid #5a4030;border-radius:6px;padding:4px 12px 5px;box-shadow:0 4px 12px #000a;white-space:nowrap}
 .hlab b{font-family:Cinzel,serif;font-size:clamp(12px,1.2vw,15px);color:#f3dfb0;line-height:1.1}
 .hlab small{font-size:11px;color:#a8988c;text-transform:uppercase;letter-spacing:.12em}
@@ -917,9 +925,9 @@ function vAch(){setBg('img/bg1.jpg');S.ach=S.ach||{};const done=ACH.filter(a=>S.
  <div class="achg">${ACH.map(a=>{const st=S.ach[a[0]]||0,[c,m]=a[3](),p=Math.min(1,c/m);return `<div class="ach ${st===1?'done':''} ${st===2?'got':''}"><h4>${a[1]}</h4><p class="small muted">${a[2]}</p>${a[5]?`<span class="tl">Titre : ${a[5]}</span>`:''}<div class="xp" style="margin:4px 0"><i style="width:${p*100}%;${st?'background:var(--gold)':''}"></i></div><div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${fmt(Math.min(c,m))} / ${fmt(m)} · ${rwTxt(a[4])}</span><button class="mini-b" data-achc="${a[0]}" ${st!==1?'disabled':''}>${st===2?'Récupéré':st===1?'Récupérer':'En cours'}</button></div></div>`}).join('')}</div>`}
 
 /* ---------- carte de Morvane ---------- */
-const HUB=[['camp','Porte des Brumes','Campagne',16,26,'img/bg1.jpg'],['tower','La Tour sans fin','Tour',50,17,'img/bg6.jpg'],['guild','Carrefour des Lanternes','Guilde',84,26,'img/bg2.jpg'],
- ['heros','Le Feu de camp','Héros',22,54,null],['inv','Puits aux âmes','Invocation',50,50,'img/i_sa.webp'],['invent','L’Enclume noire','Inventaire',78,54,'img/i_plastron.jpg'],
- ['codex','Bibliothèque engloutie','Codex',17,82,'img/i_reliquaire.jpg'],['daily','Autel des offrandes','Chaque jour',50,84,'img/i_gem.webp'],['ach','Jardin des stèles','Succès',83,82,'img/i_oeil.jpg']];
+const HUB=[['camp','Porte des Brumes','Campagne',16,31,'img/bg1.jpg'],['tower','La Tour sans fin','Tour',54,25,'img/bg6.jpg'],['guild','Carrefour des Lanternes','Guilde',83,26,'img/bg2.jpg'],
+ ['heros','Le Feu de camp','Héros',17,60,null],['inv','Puits aux âmes','Invocation',50,64,'img/i_sa.webp'],['invent','L’Enclume noire','Inventaire',85,61,'img/i_plastron.jpg'],
+ ['codex','Bibliothèque engloutie','Codex',17,88,'img/i_reliquaire.jpg'],['daily','Autel des offrandes','Chaque jour',51,92,'img/i_gem.webp'],['ach','Jardin des stèles','Succès',85,91,'img/i_oeil.jpg']];
 const HUBN=Object.fromEntries(HUB.map(x=>[x[0],x[1]]));HUBN.combat='Combat';
 let hubImg=null;
 function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).id];setBg(hubImg||'img/bg5.jpg');
