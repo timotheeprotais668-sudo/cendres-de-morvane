@@ -401,6 +401,21 @@ html.autohide nav{background:#0d0b0fe6}
 #tophot{display:none}html.autohide #tophot{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:41}
 html.autohide #tophot::after{content:"";position:absolute;left:30%;right:30%;top:0;height:2px;background:linear-gradient(90deg,transparent,#d1a84e88,transparent)}
 html.autohide #topbar.tb-on+#tophot{display:none}
+.rgrid.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;scroll-snap-type:none;padding:8px 2px}
+.rgrid.big .rc{aspect-ratio:3/4;transition:transform .15s,box-shadow .15s}.rgrid.big .rc:hover{transform:translateY(-3px);box-shadow:0 8px 20px #000a}
+.rgrid .rc span em{display:block;font-style:normal;font-weight:700;font-size:13px;line-height:1.15;font-family:Cinzel,serif}
+.rgrid .rc span small{display:block;opacity:.8;font-size:11px}
+.rgrid.big .rc span{padding:24px 6px 6px}
+.hlay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.hside{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:8px}
+.hside input{background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit}
+.hback{min-height:38px;padding:6px 12px;text-align:left}
+.rgrid.side{flex-direction:column;overflow-y:auto;overflow-x:hidden;scroll-snap-type:none;padding:4px 6px 4px 2px;gap:6px}
+.rgrid.side .rc{flex:none;aspect-ratio:auto;height:62px;display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;text-align:left}
+.rgrid.side .rc img{width:50px;height:62px}
+.rgrid.side .rc span{position:static;background:none;padding:0 10px;text-align:left}
+.rgrid.side .rc.sel{outline:2px solid #f3dfb0;outline-offset:-3px;background:#2a1a22}
+@media(max-width:820px){.hlay{grid-template-columns:minmax(0,1fr)}.hside{position:static;max-height:none}.rgrid.side{flex-direction:row;overflow-x:auto;overflow-y:hidden}.rgrid.side .rc{flex:0 0 70px;display:block;height:auto;aspect-ratio:5/6}.rgrid.side .rc img{width:100%;height:100%}.rgrid.side .rc span{display:none}.rgrid.big{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 .setrules summary{cursor:pointer;color:var(--mute,#9a8f93);font-size:13px;margin:14px 0 6px}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
@@ -844,7 +859,7 @@ const GEMP={te:60,sa:400};
 const ICO={gem:'<svg viewBox="0 0 20 20"><image href="img/i_gem.webp" width="20" height="20"/></svg>',ess:'<svg viewBox="0 0 20 20"><image href="img/i_ess.webp" width="20" height="20"/></svg>',om:'<svg viewBox="0 0 20 20"><image href="img/i_om.webp" width="20" height="20"/></svg>',te:'<svg viewBox="0 0 20 20"><image href="img/i_te.webp" width="20" height="20"/></svg>',sa:'<svg viewBox="0 0 20 20"><image href="img/i_sa.webp" width="20" height="20"/></svg>'};
 
 /* ---------- interface ---------- */
-let view='camp',selHero=null,slotPick=null,lastSum=[];
+let view='camp',selHero=null,heroOpen=false,slotPick=null,lastSum=[];
 function renderRes(){const pt=document.getElementById('ptitle');if(pt){const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);pt.textContent=(S.name?S.name+(a?' · ':''):'')+(a?a[5]:'')}$('#res').innerHTML=`<span title="Ombres">${ICO.om}${fmt(S.om)}</span><span title="Éclats ternes">${ICO.te}${S.te}</span><span title="Éclats sanglants">${ICO.sa}${S.sa}</span><span title="Essences d’ascension">${ICO.ess}${fmt(S.ess||0)}</span><span title="Gemmes">${ICO.gem}${fmt(S.gem||0)}</span>`}
 {const own=()=>new Set(S.heroes.map(h=>h.id)),nr=r=>S.heroes.filter(h=>H[h.id]&&H[h.id].rar===r).length,L=k=>(S.life||{})[k]||0,mx=a=>a.length?Math.max(...a):0,N=STG.length;
 ACH=[
@@ -1012,10 +1027,12 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
- $('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
+ const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${S.team.includes(x.uid)?'<i></i>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
+ if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
-  <div class="rgrid">${shown.map(x=>`<button class="rc ${x.uid===selHero?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="">${S.team.includes(x.uid)?'<i></i>':''}<span>Niv. ${x.lvl}</span></button>`).join('')}</div></div>
- <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
+  <div class="rgrid big">${cards}</div></div>
+`;return}
+ $('#view').innerHTML=`<div class="hlay"><aside class="hside"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher" value="${rosterQ.replace(/"/g,'&quot;')}"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
   <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}<span class="fam">${FAC[b.fac]}</span></div></div>
   <div>
    <div class="badges"><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><span class="badge" style="color:${AFF[b.aff].c}">◆ ${AFF[b.aff].n}</span><span class="badge">${b.role}</span>${h.ev?`<span class="badge" style="color:var(--gold)">Éveil ${h.ev}/5</span>`:''}${inT?'<span class="badge" style="color:var(--verd)">Dans l’équipe</span>':''}</div>
@@ -1031,7 +1048,8 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  <h3 class="sect">Compétences</h3>${skCards(h.id)}
  <h3 class="sect">Équipement <button data-auto="1" class="mini-b">Équiper le meilleur</button></h3><p class="small" style="margin:0 0 8px">${setsOf(h).length?setsOf(h).map(([f,n])=>`<span style="color:${FAMC[f]}">Set ${FAMS_N[f]} (${n}) : ${SET[f].t2}${n>=3?', '+SET[f].t3:''}</span>`).join(' · '):'<span class="muted">2 objets du même set donnent un bonus, 3 objets un bonus de plus.</span>'}</p>
  <div class="slots">${Object.keys(SLN).map(k=>{const g=gear(k);return `<button class="slot ${slotPick===k?'sk on':''}" data-slot="${k}">${g?ico(g):''}<span><small>${SLN[k]}</small>${g?`<span style="color:${RAR[g.rar].c}">${iname(g)}</span><small>${stTxt(g)}</small><small style="color:${FAMC[g.fam]}">Set ${FAMS_N[g.fam]}</small>`:'<span class="muted">Vide, touchez pour équiper</span>'}</span></button>`}).join('')}</div>
- ${slotPick?`<div class="inv">${free.length?free.map(i=>`<div class="item" style="border-left-color:${RAR[i.rar].c}"><div class="irow">${ico(i)}<div><b style="color:${RAR[i.rar].c}">${iname(i)}</b> ${setTag(i)}<br><span class="small muted">${stTxt(i)}${i.on?` · porté par ${H[S.heroes.find(x=>x.uid===i.on)?.id]?.n||'?'}`:''}</span></div></div><span>${i.on===h.uid?`<button data-unequip="${i.uid}">Retirer</button>`:`<button data-equip="${i.uid}">Équiper</button>`} ${i.up<10?`<button data-upg="${i.uid}" ${S.om<upCost(i)?'disabled':''}>Améliorer · ${fmt(upCost(i))}</button>`:''}</span></div>`).join(''):`<p class="muted small">Aucun ${SLN[slotPick].toLowerCase()} dans l’inventaire. La campagne et la Crypte en font tomber.</p>`}</div>`:''}`}
+ ${slotPick?`<div class="inv">${free.length?free.map(i=>`<div class="item" style="border-left-color:${RAR[i.rar].c}"><div class="irow">${ico(i)}<div><b style="color:${RAR[i.rar].c}">${iname(i)}</b> ${setTag(i)}<br><span class="small muted">${stTxt(i)}${i.on?` · porté par ${H[S.heroes.find(x=>x.uid===i.on)?.id]?.n||'?'}`:''}</span></div></div><span>${i.on===h.uid?`<button data-unequip="${i.uid}">Retirer</button>`:`<button data-equip="${i.uid}">Équiper</button>`} ${i.up<10?`<button data-upg="${i.uid}" ${S.om<upCost(i)?'disabled':''}>Améliorer · ${fmt(upCost(i))}</button>`:''}</span></div>`).join(''):`<p class="muted small">Aucun ${SLN[slotPick].toLowerCase()} dans l’inventaire. La campagne et la Crypte en font tomber.</p>`}</div>`:''}</div></div>`;
+ const se=document.querySelector('.rgrid.side .sel');if(se)se.scrollIntoView({block:'nearest'})}
 function ascBox(h){const a=h.asc||0,c=ascCost(h),atMax=h.lvl>=maxL(h),can=a<5&&atMax&&S.ess>=c.ess&&S.om>=c.om,rv=relV(h);
  const gems=[0,1,2,3,4].map(k=>`<i class="${k<a?'on':''}"></i>`).join('');
  return `<div class="asc"><div class="ascg" title="Ascension ${a}/5">${gems}</div><div><b>Ascension ${a}/5</b> <span class="muted small">${a<5?`Niveau max ${maxL(h)} → ${maxL(h)+4}, +10 % à toutes les stats.`:'Ascension complète.'}</span>
@@ -1484,7 +1502,7 @@ function showTut(){let el=document.getElementById('tut');const t=TUT[S.tut];if(!
  el.innerHTML=`<b>${t[1]}</b> <span class="muted small">· tutoriel ${S.tut+1}/6</span><p>${t[2]}</p><div class="row-btn">${[0,1,4,5].includes(S.tut)?'<button class="prim" data-tutok="1">Compris</button>':''}<button data-tutskip="1">Passer le tutoriel</button></div>`}
 /* ---------- événements ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(!t)return;const d=t.dataset;
- if(d.v)return go(d.v);
+ if(d.v){if(d.v==='heros')heroOpen=false;return go(d.v)};
  if(t.id==='fs'){const de=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const f=de.requestFullscreen||de.webkitRequestFullscreen;if(!f){t.textContent='Plein écran indisponible ici';return}try{const p=f.call(de);if(p&&p.catch)p.catch(()=>{t.textContent='Plein écran bloqué ici, ouvrez le jeu dans un onglet'})}catch(e){t.textContent='Plein écran indisponible ici'}}return}
  if(t.id==='music'){musicOn=!musicOn;try{localStorage.setItem('cendres-music',musicOn?'1':'0')}catch(e){}t.textContent='Musique : '+(musicOn?'oui':'non');musicOn?musicStart():musicStop();return}
  if(t.id==='mute'){muted=!muted;try{localStorage.setItem('cendres-mute',muted?'1':'0')}catch(e){}t.textContent='Son : '+(muted?'coupé':'activé');if(!muted)play('heal');return}
@@ -1492,7 +1510,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(e.target.dataset&&e.target.dataset.story!==undefined){const k=+e.target.dataset.story;return showStory([...(STORY[k].i||[]),...(STORY[k].o||[])],`img/bg${STG[k].ch+1}.jpg`)}
  if(d.stage!==undefined){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}return startBattle(+d.stage)}
  if(d.closem)$('#modal').classList.add('hide');
- if(d.uid){selHero=+d.uid;slotPick=null;return view==='heros'?vHeros():go('heros')}
+ if(d.uid){const wasOpen=heroOpen&&view==='heros';selHero=+d.uid;slotPick=null;heroOpen=true;if(!wasOpen)window.scrollTo(0,0);return view==='heros'?vHeros():go('heros')}
+ if(d.hback){heroOpen=false;slotPick=null;vHeros();return window.scrollTo(0,0)}
  if(t.id==='lvlup'){const h=S.heroes.find(x=>x.uid===selHero),c=30*h.lvl;if(S.om>=c&&h.lvl<maxL(h)){S.om-=c;h.lvl++;h.xp=0;track('inf');save();renderRes();vHeros()}return}
  if(d.auto){const h=S.heroes.find(x=>x.uid===selHero),g=bestGear(h);S.inv.forEach(i=>{if(i.on===h.uid)i.on=null});g.forEach(i=>i.on=h.uid);play('shield');save();vHeros();const e=document.querySelector('.slots');if(e)e.classList.add('flash');return}
  if(d.ps!==undefined){S.presets[+d.ps]=[...S.team];play('heal');save();toast('Équipe '+(+d.ps+1)+' enregistrée');return vCamp()}
