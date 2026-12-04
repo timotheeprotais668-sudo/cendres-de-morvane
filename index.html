@@ -160,9 +160,9 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .vic-rays{position:absolute;left:50%;top:30%;width:1500px;height:1500px;margin:-750px 0 0 -750px;pointer-events:none;z-index:0;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:url(img/vic_rayons.webp) center/contain no-repeat;opacity:.75;animation:vspin 60s linear infinite,vfade 1s ease-out backwards}
 @keyframes vspin{to{transform:rotate(360deg)}}@keyframes vfade{from{opacity:0}}
 .vic-col{position:relative}
-.vic-mvp::before{content:'';position:absolute;left:50%;top:55%;width:120%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#f3c96a40 0,#c9a45a1c 40%,transparent 70%);filter:blur(10px);z-index:-1}
+.vic-mvp::before{content:'';position:absolute;left:50%;top:55%;width:120%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#f3c96a38 0,#c9a45a18 45%,transparent 72%);filter:blur(24px);z-index:-1}
 .vic-mvp{position:relative;z-index:2;margin-right:-60px;align-self:end;pointer-events:none}
-.vic-mvp img{display:block;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);max-height:min(80vh,640px);max-width:360px;object-fit:contain;filter:drop-shadow(0 0 6px #f3dfb0aa) drop-shadow(0 0 22px #e2b45a88) drop-shadow(0 0 48px #c9a45a55);animation:vmvp .8s cubic-bezier(.2,.9,.3,1.2) .15s backwards}
+.vic-mvp img{display:block;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 44%,#000 52%,transparent 100%);max-height:min(80vh,640px);max-width:360px;object-fit:contain;filter:none;animation:vmvp .8s cubic-bezier(.2,.9,.3,1.2) .15s backwards}
 @keyframes vmvp{from{opacity:0;transform:translateX(-60px) scale(.95)}}
 .vic-main{position:relative;z-index:1;text-align:center;padding:0 34px 24px;margin-top:80px;background:linear-gradient(180deg,#1d1418f5,#0c080bf7);border:1px solid #c9a45a99;border-radius:4px;box-shadow:0 0 0 5px #0009,0 0 0 6px #c9a45a40,0 0 80px #c9a45a26,0 30px 80px #000;animation:pop .45s ease-out}
 .vic-main::before,.vic-main::after{content:'';position:absolute;width:44px;height:44px;border:2px solid #e2c27a;pointer-events:none}
@@ -173,9 +173,9 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 @keyframes vtitle{from{opacity:0;transform:scale(1.4);letter-spacing:.5em}}
 
 .vic-stars{justify-content:center;align-items:flex-end;gap:6px;margin:4px 0 4px}
-.vic-stars img{width:66px;height:auto;animation:vstar .55s cubic-bezier(.2,.9,.3,1.5) backwards .45s}
-.vic-stars img:nth-child(2){width:92px;height:auto;margin-bottom:12px;animation-delay:.7s}.vic-stars img:nth-child(3){animation-delay:.95s}
-.vic-stars img.on{filter:drop-shadow(0 0 14px #f3a94a)}.vic-stars img:not(.on){opacity:.85}
+.vsl{position:relative;display:block;width:66px}.vsl:nth-child(2){width:92px;margin-bottom:12px}.vsl img{display:block;width:100%;height:auto}.vsl img.on{position:absolute;inset:0;animation:vstar .55s cubic-bezier(.2,.9,.3,1.5) backwards .45s}
+.vsl:nth-child(1) img.on{animation-delay:.9s}.vsl:nth-child(2) img.on{animation-delay:1.3s}.vsl:nth-child(3) img.on{animation-delay:1.7s}
+.vic-stars img.on{filter:drop-shadow(0 0 14px #f3a94a)}
 @keyframes vstar{from{opacity:0;transform:scale(2.4) rotate(-40deg)}}
 .vic-mvpn{font-size:13px;color:#cdbb9a;margin:4px 0 2px}.vic-mvpn span{font-family:Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#9e8a6a;margin-right:8px}.vic-mvpn b{color:#f3dfb0}
 .vic-loot{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:16px 0 20px;text-align:left}
@@ -298,7 +298,7 @@ header{background:#0d0b0fb3}nav{background:#0d0b0f66;backdrop-filter:blur(6px)}
 .cxhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .cxfam{margin-top:30px}.cxfam h3{font-size:24px}.cxfam>p{margin:4px 0 12px;color:var(--mute);max-width:70ch}
 .tmb{border-color:#d04558!important}.tmb b{color:#ff8a96}
-nav{overflow:visible!important}
+nav{overflow:visible!important;position:relative;z-index:40}
 .setw{position:relative}#setb{font-size:13px;min-height:36px;padding:4px 12px}
 .setp{position:absolute;right:0;top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;gap:6px;padding:10px;min-width:230px;background:#140e12f5;border:1px solid #5a4030;border-radius:10px;box-shadow:0 12px 30px #000c}
 .setp.hide{display:none}.setp button{width:100%;text-align:left;font-size:14px!important;opacity:1!important;min-height:38px!important}
@@ -1739,7 +1739,7 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
   const al=b.units.filter(u=>u.side==='a'),mvp=al.slice().sort((x,y)=>(y.dd||0)-(x.dd||0))[0],mid=mvp&&H[mvp.pas]?mvp.pas:null,mimg=mid?(UCUT[mid]?`img/u_${mid}.webp`:`img/${mid}.jpg`):'';
   {const lv=lines.filter(l=>/ passe niveau /.test(l));if(lv.length>1){const i=lines.indexOf(lv[0]);lines=lines.filter(l=>!lv.includes(l));lines.splice(i,0,'Niveau supérieur : '+lv.map(l=>l.replace(/ passe niveau (\d+)/,' ($1)')).join(', '))}}
   const vli=l=>{const t=l.replace(/<[^>]+>/g,'');return /ombre/.test(t)?ICO.om:/essence/.test(t)?ICO.ess:/gemme/.test(t)?ICO.gem:/éclat/i.test(t)?ICO.te:/XP/.test(t)?'<b>XP</b>':/niveau|étage/i.test(t)?'▲':/gloire|dégâts/.test(t)?'⚔':/coffre/.test(t)?'◆':'✦'};
-  html=`${mimg?`<div class="vic-mvp"><img src="${mimg}" alt=""></div>`:''}<div class="vic-col"><div class="vic-rays"></div><div class="vic-main"><div class="vic-ban"><h2>${head}</h2></div><small class="vic-st">${c.title||''}</small><div class="stars vic-stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<img src="img/vic_etoile${k<stars?'':'_vide'}.webp" class="${k<stars?'on':''}" alt="">`).join('')}</div>${mvp&&mvp.dd?`<div class="vic-mvpn"><span>Héros du combat</span><b>${mvp.n}</b> · ${fmt(Math.round(mvp.dd))} dégâts</div>`:''}${extra}<div class="vic-loot">${lines.map((l,k)=>`<div class="vl" style="animation-delay:${1.1+k*.12}s"><span class="vli">${vli(l)}</span><span>${l}</span></div>`).join('')}</div><div class="row-btn">${btns}</div></div></div>`}
+  html=`${mimg?`<div class="vic-mvp"><img src="${mimg}" alt=""></div>`:''}<div class="vic-col"><div class="vic-rays"></div><div class="vic-main"><div class="vic-ban"><h2>${head}</h2></div><small class="vic-st">${c.title||''}</small><div class="stars vic-stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<span class="vsl"><img src="img/vic_etoile_vide.webp" alt="">${k<stars?'<img class="on" src="img/vic_etoile.webp" alt="">':''}</span>`).join('')}</div>${mvp&&mvp.dd?`<div class="vic-mvpn"><span>Héros du combat</span><b>${mvp.n}</b> · ${fmt(Math.round(mvp.dd))} dégâts</div>`:''}${extra}<div class="vic-loot">${lines.map((l,k)=>`<div class="vl" style="animation-delay:${2.1+k*.12}s"><span class="vli">${vli(l)}</span><span>${l}</span></div>`).join('')}</div><div class="row-btn">${btns}</div></div></div>`}
  else{if(c.kind==='arena'){S.glory=Math.max(0,S.glory-5);arenaOpp=null;save()}
   btns=c.kind==='camp'?`<button class="prim" data-stage="${c.si}">Réessayer</button><button data-go="heros">Héros</button><button data-go="camp">Campagne</button>`:c.kind==='dun'?`<button class="prim" data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Réessayer (1 clé)</button><button data-go="heros">Héros</button><button data-go="fosse" data-ft="dun">La Crypte</button>`:`<button class="prim" data-go="fosse" data-ft="arena">Retour à l’arène</button><button data-go="heros">Héros</button>`;
   html=`<h2>Défaite</h2><p class="muted">${c.kind==='arena'?'−5 points de gloire. ':''}Montez vos niveaux, améliorez votre équipement, cherchez des synergies de famille, puis revenez.</p><div class="row-btn">${btns}</div>`}
