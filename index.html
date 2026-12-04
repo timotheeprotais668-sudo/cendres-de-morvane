@@ -652,11 +652,12 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .art.evfx img{animation:evpop .9s ease-out}@keyframes evpop{30%{transform:scale(1.04);filter:brightness(1.4)}}
 .evdot{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 8px #ff8a3c;z-index:2}
 
-.tourf{position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--tf) center/100% 100% no-repeat}
-.sc:has(.tourf),.cx:has(.tourf){border-color:transparent!important}
-.sc:has(.tourf){border-width:0!important;background:transparent}.sc:has(.tourf) .scb{z-index:4;top:7%;right:10%}.sc:has(.tourf) .scn{z-index:2;padding-left:10%;padding-right:10%;padding-bottom:17%}
-.cx:has(.tourf) .cxn{z-index:2;padding-left:10%;padding-right:10%;padding-bottom:13%}
-.art:has(.tourf){box-shadow:0 0 50px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 60px #000a}.art:has(.tourf) .artcap{z-index:2;left:10%;right:10%;bottom:12%}
+.tourf{position:absolute;z-index:3;pointer-events:none;background:var(--tf) center/100% 100% no-repeat;--x:-8.3%;--y:-6.2%;left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}
+.tourf.t-e{--x:-11.2%;--y:-6%}.tourf.t-l{--x:-8%;--y:-7.8%}
+.cff:has(.tourf) .sc{border-width:0!important}.cff:has(.tourf) .scn{padding-left:11%;padding-right:11%;padding-bottom:12%}.cone .cff:has(.tourf) .scn{padding-bottom:12%}.cff:has(.tourf) .scb{top:7%;right:11%}.cone .cff:has(.tourf){box-shadow:none}.cone.on .cff:has(.tourf) .sc{box-shadow:0 0 50px var(--rc)}
+.artw{position:relative;margin:clamp(14px,2.5vw,30px) clamp(16px,3.4vw,40px)}.artw .artcap{left:12%;right:12%;bottom:9%}.artw .art{box-shadow:0 0 50px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 60px #000a}
+.cgrid:has(.tourf){gap:26px 30px}@media(max-width:720px){.cgrid:has(.tourf){gap:14px 16px}}
+.cone{margin:6vh 0 3vh}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1347,7 +1348,7 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
   <div class="rgrid big">${cards}</div></div>
 `;return}
  $('#view').innerHTML=`<div class="hbar"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher un héros" value="${rosterQ.replace(/"/g,'&quot;')}"></div><div class="hlay"><aside class="hside"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
-  <div class="art"><img src="${b.look.img}" alt="">${tourF(b.rar)}<div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>
+  <div class="artw"><div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>${tourF(b.rar)}</div>
   <div>
    <div class="badges"><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><span class="badge" style="color:${AFF[b.aff].c}">◆ ${AFF[b.aff].n}</span><span class="badge">${b.role}</span>${h.ev?`<span class="badge" style="color:var(--gold)">Éveil ${h.ev}/5</span>`:''}${inT?'<span class="badge" style="color:var(--verd)">Dans l’équipe</span>':''}</div>
    <h2 class="hname">${b.n}</h2>
@@ -1378,7 +1379,7 @@ function ascBox(h){const a=h.asc||0,c=ascCost(h),atMax=h.lvl>=maxL(h),can=a<5&&a
 function setBg(src){const l=document.getElementById('bgl');if(!l)return;if(!src){l.style.backgroundImage='none';return}l.style.backgroundImage=`url("${src}")`;const m=src.match(/img\/([a-z]+)\.jpg/);if(m&&H[m[1]]){const im=new Image();im.onerror=()=>{l.style.backgroundImage=`url("img/f_${H[m[1]].fac}.jpg")`};im.src=src}}
 let cxF='all';
 function vCodex(){setBg('img/bg1.jpg');const own={};S.heroes.forEach(h=>own[h.id]=h);const ids=Object.keys(H),n=ids.filter(id=>own[id]).length;
- const card=id=>{const b=H[id],o=own[id];return `<button class="cx ${o?'own':'miss'}" data-cx="${id}" style="border-color:${o?RAR[b.rar].c:'#3a2c34'}"><img src="${b.look.img}" alt="" loading="lazy">${o?tourF(b.rar):'<span class="lock">Non obtenu</span>'}<span class="cxn">${rstars(b.rar)}<b>${b.n}</b><small>${o?`Niv. ${o.lvl}${o.ev?` · Éveil ${o.ev}`:''}`:`${RAR[b.rar].n} · ${b.role}`}</small></span></button>`};
+ const card=id=>{const b=H[id],o=own[id];return `<button class="cx ${o?'own':'miss'}" data-cx="${id}" style="border-color:${o?RAR[b.rar].c:'#3a2c34'}"><img src="${b.look.img}" alt="" loading="lazy">${o?'':'<span class="lock">Non obtenu</span>'}<span class="cxn">${rstars(b.rar)}<b>${b.n}</b><small>${o?`Niv. ${o.lvl}${o.ev?` · Éveil ${o.ev}`:''}`:`${RAR[b.rar].n} · ${b.role}`}</small></span></button>`};
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">${cxF==='best'?'Bestiaire':'Codex des héros'}</h2><p class="lore" style="margin:6px 0 0">Tous les héros de Morvane. Ceux qui manquent attendent au fond du Puits aux âmes.</p></div>
   <div style="min-width:220px"><div class="sbar"><span>${n}/${ids.length}</span><div class="tr"><i style="width:${n/ids.length*100}%;background:var(--gold)"></i></div><b>${Math.round(n/ids.length*100)} %</b></div></div></div>
   <div class="pills" style="margin-top:14px">${[['all','Tous'],['own','Obtenus'],['miss','Manquants'],['best','Bestiaire']].map(([k,t])=>`<button data-cxf="${k}" class="${cxF===k?'on':''} ${k==='best'?'cxbest':''}">${t}</button>`).join('')}</div>
@@ -1552,7 +1553,7 @@ function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;t
  S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
  const res=rs.map(r=>pull(r,k)),best=res.reduce((a,b)=>RAR[b.rar].i>RAR[a.rar].i?b:a);save();renderRes();
  sumCine(k,n,res,best)}
-let cineT=[];const tourF=r=>`<i class="tourf" style="--tf:url(img/tour_${r}.webp)"></i>`;
+let cineT=[];const tourF=r=>`<i class="tourf t-${r}" style="--tf:url(img/tour_${r}.webp)"></i>`;
 function sumCine(k,n,res,best){
  const bi=RAR[best.rar].i;let o=document.getElementById('sumo');if(o)o.remove();cineT.forEach(clearTimeout);cineT=[];
  o=document.createElement('div');o.id='sumo';o.className='cine';
@@ -1568,21 +1569,21 @@ function sumCine(k,n,res,best){
   <i class="cfl"></i><p class="ctx">${k==='te'?'L’éclat terne':'L’éclat sanglant'} frémit…</p><div class="crev"></div><small class="cskip">Toucher pour passer</small>`;
  document.body.appendChild(o);
  const ctx=o.querySelector('.ctx'),say=(s,c)=>{ctx.textContent=s;ctx.style.color=c||'';ctx.classList.remove('pop');void ctx.offsetWidth;ctx.classList.add('pop')};
- const card=x=>`<div class="sc ${x.rar}" style="--rc:${RAR[x.rar].c}"><img src="${H[x.h.id].look.img}" alt=""><div class="scn">${rstars(H[x.h.id].rar)}<b>${H[x.h.id].n}</b><small>${RAR[x.rar].n} · ${FAC[H[x.h.id].fac]}</small></div><span class="scb ${x.nw?'nw':''}">${x.note}</span>${tourF(H[x.h.id].rar)}</div>`;
+ const card=x=>`<div class="sc ${x.rar}" style="--rc:${RAR[x.rar].c}"><img src="${H[x.h.id].look.img}" alt=""><div class="scn">${rstars(H[x.h.id].rar)}<b>${H[x.h.id].n}</b><small>${RAR[x.rar].n} · ${FAC[H[x.h.id].fac]}</small></div><span class="scb ${x.nw?'nw':''}">${x.note}</span></div>`;
  let revealed=false,doneB=false;
  const btns=()=>{if(doneB)return;doneB=true;o.classList.add('end');o.querySelector('.crev').insertAdjacentHTML('beforeend',`<div class="row-btn cbtn"><button class="prim" data-sclose="1">Continuer</button>${S[k]>=n?`<button data-sum="${k}" data-n="${n}">Encore ×${n} (${S[k]})</button>`:''}</div>`)};
  const done=()=>{summoning=false;lastSum=res.slice(0,n>1?10:1).map(x=>`<div>${hc(x.h)}</div>`);if(n===1)lastSum.push(`<div><b style="color:${RAR[best.rar].c};font-family:Cinzel,serif;font-size:22px">${RAR[best.rar].n}</b><br><span>${best.note}</span></div>`);if(view==='inv')vInv()};
  const reveal=fast=>{if(revealed)return;revealed=true;done();o.classList.add('rev');o.style.setProperty('--rc',RAR[best.rar].c);if(fast){ctx.textContent='';o.classList.add('wg','pil')}if(!fast){play('reveal',best.rar);if(bi>=3){play('boom');shake(8)}}
   const rv=o.querySelector('.crev');
   if(n===1){const x=best;
-   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}</div></div></div>`;
+   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}${tourF(x.rar)}</div></div></div>`;
    const c1=rv.querySelector('.cone'),flip=()=>{c1.classList.remove('cpr');c1.classList.add('on');btns()};
    if(fast){c1.classList.add('fast','on');btns()}
    else{ctx.textContent='';noise(1.2,600,.06);tone(220,660,1.4,'sine',.05);
     T(()=>{c1.classList.add('cpr');tone(330,340,.6,'triangle',.04)},1750);
     T(()=>{flip();say(RAR[x.rar].n+(bi>=2?' !':''),RAR[x.rar].c);const f=[392,440,523,659][bi];tone(f,f*2,.5,'triangle',.1);tone(f*1.5,f*3,.6,'sine',.05,.08);if(bi>=2)shake(4+bi*2)},1750+(bi>=3?1000:bi>=2?650:300))}}
   else{const ord=res.map((x,j)=>j).sort((a,b)=>RAR[res[a].rar].i-RAR[res[b].rar].i||a-b);
-   rv.innerHTML=`<div class="cgrid">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}</div></div></div>`).join('')}</div>`;
+   rv.innerHTML=`<div class="cgrid">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp" alt=""></div><div class="cff">${card(x)}${tourF(x.rar)}</div></div></div>`).join('')}</div>`;
    const fl=[...rv.querySelectorAll('.cflip')];
    if(fast){fl.forEach(c=>c.classList.add('on'));btns()}
    else{ctx.textContent='';let t=700;ord.forEach((j,m)=>{const ri=RAR[res[j].rar].i,last=m===ord.length-1;if(ri>=2||last){T(()=>fl[j].classList.add('cpr'),t);t+=ri>=3?900:ri>=2?500:300}
