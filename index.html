@@ -27,7 +27,7 @@ header h1{font-size:clamp(20px,3vw,28px);color:var(--ink)}
 header h1 span{color:var(--blood);filter:brightness(1.4)}
 .res{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
 .res span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.res svg{width:18px;height:18px}
+.res svg{width:24px;height:24px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
 nav{display:flex;gap:6px;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);overflow-x:auto}
 nav button{background:transparent;border-color:transparent;font-family:Cinzel,serif;font-weight:600;flex:none}
 nav button.on{border-color:var(--blood);background:#2a1219;color:#fff}
@@ -826,7 +826,7 @@ const SCENE=()=>`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice
 <g fill="#100b0e"><path d="M210 262 v-24 q10 -12 20 0 v24z"/><path d="M262 264 h6 v-30 h10 v-6 h-10 v-10 h-6 v10 h-10 v6 h10z"/><path d="M820 262 v-20 q9 -10 18 0 v20z"/><path d="M900 266 h5 v-26 h9 v-5 h-9 v-9 h-5 v9 h-9 v5 h9z"/><path d="M380 266 v-18 q8 -9 16 0 v18z"/><path d="M960 264 v-22 q10 -11 20 0 v22z"/></g>
 <g class="fog" fill="#c9a6a6"><ellipse cx="260" cy="250" rx="260" ry="16" opacity=".07"/><ellipse cx="760" cy="244" rx="320" ry="18" opacity=".07"/><ellipse cx="1180" cy="256" rx="240" ry="14" opacity=".06"/></g></svg>`;
 const GEMP={te:60,sa:400};
-const ICO={gem:'<svg viewBox="0 0 20 20"><path d="M5 3h10l3 5-8 10L2 8z" fill="#3fb98f" stroke="#c8ffe9" stroke-width="1.1"/><path d="M2 8h16M7 3l3 5 3-5M10 8v10" stroke="#c8ffe9" stroke-width=".8" fill="none" opacity=".7"/></svg>',ess:'<svg viewBox="0 0 20 20"><path d="M10 2 C14 7 15 10 15 13 A5 5 0 0 1 5 13 C5 10 6 7 10 2Z" fill="#4a7fd0" stroke="#bfe0ff" stroke-width="1.2"/><circle cx="8.5" cy="12.5" r="1.6" fill="#e8f6ff"/></svg>',om:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#3a2a3a" stroke="#b9a4c4" stroke-width="1.5"/><path d="M10 5 C7 8 7 12 10 15 C13 12 13 8 10 5Z" fill="#b9a4c4"/></svg>',te:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#6f7d84" stroke="#b9c6cc"/></svg>',sa:'<svg viewBox="0 0 20 20"><path d="M10 1 L16 8 L10 19 L4 8Z" fill="#8e1d2e" stroke="#f08090"/></svg>'};
+const ICO={gem:'<svg viewBox="0 0 20 20"><image href="img/i_gem.webp" width="20" height="20"/></svg>',ess:'<svg viewBox="0 0 20 20"><image href="img/i_ess.webp" width="20" height="20"/></svg>',om:'<svg viewBox="0 0 20 20"><image href="img/i_om.webp" width="20" height="20"/></svg>',te:'<svg viewBox="0 0 20 20"><image href="img/i_te.webp" width="20" height="20"/></svg>',sa:'<svg viewBox="0 0 20 20"><image href="img/i_sa.webp" width="20" height="20"/></svg>'};
 
 /* ---------- interface ---------- */
 let view='camp',selHero=null,slotPick=null,lastSum=[];
