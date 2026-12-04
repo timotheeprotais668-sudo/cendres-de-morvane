@@ -655,20 +655,20 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .tourf{position:absolute;z-index:3;pointer-events:none;background:var(--tf) center/100% 100% no-repeat;--x:-8.3%;--y:-6.2%;left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}
 .tourf{--x:-14%;--y:-10.5%}.tourf.t-e{--x:-17%;--y:-10.3%}.tourf.t-l{--x:-13.7%;--y:-12%}
 .tmat{position:absolute;left:-10%;right:-10%;top:-7.5%;bottom:-7.5%;z-index:0;background:center/cover no-repeat;filter:blur(8px) brightness(.5) saturate(1.2);border-radius:12px;pointer-events:none}
-.cff:has(.tmat) .sc,.artw .art{position:relative;z-index:1}.cff:has(.tmat){overflow:visible}
-.cff:has(.tourf) .sc{border-width:0!important}.cone .cff:has(.tourf){box-shadow:none}.cone.on .cff:has(.tourf) .sc{box-shadow:0 0 50px var(--rc)}
+.cff.tf .sc,.artw .art{position:relative;z-index:1}.cff.tf{overflow:visible}
+.cff.tf .sc{border-width:0!important}.cone .cff.tf{box-shadow:none}.cone.on .cff.tf .sc{box-shadow:0 0 50px var(--rc)}
 .artw{position:relative;margin:clamp(30px,4.5vw,56px) clamp(34px,5.5vw,66px)}.artw .art{box-shadow:0 0 50px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 60px #000a}
-.cgrid:has(.tourf){gap:54px 58px;grid-template-columns:repeat(5,min(12.5vw,124px))}@media(max-width:720px){.cgrid:has(.tourf){gap:22px 26px}}
+.cgrid.tf{gap:54px 58px;grid-template-columns:repeat(5,min(12.5vw,124px))}@media(max-width:720px){.cgrid.tf{gap:22px 26px}}
 .cone{margin:8vh 0 5vh;height:min(56vh,500px)}
 
 .rgrid.side .tourf,.rgrid.side .tmat{display:none}
 .rgrid .rc i.tourf{top:var(--y);right:var(--x);width:auto;height:auto;border-radius:0;background:var(--tf) center/100% 100% no-repeat;box-shadow:none}.rgrid .rc i.tmat{top:-7.5%;right:-10%;width:auto;height:auto;border-radius:10px;background-color:transparent;background-position:center;background-size:cover;box-shadow:none}
-.rgrid.big:has(.tourf){grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:44px 48px;padding:34px 30px}@media(max-width:720px){.rgrid.big:has(.tourf){grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;padding:26px 24px}}
-.rgrid.big .rc:has(.tourf){overflow:visible;border-color:transparent!important;background:transparent}
-.rgrid.big .rc:has(.tourf) img{position:relative;z-index:1;border-radius:8px}
-.rgrid.big .rc:has(.tourf) span{z-index:2;border-radius:0 0 8px 8px}.rgrid.big .rc:has(.tourf) i,.rgrid.big .rc:has(.tourf) .evdot{z-index:4}
-.rgrid.big .rc:has(.tourf) i.tmat{border-radius:10px;z-index:0}.rgrid.big .rc:has(.tourf) i.tourf{z-index:3}
-.rgrid.big .rc:has(.tourf):hover{box-shadow:none;transform:translateY(-3px)}
+.rgrid.big.tf{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:44px 48px;padding:34px 30px}@media(max-width:720px){.rgrid.big.tf{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;padding:26px 24px}}
+.rgrid.big .rc.tf{overflow:visible;border-color:transparent!important;background:transparent}
+.rgrid.big .rc.tf img{position:relative;z-index:1;border-radius:8px}
+.rgrid.big .rc.tf span{z-index:2;border-radius:0 0 8px 8px}.rgrid.big .rc.tf i,.rgrid.big .rc.tf .evdot{z-index:4}
+.rgrid.big .rc.tf i.tmat{border-radius:10px;z-index:0}.rgrid.big .rc.tf i.tourf{z-index:3}
+.rgrid.big .rc.tf:hover{box-shadow:none;transform:translateY(-3px)}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1353,10 +1353,10 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
- const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${tourF(H[x.id].rar,H[x.id].look.img)}${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
+ const cards=shown.map(x=>`<button class="rc tf ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${tourF(H[x.id].rar,H[x.id].look.img)}${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
  if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
-  <div class="rgrid big">${cards}</div></div>
+  <div class="rgrid big tf">${cards}</div></div>
 `;return}
  $('#view').innerHTML=`<div class="hbar"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher un héros" value="${rosterQ.replace(/"/g,'&quot;')}"></div><div class="hlay"><aside class="hside"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
   <div class="artw"><div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>${tourF(b.rar,b.look.img)}</div>
@@ -1587,14 +1587,14 @@ function sumCine(k,n,res,best){
  const reveal=fast=>{if(revealed)return;revealed=true;done();o.classList.add('rev');o.style.setProperty('--rc',RAR[best.rar].c);if(fast){ctx.textContent='';o.classList.add('wg','pil')}if(!fast){play('reveal',best.rar);if(bi>=3){play('boom');shake(8)}}
   const rv=o.querySelector('.crev');
   if(n===1){const x=best;
-   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
+   rv.innerHTML=`<div class="cone r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
    const c1=rv.querySelector('.cone'),flip=()=>{c1.classList.remove('cpr');c1.classList.add('on');btns()};
    if(fast){c1.classList.add('fast','on');btns()}
    else{ctx.textContent='';noise(1.2,600,.06);tone(220,660,1.4,'sine',.05);
     T(()=>{c1.classList.add('cpr');tone(330,340,.6,'triangle',.04)},1750);
     T(()=>{flip();say(RAR[x.rar].n+(bi>=2?' !':''),RAR[x.rar].c);const f=[392,440,523,659][bi];tone(f,f*2,.5,'triangle',.1);tone(f*1.5,f*3,.6,'sine',.05,.08);if(bi>=2)shake(4+bi*2)},1750+(bi>=3?1000:bi>=2?650:300))}}
   else{const ord=res.map((x,j)=>j).sort((a,b)=>RAR[res[a].rar].i-RAR[res[b].rar].i||a-b);
-   rv.innerHTML=`<div class="cgrid">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
+   rv.innerHTML=`<div class="cgrid tf">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
    const fl=[...rv.querySelectorAll('.cflip')];
    if(fast){fl.forEach(c=>c.classList.add('on'));btns()}
    else{ctx.textContent='';let t=700;ord.forEach((j,m)=>{const ri=RAR[res[j].rar].i,last=m===ord.length-1;if(ri>=2||last){T(()=>fl[j].classList.add('cpr'),t);t+=ri>=3?900:ri>=2?500:300}
