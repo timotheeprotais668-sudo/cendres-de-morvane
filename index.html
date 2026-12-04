@@ -182,9 +182,9 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .vic .row-btn{justify-content:center}
 @media (max-width:760px){.mbox.vic{grid-template-columns:1fr}.vic-mvp{display:none}.vic-ban{margin:-70px -20px 0}.vic-main{padding:0 16px 18px}}
 .navg{margin-left:6px}
-.hnext{position:absolute;right:1.2%;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:0;padding:12px 30px 12px 16px!important;background:linear-gradient(90deg,#0000,#0d080bdd 30%)!important;border:0!important;border-right:2px solid #c9a45a!important;border-radius:0!important;text-transform:none;letter-spacing:0;text-align:right}
+.hnext{position:absolute;right:1.2%;top:70%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:0;padding:12px 30px 12px 16px!important;background:linear-gradient(90deg,#0000,#0d080bdd 30%)!important;border:0!important;border-right:2px solid #c9a45a!important;border-radius:0!important;text-transform:none;letter-spacing:0;text-align:right}
 .hnext small{font-size:11px;color:#b8a07a;letter-spacing:.2em;text-transform:uppercase}.hnext b{font-family:Cinzel,serif;color:#f3dfb0;font-size:16px}.hnext i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;color:#e2c27a}
-.hnext.hprev{right:auto;left:1.2%;align-items:flex-start;text-align:left;padding:12px 16px 12px 30px!important;background:linear-gradient(270deg,#0000,#0d080bdd 30%)!important;border-right:0!important;border-left:2px solid #c9a45a!important}.hnext.hprev i{right:auto;left:8px}
+.hnext.hprev{right:auto;left:1.2%;top:5%;transform:none;align-items:flex-start;text-align:left;padding:12px 16px 12px 30px!important;background:linear-gradient(270deg,#0000,#0d080bdd 30%)!important;border-right:0!important;border-left:2px solid #c9a45a!important}.hnext.hprev i{right:auto;left:8px}
 @media (max-width:760px){.hnext{position:static;transform:none;grid-column:1/-1;align-items:center;text-align:center}}
 .v-guild main:has(.ghub){max-width:none;padding:0}
 .ghtitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);text-align:center;z-index:3;pointer-events:none}.ghtitle h2{font-size:clamp(26px,3.4vw,44px);text-shadow:0 2px 12px #000}.ghtitle p{color:#d8c8a8;text-shadow:0 1px 6px #000;max-width:620px;margin:4px auto 0}
@@ -1096,9 +1096,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.passc&&passClaim()){S.pass.last=today();give({gem:30,te:1});play('heal');toast('Pacte : 30 gemmes, 1 éclat terne');save();renderRes();dotUpd();vShop()}});
 
 /* ---------- carte de Morvane ---------- */
-const HUB=[['camp','Porte des Brumes','Campagne',16,31,'img/bg1.jpg'],['tower','La Tour sans fin','Tour',54,25,'img/bg6.jpg'],['fosse','Fosse aux serments','Donjons et arène',83,26,'img/bg4.jpg'],
- ['heros','Le Feu de camp','Héros',17,60,null],['inv','Puits aux âmes','Invocation',50,64,'img/i_sa.webp'],['invent','L’Enclume noire','Inventaire',85,61,'img/i_plastron.jpg'],
- ['codex','Bibliothèque engloutie','Codex',17,88,'img/i_reliquaire.jpg'],['shop','Autel des offrandes','Boutique',51,92,'img/i_gem.webp'],['daily','Jardin des stèles','Défis et succès',85,91,'img/i_oeil.jpg']];
+const HUB=[['camp','Porte des Brumes','Campagne',20,25,'img/bg1.jpg'],['tower','La Tour sans fin','Tour',55,31,'img/bg6.jpg'],['fosse','Fosse aux serments','Donjons et arène',82,28,'img/bg4.jpg'],
+ ['heros','Le Feu de camp','Héros',17,56,null],['inv','Puits aux âmes','Invocation',51,58,'img/i_sa.webp'],['invent','L’Enclume noire','Inventaire',85,58,'img/i_plastron.jpg'],
+ ['codex','Bibliothèque engloutie','Codex',17,90,'img/i_reliquaire.jpg'],['shop','Autel des offrandes','Boutique',52,92,'img/i_gem.webp'],['daily','Jardin des stèles','Défis, succès, événement',84,90,'img/i_oeil.jpg']];
 const HUBN=Object.fromEntries(HUB.map(x=>[x[0],x[1]]));HUBN.combat='Combat';HUBN.guild='Quartier des guildes';HUBN.event='Jardin des stèles';HUBN.ach='Jardin des stèles';
 let hubImg=null;
 function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).id];setBg(hubImg||'img/bg5.jpg');
@@ -1953,7 +1953,7 @@ async function gStart(){if(G.st==='loading')return;G.st='loading';G.err='';try{a
 const gWeekPts=()=>G.members.filter(m=>m.week===wk()).reduce((a,m)=>a+m.pts,0);
 function gChatDraw(){const box=document.getElementById('gchat');if(!box)return;const me=NET.uid();box.innerHTML=G.chat.length?G.chat.map(m=>`<div class="gmsg ${m.user_id===me?'mine':''}"><b>${esc(m.nick)}</b><span>${esc(m.body)}</span><small>${new Date(m.created_at).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="muted small">Aucun message. Dis bonjour à ta guilde.</p>';box.scrollTop=box.scrollHeight}
 let gPlace=null,guildImg=null;
-const GPL=[['conseil','Salle du conseil','Quête et membres',27,38,'img/bg1.jpg'],['taverne','La Taverne du Pendu','Chat de guilde',73,34,'img/bg5.jpg'],['comptoir','Le Comptoir','Cadeaux',27,74,'img/bg3.jpg'],['gouffre','Le Gouffre','Boss de clan',73,72,'img/bg4.jpg']];
+const GPL=[['conseil','Salle du conseil','Quête et membres',23,42,'img/bg1.jpg'],['taverne','La Taverne du Pendu','Chat de guilde',77,44,'img/bg5.jpg'],['comptoir','Le Comptoir','Cadeaux',22,88,'img/bg3.jpg'],['gouffre','Le Gouffre','Boss de clan',74,88,'img/bg4.jpg']];
 (function(){const im=new Image();im.onload=()=>{guildImg='img/guilde.jpg';if(view==='guild'&&!gPlace)vGuild()};im.src='img/guilde.jpg'})();
 function vGuild(){const V=$('#view');setBg(guildImg||'img/bg1.jpg');if(G.st==='idle')gStart();const inG=!['idle','loading','off','out'].includes(G.st),g=G.guild||{};
  if(!gPlace){let dq=false;if(inG){try{const wp=gWeekPts();S.gq=S.gq&&S.gq.week===wk()?S.gq:{week:wk(),got:[]};dq=GQT.some((t,k)=>wp>=t.p&&!S.gq.got.includes(k))}catch(e){}}
