@@ -150,6 +150,32 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .mbox.win{border-color:var(--gold);box-shadow:0 0 70px #c9a45a40,0 20px 60px #000;animation:pop .45s ease-out}
 .mbox.win h2{color:#f3dfb0;font-size:44px;text-shadow:0 0 26px #c9a45a99;animation:glow 1.6s ease-in-out infinite alternate}
 @keyframes glow{to{text-shadow:0 0 40px #e8c27acc,0 0 8px #fff3}}
+.mbox.vic{max-width:900px;background:transparent;border:0;box-shadow:none;padding:0;overflow:visible;max-height:none;position:relative;display:grid;grid-template-columns:300px 1fr;align-items:end;animation:none}
+.mbox.vic:not(:has(.vic-mvp)){grid-template-columns:1fr;max-width:620px}
+.modal:has(.vic){background:radial-gradient(ellipse at 50% 40%,#2a1a0ccc,#000000f2 70%)}
+.vic-rays{position:absolute;left:50%;top:38%;width:1500px;height:1500px;margin:-750px 0 0 -750px;pointer-events:none;z-index:-1;background:repeating-conic-gradient(from 0deg,#f3d48a1c 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,#0008 25%,transparent 55%);mask:radial-gradient(circle,#000 0,#0008 25%,transparent 55%);animation:vspin 60s linear infinite,vfade 1s ease-out backwards}
+@keyframes vspin{to{transform:rotate(360deg)}}@keyframes vfade{from{opacity:0}}
+.vic-mvp{position:relative;z-index:2;margin-right:-60px;align-self:end;pointer-events:none}
+.vic-mvp img{display:block;max-height:min(80vh,640px);max-width:360px;object-fit:contain;filter:drop-shadow(0 0 2px #e8c87a) drop-shadow(0 24px 30px #000);animation:vmvp .8s cubic-bezier(.2,.9,.3,1.2) .15s backwards}
+@keyframes vmvp{from{opacity:0;transform:translateX(-60px) scale(.95)}}
+.vic-main{position:relative;z-index:1;text-align:center;padding:30px 34px 24px;background:linear-gradient(180deg,#1d1418f5,#0c080bf7);border:1px solid #c9a45a99;border-radius:4px;box-shadow:0 0 0 5px #0009,0 0 0 6px #c9a45a40,0 0 80px #c9a45a26,0 30px 80px #000;animation:pop .45s ease-out}
+.vic-main::before,.vic-main::after{content:'';position:absolute;width:44px;height:44px;border:2px solid #e2c27a;pointer-events:none}
+.vic-main::before{top:-4px;left:-4px;border-right:0;border-bottom:0}.vic-main::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.vic-ban small{display:block;font-family:Cinzel,serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#b8a07a}
+.mbox.vic h2{font-family:Cinzel,serif;font-size:clamp(40px,6vw,66px);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 0;line-height:1;background:linear-gradient(#fffbe8 10%,#eac77a 55%,#9a6a2a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px #c9a45a80) drop-shadow(0 2px 0 #000);animation:vtitle .7s cubic-bezier(.2,.9,.3,1.3) backwards}
+@keyframes vtitle{from{opacity:0;transform:scale(1.4);letter-spacing:.5em}}
+.vic-ban::after{content:'';display:block;height:1px;width:72%;margin:14px auto 0;background:linear-gradient(90deg,transparent,#c9a45a,transparent)}
+.vic-stars{justify-content:center;align-items:flex-end;gap:6px;margin:12px 0 6px}
+.vic-stars svg{width:58px;height:58px;animation:vstar .55s cubic-bezier(.2,.9,.3,1.5) backwards .45s}
+.vic-stars svg:nth-child(2){width:80px;height:80px;margin-bottom:12px;animation-delay:.7s}.vic-stars svg:nth-child(3){animation-delay:.95s}
+.vic-stars svg.on{filter:drop-shadow(0 0 10px #f3c96a) drop-shadow(0 0 2px #fff)}
+@keyframes vstar{from{opacity:0;transform:scale(2.4) rotate(-40deg)}}
+.vic-mvpn{font-size:13px;color:#cdbb9a;margin:4px 0 2px}.vic-mvpn span{font-family:Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#9e8a6a;margin-right:8px}.vic-mvpn b{color:#f3dfb0}
+.vic-loot{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:16px 0 20px;text-align:left}
+.vl{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#c9a45a14,#ffffff05);border:1px solid #c9a45a30;border-radius:5px;padding:7px 10px;font-size:14px;line-height:1.25;animation:fadeup .4s backwards}
+.vli{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#c9a45a40,transparent 70%);color:#f3dfb0;font-size:15px}.vli svg{width:26px;height:26px}.vli b{font-size:11px;letter-spacing:.05em}
+.vic .row-btn{justify-content:center}
+@media (max-width:760px){.mbox.vic{grid-template-columns:1fr}.vic-mvp{display:none}}
 .mbox.lose{border-color:#8a1f30;box-shadow:0 0 70px #9e223540,0 20px 60px #000;animation:pop .45s ease-out}
 .mbox.lose h2{color:#e25a6b;font-size:44px}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
@@ -1513,7 +1539,7 @@ function hit(a,d,m,ranged){let atk=a.atk*(has(a,'atkup')?1.4:1)*(has(a,'weak')?.
  const pa=a.pas,pd=d.pas;if(a.pt==='execute'&&d.hp<d.maxhp*.5)x*=1.3;if(d.pt==='tough'&&d.hp<d.maxhp*.5)x*=.8;if(a.pt==='bossk'&&d.boss)x*=1.3;if(pa==='grisaille'&&d.hp<d.maxhp*.5)x*=1.4;if(pa==='ghaast'&&has(d,'poison'))x*=1.3;if(pa==='kaelis'&&(has(d,'stun')||has(d,'weak')))x*=1.4;if(pa==='thorvane')x*=1+.4*(1-a.hp/a.maxhp);if(pd==='tibalt'&&d.hp<d.maxhp*.5)x*=.75;if(pd==='morg')x*=.8;if(a.rage)x*=1+.1*a.rage;if(pa==='mathilde'&&d.boss)x*=1.25;if(d.mech==='roots'&&B.units.some(y=>y.hp>0&&y.side===d.side&&y.id==='ronce')){x*=.4;if(Math.random()<.3)flt(d,'Protégé par les ronces','info')}if(pa==='comte')d.tm=Math.max(0,d.tm-100);if(BEATS[a.aff]===d.aff)x*=1.3;else if(BEATS[d.aff]===a.aff)x*=.8;
  const crit=!tHas('nocrit')&&((pa==='perle'&&has(d,'poison'))||Math.random()<(pa==='heron'?.3:.15)+(a.xcrit||0));if(crit)x*=1.5;x=Math.round(x);let rest=x;
  for(const f of d.fx.filter(f=>f.t==='shield')){const t=Math.min(f.v,rest);f.v-=t;rest-=t}d.fx=d.fx.filter(f=>f.t!=='shield'||f.v>0);
- d.hp-=rest;if(a.xls&&rest>0)heal(a,rest*a.xls);impact(a,d,crit,ranged);flt(d,(crit?'Critique ':'')+fmt(x),crit?'crit':'dmg');if(d.hp<=0&&!B.saved[d.side]&&B.units.some(y=>y.side===d.side&&y.hp>0&&y!==d&&y.pas==='dame')){B.saved[d.side]=1;d.hp=1;flt(d,'Retenu par l’au-delà','info');lg(`La Dame Pâle retient ${d.n} parmi les vivants.`);ringFx(d,'#e8f4ff')}
+ d.hp-=rest;if(rest>0)a.dd=(a.dd||0)+rest;if(a.xls&&rest>0)heal(a,rest*a.xls);impact(a,d,crit,ranged);flt(d,(crit?'Critique ':'')+fmt(x),crit?'crit':'dmg');if(d.hp<=0&&!B.saved[d.side]&&B.units.some(y=>y.side===d.side&&y.hp>0&&y!==d&&y.pas==='dame')){B.saved[d.side]=1;d.hp=1;flt(d,'Retenu par l’au-delà','info');lg(`La Dame Pâle retient ${d.n} parmi les vivants.`);ringFx(d,'#e8f4ff')}
  if(pd==='brannoc'&&d.hp>0&&!B.inCounter&&Math.random()<.3)B.counters.push([d,a]);
  if(d.pt==='counter'&&d.hp>0&&!B.inCounter&&a.side!==d.side&&Math.random()<.25)B.counters.push([d,a]);
  if(d.hp<=0){d.hp=0;d.fx=[];lg(`${d.n} tombe.`);onDeath(d,a);play('death');fxImg(d,'mort');const el=$('#u'+d.i);if(el){el.classList.add('dying');setTimeout(()=>el.classList.remove('dying'),800)}}return x}
@@ -1612,11 +1638,14 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
   else if(c.kind==='arena'){S.glory+=c.o.g;S.om+=c.o.om;lines.push(`+${c.o.g} points de gloire (${fmt(S.glory)}, rang ${rank(S.glory)})`,`${fmt(c.o.om)} ombres`);track('arena');arenaOpp=null;
    btns=`<button class="prim" data-go="daily">Retour à l’arène</button>`}
   save();
-  html=`<h2>${head}</h2><div class="stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="${k<stars?'#d6ae55':'#2a2228'}" stroke="${k<stars?'#fff1c4':'#5a4a40'}" stroke-width=".8"/></svg>`).join('')}</div>${extra}<ul>${lines.map((l,k)=>`<li style="animation-delay:${.6+k*.18}s">${l}</li>`).join('')}</ul><div class="row-btn">${btns}</div>`}
+  const al=b.units.filter(u=>u.side==='a'),mvp=al.slice().sort((x,y)=>(y.dd||0)-(x.dd||0))[0],mid=mvp&&H[mvp.pas]?mvp.pas:null,mimg=mid?(UCUT[mid]?`img/u_${mid}.webp`:`img/${mid}.jpg`):'';
+  {const lv=lines.filter(l=>/ passe niveau /.test(l));if(lv.length>1){const i=lines.indexOf(lv[0]);lines=lines.filter(l=>!lv.includes(l));lines.splice(i,0,'Niveau supérieur : '+lv.map(l=>l.replace(/ passe niveau (\d+)/,' ($1)')).join(', '))}}
+  const vli=l=>{const t=l.replace(/<[^>]+>/g,'');return /ombre/.test(t)?ICO.om:/essence/.test(t)?ICO.ess:/gemme/.test(t)?ICO.gem:/éclat/i.test(t)?ICO.te:/XP/.test(t)?'<b>XP</b>':/niveau|étage/i.test(t)?'▲':/gloire|dégâts/.test(t)?'⚔':/coffre/.test(t)?'◆':'✦'};
+  html=`<div class="vic-rays"></div>${mimg?`<div class="vic-mvp"><img src="${mimg}" alt=""></div>`:''}<div class="vic-main"><div class="vic-ban"><small>${c.title||''}</small><h2>${head}</h2></div><div class="stars vic-stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<svg viewBox="0 0 24 24" class="${k<stars?'on':''}"><defs><linearGradient id="vsg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".5" stop-color="#e2b45a"/><stop offset="1" stop-color="#8a5a1e"/></linearGradient></defs><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="${k<stars?`url(#vsg${k})`:'#1c1619'}" stroke="${k<stars?'#fff1c4':'#4a3c34'}" stroke-width=".7"/></svg>`).join('')}</div>${mvp&&mvp.dd?`<div class="vic-mvpn"><span>Héros du combat</span><b>${mvp.n}</b> · ${fmt(Math.round(mvp.dd))} dégâts</div>`:''}${extra}<div class="vic-loot">${lines.map((l,k)=>`<div class="vl" style="animation-delay:${1.1+k*.12}s"><span class="vli">${vli(l)}</span><span>${l}</span></div>`).join('')}</div><div class="row-btn">${btns}</div></div>`}
  else{if(c.kind==='arena'){S.glory=Math.max(0,S.glory-5);arenaOpp=null;save()}
   btns=c.kind==='camp'?`<button class="prim" data-stage="${c.si}">Réessayer</button><button data-go="heros">Héros</button><button data-go="camp">Campagne</button>`:c.kind==='dun'?`<button class="prim" data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Réessayer (1 clé)</button><button data-go="heros">Héros</button><button data-go="daily">Chaque jour</button>`:`<button class="prim" data-go="daily">Retour à l’arène</button><button data-go="heros">Héros</button>`;
   html=`<h2>Défaite</h2><p class="muted">${c.kind==='arena'?'−5 points de gloire. ':''}Montez vos niveaux, améliorez votre équipement, cherchez des synergies de famille, puis revenez.</p><div class="row-btn">${btns}</div>`}
- renderRes();$('#mbox').innerHTML=html;$('#mbox').className='mbox '+r;play(r);$('#modal').classList.remove('hide');
+ renderRes();$('#mbox').innerHTML=html;$('#mbox').className='mbox '+r+(r==='win'?' vic':'');play(r);$('#modal').classList.remove('hide');
  if(r==='win'&&c.kind==='camp'&&!(c.diff||0)&&STORY[c.si]&&STORY[c.si].o&&!(S.seen||{})['o'+c.si]){S.seen=S.seen||{};S.seen['o'+c.si]=1;save();setTimeout(()=>showStory(STORY[c.si].o,`img/bg${STG[c.si].ch+1}.jpg`),700)}}
 function genItem(s,fam,boost){const slot=rnd(Object.keys(SLN)),r=Math.random()-(boost||0),rar=r<.02+s*.004?'l':r<.12+s*.015?'e':r<.45+s*.02?'r':'c',rm=[1,1.4,1.9,2.6][RAR[rar].i];
  const st=slot==='arme'?{atk:Math.round((14+7*s)*rm)}:slot==='armure'?{hp:Math.round((110+55*s)*rm),def:Math.round((5+3*s)*rm)}:{spd:Math.round((3+s*.5)*rm),atk:Math.round((4+2*s)*rm)};
