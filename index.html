@@ -233,6 +233,7 @@ nav{overflow:visible!important}
 #reset{color:#e88a94}
 footer{display:none}
 .ttabs{margin-bottom:6px}.ttabs button{position:relative;font-family:Cinzel,serif}.tdot{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#e0283c;border:2px solid #1a0f14;animation:ndp 1.4s ease-in-out infinite}
+.shlog{margin:18px 0 0}.shlog .days{max-width:560px}
 .shpass{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 6px;padding:20px 22px;border-radius:14px;border:1px solid #8a6a3a;background:linear-gradient(120deg,#2a1820f2,#140e14f2 60%),url('img/hub.jpg') center/cover;box-shadow:0 0 30px #d1a84e22}
 .shpass h3{font-family:Cinzel,serif;color:#f3dfb0;margin:0 0 6px;font-size:22px}.shpass p{margin:4px 0;max-width:640px}.shpass.on{border-color:var(--gold)}
 .shpb{display:flex;flex-direction:column;gap:8px}
@@ -853,8 +854,9 @@ function daily(){const t=today();if(S.day===t)return;const y=yday();
  S.login.streak=S.login.last===y?S.login.streak%7+1:1;S.login.last=t;S.login.claimed=false;
  S.day=t;S.keys=5;S.tix=5;S.ckeys=3;if(!S.clan||S.clan.week!==wk())S.clan={week:wk(),dmg:0,got:[],best:0};S.dstat={};const pool=[...QP].sort(()=>Math.random()-.5).slice(0,3);S.q=pool.map(q=>({id:q.id,c:0}));S.qall=0;save()}
 function track(k,n){S.dstat[k]=(S.dstat[k]||0)+(n||1);S.life=S.life||{};S.life[k]=(S.life[k]||0)+(n||1);try{gpAdd(k,n)}catch(e){}save();dotUpd()}
-function claimable(){if(S.wsa!==wk())return true;return !S.login.claimed||S.q.some(q=>!q.c&&(S.dstat[q.id]||0)>=QP.find(x=>x.id===q.id).g)||(!S.qall&&S.q.length&&S.q.every(q=>q.c))}
-function dotUpd(){{const hd=document.getElementById('hdot');if(hd)hd.classList.toggle('on',claimable()||passClaim()||!!(ACH&&ACH.some(x=>(S.ach||{})[x[0]]===1)))}const d=document.getElementById('ddot');if(d)d.classList.toggle('on',claimable());const a=document.getElementById('adot');if(a&&ACH)a.classList.toggle('on',ACH.some(x=>(S.ach||{})[x[0]]===1))}
+function loginClaim(){return !S.login.claimed}
+function claimable(){if(S.wsa!==wk())return true;return S.q.some(q=>!q.c&&(S.dstat[q.id]||0)>=QP.find(x=>x.id===q.id).g)||(!S.qall&&S.q.length&&S.q.every(q=>q.c))}
+function dotUpd(){{const hd=document.getElementById('hdot');if(hd)hd.classList.toggle('on',claimable()||passClaim()||loginClaim()||!!(ACH&&ACH.some(x=>(S.ach||{})[x[0]]===1)))}const d=document.getElementById('ddot');if(d)d.classList.toggle('on',claimable());const a=document.getElementById('adot');if(a&&ACH)a.classList.toggle('on',ACH.some(x=>(S.ach||{})[x[0]]===1))}
 var ACH=null;
 function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';document.body.appendChild(d)}d.innerHTML=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),2600)}
 function achCheck(){if(!ACH||!S||!S.heroes)return;S.ach=S.ach||{};for(const a of ACH){if(S.ach[a[0]])continue;const [c,m]=a[3]();if(c>=m){S.ach[a[0]]=1;toast(`<b style="color:var(--gold)">Succès débloqué</b> · ${a[1]}`);try{play('heal')}catch(e){}}}}
@@ -996,10 +998,14 @@ function passOn(){return S.pass&&S.pass.until>=today()}
 function passClaim(){return passOn()&&S.pass.last!==today()}
 function giveHero(id){let h=S.heroes.find(x=>x.id===id);if(!h){h=addHero(id);h.asc=0;return 'nouveau héros'}if(h.ev<5){h.ev++;return 'éveil '+h.ev}S.ess=(S.ess||0)+40;return '+40 essences'}
 function shIco(r){return Object.keys(r).map(k=>ICO[k]?ICO[k].replace('<svg','<svg width="34" height="34"'):'').join('')}
+function loginPanel(){daily();const ld=S.login.streak;return `<section class="panel shlog"><h3>Cadeau de connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Chaque jour donne un éclat terne, et le jour 7 ajoute 15 gemmes.</p>
+  <div class="days">${LOGIN.map((r,k)=>`<div class="${k+1<ld||(k+1===ld&&S.login.claimed)?'got':''} ${k+1===ld?'now':''}"><b>J${k+1}</b>${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="18" height="18" style="display:block;margin:2px auto"')}${fmt(v)}</span>`).join('')}</div>`).join('')}</div>
+  <button class="prim" data-claimlogin="1" ${S.login.claimed?'disabled':''}>${S.login.claimed?'Déjà récupéré aujourd’hui':'Récupérer : '+rwTxt(LOGIN[ld-1])}</button></section>`}
 function vShop(){setBg('img/hub.jpg');S.buys=S.buys||{};const hs=shopHeroes(),po=passOn(),pc=passClaim();
  const card=(it,title,sub)=>`<div class="shc"><div class="shi">${shIco(it.r)}</div>${it.tag?`<span class="shtag">${it.tag}</span>`:''}<b>${title||rwTxt(it.r)}</b>${sub?`<small>${sub}</small>`:''}<button class="prim" data-buy="${it.id}" ${it.once&&S.buys[it.id]?'disabled':''}>${it.once&&S.buys[it.id]?'Déjà acheté':chf(it.p)}</button></div>`;
  const dleft=po?Math.round((new Date(S.pass.until)-new Date(today()))/864e5)+1:0;
  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Autel des offrandes</h2><p class="lore" style="margin:6px 0 0">Ce que l’on dépose ici revient au centuple. Les offrandes soutiennent le jeu.</p></div></div>
+ ${loginPanel()}
  <section class="shpass ${po?'on':''}"><div><h3>${SHOP.pass.n}</h3><p>Un pacte de 30 jours. <b>150 gemmes</b> tout de suite, puis chaque jour <b>30 gemmes et 1 éclat terne</b> à venir chercher ici. Soit 1050 gemmes et 30 éclats ternes sur le mois.</p>${po?`<p class="syn">Pacte actif, encore ${dleft} jour${dleft>1?'s':''}.</p>`:''}</div>
   <div class="shpb">${po?`<button class="prim" data-passc="1" ${pc?'':'disabled'}>${pc?'Récupérer : 30 gemmes, 1 éclat terne':'Déjà récupéré aujourd’hui'}</button>`:''}<button ${po?'':'class="prim"'} data-buy="pass">${po?'Prolonger · ':''}${chf(SHOP.pass.p)} / mois</button></div></section>
  ${hs.length?`<h3 class="sect">Héros de la semaine <span class="muted small" style="font-family:inherit;text-transform:none">· famille ${FAMS_N[featF()]}</span></h3><div class="shgrid shh">${hs.map(x=>{const b=H[x.hero],o=S.heroes.find(h=>h.id===x.hero);return `<div class="shc shhero" style="--rc:${RAR[b.rar].c}"><img src="${b.look.img}" alt=""><div><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><b>${b.n}</b><small>${b.role} · ${FAC[b.fac]}${o?` · déjà obtenu, donne un éveil`:''}</small><button class="prim" data-buy="${x.id}">${chf(x.p)}</button></div></div>`}).join('')}</div>`:''}
@@ -1025,7 +1031,7 @@ const HUB=[['camp','Porte des Brumes','Campagne',16,31,'img/bg1.jpg'],['tower','
 const HUBN=Object.fromEntries(HUB.map(x=>[x[0],x[1]]));HUBN.combat='Combat';HUBN.ach='Jardin des stèles';
 let hubImg=null;
 function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).id];setBg(hubImg||'img/bg5.jpg');
- const dot={daily:claimable()||!!(ACH&&ACH.some(x=>(S.ach||{})[x[0]]===1)),shop:passClaim()};const pulse=(S.tut||0)<=1?'camp':S.tut===2?'inv':'';
+ const dot={daily:claimable()||!!(ACH&&ACH.some(x=>(S.ach||{})[x[0]]===1)),shop:passClaim()||loginClaim()};const pulse=(S.tut||0)<=1?'camp':S.tut===2?'inv':'';
  $('#view').innerHTML=`<div class="hub ${hubImg?'img':''}" style="${hubImg?`background-image:url('${hubImg}')`:''}"><div class="hubfog"></div>
   ${HUB.map(([v,n,sub,x,y,img])=>`<button class="hspot ${pulse===v?'pulse':''}" data-v="${v}" style="left:${x}%;top:${y}%"><span class="hmed" style="background-image:url('${img||(av?av.look.img:'')}')"></span>${dot[v]?'<i class="hdot"></i>':''}<span class="hlab"><b>${n}</b><small>${sub}</small></span></button>`).join('')}</div>`}
 (function(){const im=new Image();im.onload=()=>{hubImg='img/hub.jpg';if(view==='hub')vHub()};im.src='img/hub.jpg'})();
@@ -1251,11 +1257,9 @@ function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=
  const qs=S.q.map((q,k)=>{const d=QP.find(x=>x.id===q.id),v=Math.min(d.g,S.dstat[q.id]||0);return `<div class="qst"><div><b>${d.n}</b> <span class="muted small">${v}/${d.g} · ${rwTxt(d.r)}</span></div><div class="xp"><i style="width:${v/d.g*100}%"></i></div><button data-claimq="${k}" ${q.c||v<d.g?'disabled':''}>${q.c?'Récupéré':'Récupérer'}</button></div>`}).join('');
  const all=S.q.length&&S.q.every(q=>q.c);
  const maxF=Math.min(20,S.dfloor[dunFam]+1);if(dunFloor>maxF)dunFloor=maxF;
- $('#view').innerHTML=trTabs('daily')+`<h2 style="font-size:clamp(24px,3vw,32px)">Chaque jour</h2><p class="muted" style="margin:6px 0 0">Tout se recharge à minuit : récompense de connexion, 3 quêtes, 5 clés de Crypte et 5 tickets d’arène.</p>
+ $('#view').innerHTML=trTabs('daily')+`<h2 style="font-size:clamp(24px,3vw,32px)">Chaque jour</h2><p class="muted" style="margin:6px 0 0">Tout se recharge à minuit : 3 quêtes, 5 clés de Crypte et 5 tickets d’arène.</p>
  <div class="dgrid">
- <section class="panel"><h3>Connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Chaque jour donne un éclat terne, et le jour 7 ajoute 15 gemmes.</p>
-  <div class="days">${LOGIN.map((r,k)=>`<div class="${k+1<ld||(k+1===ld&&S.login.claimed)?'got':''} ${k+1===ld?'now':''}"><b>J${k+1}</b>${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="18" height="18" style="display:block;margin:2px auto"')}${fmt(v)}</span>`).join('')}</div>`).join('')}</div>
-  <button class="prim" data-claimlogin="1" ${S.login.claimed?'disabled':''}>${S.login.claimed?'Déjà récupéré aujourd’hui':'Récupérer : '+rwTxt(LOGIN[ld-1])}</button></section>
+
  <section class="panel"><h3>Quêtes du jour</h3>${qs}<div class="qst"><div><b>Toutes les quêtes</b> <span class="muted small">3 gemmes et 300 ombres</span></div><div class="xp"><i style="width:${S.q.filter(q=>q.c).length/3*100}%"></i></div><button data-claimall="1" ${!all||S.qall?'disabled':''}>${S.qall?'Récupéré':'Récupérer'}</button></div></section>
  <section class="panel"><h3>Crypte des reliques</h3><p class="muted small" style="margin:0">Chaque aile donne des objets de son set, plus rares à chaque étage. Un étage de garde avec un boss tous les 5 étages. Clés : <b style="color:var(--ink)">${S.keys}/5</b>.</p>
   <div class="pills">${FAMS.map(f=>`<button data-fam="${f}" class="${dunFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}</div>
@@ -1699,7 +1703,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.ptitle!==undefined){S.title=d.ptitle||'';save();renderRes();return vAch()}
  if(d.wsa){if(S.wsa!==wk()){S.wsa=wk();S.sa++;play('heal');save();renderRes()}return vDaily()}
  if(d.fwc){if(S.fw&&S.fw.n>=FWG&&!S.fw.got){S.fw.got=1;give(FWR);play('heal');save();renderRes()}return vDaily()}
- if(d.claimlogin){if(!S.login.claimed){give(LOGIN[S.login.streak-1]);S.login.claimed=true;play('heal');save();renderRes()}return vDaily()}
+ if(d.claimlogin){if(!S.login.claimed){give(LOGIN[S.login.streak-1]);S.login.claimed=true;play('heal');save();renderRes();dotUpd()}return view==='shop'?vShop():vDaily()}
  if(d.claimq!==undefined){const q=S.q[+d.claimq],qd=QP.find(x=>x.id===q.id);if(!q.c&&(S.dstat[q.id]||0)>=qd.g){q.c=1;give(qd.r);play('heal');save();renderRes()}dotUpd();return vDaily()}
  if(d.claimall){if(!S.qall&&S.q.every(q=>q.c)){S.qall=1;give({gem:3,om:300});play('reveal','e');save();renderRes()}dotUpd();return vDaily()}
  if(d.fam){dunFam=d.fam;dunFloor=Math.min(20,S.dfloor[dunFam]+1);return vDaily()}
