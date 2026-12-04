@@ -386,11 +386,24 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .avc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%;border-radius:8px}
 .avc b{font-size:15px}.avc small{color:var(--fc)}.avc span{font-size:12px;opacity:.75;line-height:1.35}
 .avc.on{border-color:var(--rc);transform:translateY(-4px);box-shadow:0 0 24px color-mix(in srgb,var(--rc) 50%,transparent)}
+/*cursor+topbar*/
+html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M2%202%20L7%203.5%20L16.5%2013%20L13%2016.5%20L3.5%207%20Z%22%20fill%3D%22%23e4dee8%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M3%203%20L15%2015%22%20stroke%3D%22%239a8fa3%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23d1a84e%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%234a2a22%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2225.5%22%20r%3D%223.3%22%20fill%3D%22%238e1d2e%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E") 2 2,auto}
+button,a,[data-v],summary,.avc,.replay,#story,label,select{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%224%22%20fill%3D%22%23ff3b4e%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M2%202%20L7%203.5%20L16.5%2013%20L13%2016.5%20L3.5%207%20Z%22%20fill%3D%22%23e4dee8%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M3%203%20L15%2015%22%20stroke%3D%22%239a8fa3%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23d1a84e%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%234a2a22%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2225.5%22%20r%3D%223.3%22%20fill%3D%22%238e1d2e%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E") 2 2,pointer!important}
+button:disabled{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M2%202%20L7%203.5%20L16.5%2013%20L13%2016.5%20L3.5%207%20Z%22%20fill%3D%22%23e4dee8%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M3%203%20L15%2015%22%20stroke%3D%22%239a8fa3%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2010%20L10%2020%22%20stroke%3D%22%23d1a84e%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M15.5%2015.5%20L23.5%2023.5%22%20stroke%3D%22%234a2a22%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2225.5%22%20r%3D%223.3%22%20fill%3D%22%238e1d2e%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E") 2 2,not-allowed!important}
+.uc.tgt{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23140a10%22%20stroke-width%3D%223.4%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M16%202v7M16%2023v7M2%2016h7M23%2016h7%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff3b4e%22%20stroke-width%3D%221.6%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M16%202v7M16%2023v7M2%2016h7M23%2016h7%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%23ff3b4e%22/%3E%3C/svg%3E") 16 16,crosshair!important}
+input,textarea{cursor:text}
+html.autohide #topbar{position:fixed;top:0;left:0;right:0;z-index:40;transform:translateY(-100%);transition:transform .25s ease,box-shadow .25s;pointer-events:none}
+html.autohide #topbar.tb-on{transform:none;pointer-events:auto;box-shadow:0 8px 30px #000a}
+html.autohide header{position:static}
+html.autohide nav{background:#0d0b0fe6}
+#tophot{display:none}html.autohide #tophot{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:41}
+html.autohide #tophot::after{content:"";position:absolute;left:30%;right:30%;top:0;height:2px;background:linear-gradient(90deg,transparent,#d1a84e88,transparent)}
+html.autohide #topbar.tb-on+#tophot{display:none}
 .setrules summary{cursor:pointer;color:var(--mute,#9a8f93);font-size:13px;margin:14px 0 6px}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
-<header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="camp">Campagne</button><button data-v="heros">Héros</button><button data-v="codex">Codex</button><button data-v="invent">Inventaire</button><button data-v="inv">Invocation</button><button data-v="daily">Chaque jour<span class="dot" id="ddot"></span></button><button data-v="tower">Tour</button><button data-v="ach">Succès<span class="dot" id="adot"></span></button><button data-v="guild">Guilde</button><button id="music">Musique</button><button id="mute">Son : activé</button></nav>
+<div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
+<nav id="nav"><button data-v="camp">Campagne</button><button data-v="heros">Héros</button><button data-v="codex">Codex</button><button data-v="invent">Inventaire</button><button data-v="inv">Invocation</button><button data-v="daily">Chaque jour<span class="dot" id="ddot"></span></button><button data-v="tower">Tour</button><button data-v="ach">Succès<span class="dot" id="adot"></span></button><button data-v="guild">Guilde</button><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button></nav></div><div id="tophot"></div>
 <main id="view"></main>
 <footer><span class="muted small">Prototype jouable. La progression est gardée dans ce navigateur.</span><span class="fbtns"><button id="fs">Plein écran</button><button id="reset">Recommencer la partie</button></span></footer>
 <div class="modal hide" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -1639,6 +1652,22 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(d.gq!==undefined){const k=+d.gq,tq=GQT[k];if(gWeekPts()>=tq.p&&!S.gq.got.includes(k)){S.gq.got.push(k);give(tq.r);save();renderRes();toast('Récompense de guilde : '+rwTxt(tq.r));vGuild()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gmsg'){const b=document.querySelector('[data-gsend]');if(b)b.click()}});
 
+
+/* ---------- plein écran + barre auto-masquée ---------- */
+(function(){const fsEl=document.documentElement,fsBtn=document.getElementById('fs');
+ const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const goFs=()=>{try{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}};
+ const exitFs=()=>{try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}};
+ const lbl=()=>{if(fsBtn)fsBtn.textContent=isFs()?'Quitter plein écran':'Plein écran'};
+ document.addEventListener('fullscreenchange',lbl);document.addEventListener('webkitfullscreenchange',lbl);
+ if(fsBtn)fsBtn.addEventListener('click',e=>{e.stopPropagation();isFs()?exitFs():goFs()});
+ document.addEventListener('pointerdown',function f(e){if(e.target===fsBtn)return;document.removeEventListener('pointerdown',f,true);if(!isFs())goFs()},true);
+ const fine=matchMedia('(hover:hover) and (pointer:fine)');const bar=document.getElementById('topbar'),hot=document.getElementById('tophot');let t=null;
+ const show=()=>{clearTimeout(t);bar.classList.add('tb-on')},hide=()=>{clearTimeout(t);t=setTimeout(()=>{bar.classList.remove('tb-on');if(bar.contains(document.activeElement))document.activeElement.blur()},450)};
+ const apply=()=>{document.documentElement.classList.toggle('autohide',fine.matches);if(!fine.matches)bar.classList.remove('tb-on')};
+ hot.addEventListener('mouseenter',show);bar.addEventListener('mouseenter',show);bar.addEventListener('mouseleave',hide);
+ document.addEventListener('mousemove',e=>{if(fine.matches&&e.clientY<=4)show()},{passive:true});
+ fine.addEventListener&&fine.addEventListener('change',apply);apply()})();
 go('camp');showHome();
 }
 </script></body></html>
