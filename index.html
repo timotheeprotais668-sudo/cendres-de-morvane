@@ -126,9 +126,9 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 /* effets de combat */
 .vfx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .v{position:absolute;transform:translate(-50%,-50%)}
-.v-img{pointer-events:none;width:var(--s);height:var(--s);background:center/contain no-repeat;animation:fximg var(--d,.6s) ease-out forwards}
-@keyframes fximg{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.35)}25%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) + var(--rr,0deg))) scale(var(--sc,1.15))}}
-.v-img.up{animation-name:fxup}@keyframes fxup{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1.05)}}
+.v-img{pointer-events:none;width:var(--s);height:var(--s);background:center/contain no-repeat;--fx:1;--r:0deg;--rr:0deg;--s0:.35;--sc:1.15;animation:fximg var(--d,.6s) ease-out forwards}
+@keyframes fximg{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(calc(var(--fx)*var(--s0)),var(--s0))}22%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r) + var(--rr))) scale(calc(var(--fx)*var(--sc)),var(--sc))}}
+.v-img.up{animation-name:fxup}@keyframes fxup{0%{opacity:0;transform:translate(-50%,-45%) scale(calc(var(--fx)*.85),.85)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-55%) scale(var(--fx),1)}}
 .v-slash{width:150px;height:6px;border-radius:50%;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent);box-shadow:0 0 14px var(--c);animation:slash .38s ease-out forwards}
 @keyframes slash{0%{transform:translate(-50%,-50%) rotate(var(--r)) scaleX(0);opacity:1}55%{transform:translate(-50%,-50%) rotate(var(--r)) scaleX(1);opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--r)) scaleX(1.15);opacity:0}}
 .v-burst{width:34px;height:34px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 22px var(--c),inset 0 0 14px var(--c);animation:burst .5s ease-out forwards}
@@ -1442,7 +1442,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sp=ms=>ms/(B?B.speed:1);
 function ctr(u){const f=$('#field'),el=$('#u'+u.i);if(!f||!el)return null;const fr=f.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-fr.left+r.width/2,y:r.top-fr.top+r.height*.4,w:r.width,h:r.height}}
 const FXI={};['slash','sang','givre','fer','soin','poison','bouclier','critique','mort','ult','buff','etourdi'].forEach(k=>{const i=new Image();i.src='img/fx_'+k+'.webp';FXI[k]=i});
-function fxImg(u,k,o){o=o||{};const p=ctr(u);if(!p)return;const sz=Math.max(p.w,p.h)*(o.s||1);vfx('v-img'+(o.up?' up':''),p.x,p.y+(o.dy||0)*p.h,'#fff',{'--s':sz+'px','background-image':'url(img/fx_'+k+'.webp)','--d':(o.d||.6)+'s','--r':o.r||'0deg','--rr':o.rr||'0deg','--sc':o.sc||1.15},(o.d||.6)*1000+100)}
+const FXD={slash:{s:1.3,d:.45,rot:25,flip:1,sc:1.05},sang:{s:1.55,d:.7,rot:15,rr:12,sc:1.2},givre:{s:1.55,d:.7,rot:15,rr:12,sc:1.2},fer:{s:1.55,d:.7,flip:1,g:.81,sc:1.1,s0:.6},critique:{s:1.75,d:.55,rot:20,rr:15,sc:1.25},poison:{s:1.5,d:.9,rot:10,rr:8,flip:1},bouclier:{s:1.45,d:1,g:.81,up:1},soin:{s:1.4,d:.9,g:.91,up:1},buff:{s:1.4,d:.9,g:.92,up:1},mort:{s:1.5,d:1.3,g:.94,up:1},ult:{s:1.9,d:1,rr:40,sc:1.25},etourdi:{s:1.2,d:1.2,head:1,sc:1.05,s0:.7}};
+function fxImg(u,k,o){const D=Object.assign({},FXD[k]||{},o||{}),p=ctr(u);if(!p)return;const sz=p.w*(D.s||1.4)*(D.k||1),top=p.y-p.h*.4;
+ const y=D.g?top+p.h*.8-(D.g-.5)*sz:D.head?top+p.h*.02:p.y,r=D.r!=null?D.r:(Math.random()*2-1)*(D.rot||0);
+ vfx('v-img'+(D.up?' up':''),p.x,y,'#fff',{'--s':sz+'px','background-image':'url(img/fx_'+k+'.webp)','--d':(D.d||.6)+'s','--r':r+'deg','--rr':((D.rr||0)*(Math.random()<.5?-1:1))+'deg','--sc':D.sc||1.15,'--s0':D.s0||.35,'--fx':D.flip&&Math.random()<.5?-1:1},(D.d||.6)*1000+100)}
 function vfx(cls,x,y,c,css,life){const L=$('#vfx');if(!L)return null;const d=document.createElement('div');d.className='v '+cls;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--c',c);if(css)for(const k in css)d.style.setProperty(k,css[k]);L.appendChild(d);setTimeout(()=>d.remove(),life||1100);return d}
 function shake(px){const f=$('#field');if(!f||RM)return;f.animate([{transform:'none'},{transform:`translate(${px}px,${-px/2}px)`},{transform:`translate(${-px}px,${px/2}px)`},{transform:`translate(${px/2}px,0)`},{transform:'none'}],{duration:sp(300)})}
 async function lunge(u,t){const a=ctr(u),b=ctr(t),el=$('#u'+u.i);if(!a||!b||!el||RM)return;const dx=(b.x-a.x)*.62,dy=(b.y-a.y)*.62;
@@ -1454,8 +1457,8 @@ async function wave(u,tg){const a=ctr(u),c=AFF[u.aff].c,ps=tg.map(ctr).filter(Bo
  const w=vfx('v-wave',x0,y,c,null,sp(500)+60);if(w&&!RM)w.animate([{left:x0+'px',opacity:0},{opacity:.9,offset:.2},{left:x1+'px',opacity:0}],{duration:sp(480),fill:'forwards'});
  vfx('v-flash',0,0,c,null,400);await sleep(300)}
 function impact(a,d,crit,ranged){const p=ctr(d);if(!p)return;const c=AFF[a.aff].c;
- fxImg(d,a.aff,{s:1.25,d:.7,rr:(Math.random()<.5?-1:1)*20+'deg',r:Math.random()*360+'deg'});if(!ranged){fxImg(d,'slash',{s:1.1,d:.45,r:(-30+Math.random()*60)+'deg',sc:1.05});if(crit)setTimeout(()=>fxImg(d,'slash',{s:1.3,d:.5,r:(150+Math.random()*60)+'deg',sc:1.1}),90)}
- if(crit){fxImg(d,'critique',{s:1.5,d:.55,r:Math.random()*360+'deg',rr:'25deg',sc:1.25});play('crit');shake(9);vfx('v-flash',0,0,'#fff',null,400)}else{play('w',a.look.w);play('hit');if(a.boss)shake(5)}}
+ fxImg(d,a.aff,ranged?{}:{k:.85});if(!ranged){fxImg(d,'slash');if(crit)setTimeout(()=>fxImg(d,'slash',{r:90+Math.random()*30,k:1.15}),90)}
+ if(crit){fxImg(d,'critique');play('crit');shake(9);vfx('v-flash',0,0,'#fff',null,400)}else{play('w',a.look.w);play('hit');if(a.boss)shake(5)}}
 function sparks(u,c,n){const p=ctr(u);if(!p)return;for(let k=0;k<(n||7);k++)setTimeout(()=>vfx('v-spark',p.x+(Math.random()-.5)*p.w*.7,p.y+p.h*.25,c,{'--dx':((Math.random()-.5)*30)+'px'}),k*60)}
 /* ---------- ultimes animées ---------- */
 const ULT_FAC={suaire:'pillar',cendre:'flames',puits:'void',noyes:'wave',carmin:'blood',meute:'claws',ronces:'thorns',ossuaire:'souls',voile:'shadow',airain:'gears'};
@@ -1480,7 +1483,7 @@ const UCUT=Object.fromEntries('agathe agnes aldric anselme ardoise asa aurelie b
 async function ultCut(u,s){if(utipEl){utipEl.style.display='none';utipU=null}const f=$('#field');if(!f)return;const b=H[u.pas],col=FAMC[b.fac],d=document.createElement('div');d.className='ucut';d.style.setProperty('--fc',col);d.style.setProperty('--rc',RAR[b.rar].c);
  if(UCUT[u.pas])d.classList.add('cut');d.innerHTML=`<i class="us1"></i><i class="us2"></i><img src="${UCUT[u.pas]?'img/u_'+u.pas+'.webp':b.look.img}" alt=""><div class="ut"><small>${b.n}</small><b>${s.n}</b></div>`;f.appendChild(d);const t=ultType(u.pas);try{USND[t](hpitch(u.pas))}catch(e){}
  await sleep(850);d.classList.add('out');setTimeout(()=>d.remove(),300)}
-function ultFx(u,tg){const t=ultType(u.pas),col=FAMC[H[u.pas].fac],f=$('#field');if(!f)return;fxImg(u,'ult',{s:1.6,d:1,rr:'120deg',sc:1.3});
+function ultFx(u,tg){const t=ultType(u.pas),col=FAMC[H[u.pas].fac],f=$('#field');if(!f)return;fxImg(u,'ult');
  tg.forEach((x,j)=>{const p=ctr(x);if(!p)return;
   if(t==='pillar')vfx('v-pillar',p.x,0,'#fff3c4',{height:f.clientHeight+'px'},900);
   if(t==='flames')for(let k=0;k<8;k++)setTimeout(()=>vfx('v-flame',p.x+(Math.random()-.5)*p.w*.8,p.y+p.h*.3,k%2?'#ff9a3c':'#ff4a2a',{'--dx':((Math.random()-.5)*40)+'px'},900),k*50);
@@ -1507,8 +1510,8 @@ function hit(a,d,m,ranged){let atk=a.atk*(has(a,'atkup')?1.4:1)*(has(a,'weak')?.
  d.hp-=rest;if(a.xls&&rest>0)heal(a,rest*a.xls);impact(a,d,crit,ranged);flt(d,(crit?'Critique ':'')+fmt(x),crit?'crit':'dmg');if(d.hp<=0&&!B.saved[d.side]&&B.units.some(y=>y.side===d.side&&y.hp>0&&y!==d&&y.pas==='dame')){B.saved[d.side]=1;d.hp=1;flt(d,'Retenu par l’au-delà','info');lg(`La Dame Pâle retient ${d.n} parmi les vivants.`);ringFx(d,'#e8f4ff')}
  if(pd==='brannoc'&&d.hp>0&&!B.inCounter&&Math.random()<.3)B.counters.push([d,a]);
  if(d.pt==='counter'&&d.hp>0&&!B.inCounter&&a.side!==d.side&&Math.random()<.25)B.counters.push([d,a]);
- if(d.hp<=0){d.hp=0;d.fx=[];lg(`${d.n} tombe.`);onDeath(d,a);play('death');fxImg(d,'mort',{s:1.3,d:1.3,up:1,dy:-.1});const el=$('#u'+d.i);if(el){el.classList.add('dying');setTimeout(()=>el.classList.remove('dying'),800)}}return x}
-function heal(u,v){if(u.hp<=0)return;if(B&&tHas('noheal')&&u.side==='a')return;const h=Math.min(u.maxhp-u.hp,Math.round(v));u.hp+=h;if(h>0){flt(u,'+'+fmt(h),'heal');const t=Date.now();if(!u._fh||t-u._fh>500){u._fh=t;fxImg(u,'soin',{s:1.15,d:.9,up:1,dy:-.05})}}}
+ if(d.hp<=0){d.hp=0;d.fx=[];lg(`${d.n} tombe.`);onDeath(d,a);play('death');fxImg(d,'mort');const el=$('#u'+d.i);if(el){el.classList.add('dying');setTimeout(()=>el.classList.remove('dying'),800)}}return x}
+function heal(u,v){if(u.hp<=0)return;if(B&&tHas('noheal')&&u.side==='a')return;const h=Math.min(u.maxhp-u.hp,Math.round(v));u.hp+=h;if(h>0){flt(u,'+'+fmt(h),'heal');const t=Date.now();if(!u._fh||t-u._fh>500){u._fh=t;fxImg(u,'soin')}}}
 function onDeath(d,a){
  if(a&&a.pas==='valtir'&&a.side!==d.side)a.extra=1;
  B.units.filter(y=>y.hp>0&&y.side!==d.side&&y.pas==='corbeau').forEach(c=>alliesOf(c).forEach(x=>{heal(x,c.maxhp*.06)}));
@@ -1533,13 +1536,13 @@ async function doSkill(u,i,t){const s=u.sk[i];u.cd[i]=s.cd;u.used=i;const c=AFF[
    for(const d of tg)if(d.hp>0)dealt+=hit(u,d,s.m,ranged);upd();if(s.hits>1)await sleep(260)}}
  if(isUlt)ultFx(u,tg);
  if(s.ls&&dealt){heal(u,dealt*s.ls);sparks(u,'#e05666',6)}
- if(s.heal){tg.forEach(x=>{heal(x,u.maxhp*s.heal);sparks(x,'#7fe08f')});play('heal')}
- if(s.sh){tg.forEach(x=>{addFx(x,{t:'shield',v:Math.round(u.maxhp*s.sh),d:2+(x===u?1:0)});flt(x,'Bouclier','info');fxImg(x,'bouclier',{s:1.25,d:1,up:1,dy:.05})});play('shield')}
+ if(s.heal){tg.forEach(x=>heal(x,u.maxhp*s.heal));play('heal')}
+ if(s.sh){tg.forEach(x=>{addFx(x,{t:'shield',v:Math.round(u.maxhp*s.sh),d:2+(x===u?1:0)});flt(x,'Bouclier','info');fxImg(x,'bouclier')});play('shield')}
  if(s.cleanse)tg.forEach(x=>{x.fx=x.fx.filter(f=>!BAD.includes(f.t));ringFx(x,'#fff3d0')});
  if(s.tm)alliesOf(u).forEach(x=>x.tm+=s.tm*10);
  if(s.tmd)tg.forEach(x=>{if(x.hp>0){x.tm=Math.max(0,x.tm-s.tmd*10);flt(x,'Jauge −'+s.tmd+' %','info')}});
  let deb=false,buf=false;
- for(const f of s.fx){const list=f.self?[u]:tg;for(const x of list){if(x.hp<=0)continue;if(Math.random()<f.p){if(BAD.includes(f.t)&&x.side!==u.side&&Math.random()<Math.min(.75,Math.max(0,((x.res||0)-(u.acc||0))/100))){flt(x,'Résisté','info');continue}addFx(x,{t:f.t,d:f.d+(x===u?1:0)+(u.pas==='liesse'&&BAD.includes(f.t)?1:0)});if(BAD.includes(f.t)){deb=true;flt(x,FXN[f.t][1],'info');if(f.t==='poison')fxImg(x,'poison',{s:1.2,d:.9,rr:'40deg'});else if(f.t==='stun')fxImg(x,'etourdi',{s:1,d:1.2,dy:-.42,rr:'0deg',sc:1.05});else{const p=ctr(x);if(p)vfx('v-burst',p.x,p.y,f.t==='stun'?'#ffd36b':'#b06cff')}}else{buf=true;fxImg(x,'buff',{s:1.2,d:.9,up:1})}}}}
+ for(const f of s.fx){const list=f.self?[u]:tg;for(const x of list){if(x.hp<=0)continue;if(Math.random()<f.p){if(BAD.includes(f.t)&&x.side!==u.side&&Math.random()<Math.min(.75,Math.max(0,((x.res||0)-(u.acc||0))/100))){flt(x,'Résisté','info');continue}addFx(x,{t:f.t,d:f.d+(x===u?1:0)+(u.pas==='liesse'&&BAD.includes(f.t)?1:0)});if(BAD.includes(f.t)){deb=true;flt(x,FXN[f.t][1],'info');if(f.t==='poison')fxImg(x,'poison');else if(f.t==='stun')fxImg(x,'etourdi');else{const p=ctr(x);if(p)vfx('v-burst',p.x,p.y,f.t==='stun'?'#ffd36b':'#b06cff')}}else{buf=true;fxImg(x,'buff')}}}}
  if(deb)play('debuff');if(buf&&!s.heal&&!s.sh)play('shield');
  upd()}
 const canT=x=>{if(x.side!=='e'||x.hp<=0)return false;const tz=B.units.filter(y=>y.side==='e'&&y.hp>0&&has(y,'taunt'));return !tz.length||has(x,'taunt')};
@@ -1555,14 +1558,14 @@ async function loop(b){
   if(u.rage){u.rage++;flt(u,'Rage','info')}
   if(u.side==='e'&&u.hp>0&&B.cfg.mods){if(tHas('enrage')&&(u.enr||0)<10){u.enr=(u.enr||0)+1;u.atk*=1.06;if(u.enr%3===0)flt(u,'Fureur','info')}if(tHas('fleshy'))heal(u,u.maxhp*.04)}
   if(u.mech&&u.hp>0){u.mt++;
-   if(u.mech==='shield'&&u.mt%3===1){addFx(u,{t:'shield',v:Math.round(u.maxhp*.25),d:99});banner('Bouclier de sang',u);fxImg(u,'bouclier',{s:1.4,d:1.1,up:1,dy:.05});ringFx(u,'#d04558');play('shield');lg(`<b>${u.n}</b> se drape de sang.`);upd();await sleep(400)}
+   if(u.mech==='shield'&&u.mt%3===1){addFx(u,{t:'shield',v:Math.round(u.maxhp*.25),d:99});banner('Bouclier de sang',u);fxImg(u,'bouclier',{k:1.1});ringFx(u,'#d04558');play('shield');lg(`<b>${u.n}</b> se drape de sang.`);upd();await sleep(400)}
    if(u.mech==='roots'&&u.mt%3===1){let n=0;for(let k=0;k<2;k++){if(B.units.filter(y=>y.side==='e'&&y.hp>0).length>=5)break;const r=mkU('e',EN.ronce,Math.max(1,u.lvl-3),{hp:1,atk:1,def:1,spd:0},B.units.length);r.hp=r.maxhp;r.tm=200;B.units.push(r);$('#foeRow').insertAdjacentHTML('beforeend',card(r));n++}if(n){banner('Les ronces poussent',u);play('boom');lg(`<b>${u.n}</b> fait pousser ${n} ronce${n>1?'s':''}.`);upd();await sleep(400)}}
    if(u.mech==='shift'&&u.mt%2===0){const o=['sang','givre','fer'],na=o[(o.indexOf(u.aff)+1)%3];u.aff=na;banner('Affinité : '+AFF[na].n,u);ringFx(u,AFF[na].c);play('skill');lg(`<b>${u.n}</b> passe en ${AFF[na].n}.`);const el=$('#u'+u.i);if(el)el.style.setProperty('--ac',AFF[na].c);upd();await sleep(400)}}
   if(u.pas==='aldric'){const w=alliesOf(u).reduce((a,b)=>a.hp/a.maxhp<b.hp/b.maxhp?a:b);heal(w,u.maxhp*.06)}
   if(u.pas==='karnach')heal(u,u.maxhp*.04);
   if(u.pt==='regen')heal(u,u.maxhp*.05);if(u.pt==='teamregen')alliesOf(u).forEach(x=>heal(x,x.maxhp*.03));if(u.pt==='cleanse1'){const x=alliesOf(u).find(y=>y.fx.some(f=>BAD.includes(f.t)));if(x){const k=x.fx.findIndex(f=>BAD.includes(f.t));x.fx.splice(k,1);flt(x,'Purifié','info')}}
   if(u.pas==='ulka'){const x=alliesOf(u).find(y=>y.fx.some(f=>BAD.includes(f.t)));if(x){const k=x.fx.findIndex(f=>BAD.includes(f.t));x.fx.splice(k,1);flt(x,'Purifié','info')}}
-  for(const f of u.fx){if(f.t==='poison'){const d=Math.round((u.vhp||u.maxhp)*.04);u.hp-=d;flt(u,fmt(d),'dmg');fxImg(u,'poison',{s:.9,d:.7,rr:'-30deg',sc:1})}if(f.t==='regen')heal(u,(u.vhp||u.maxhp)*.06)}
+  for(const f of u.fx){if(f.t==='poison'){const d=Math.round((u.vhp||u.maxhp)*.04);u.hp-=d;flt(u,fmt(d),'dmg');fxImg(u,'poison',{k:.65,d:.7})}if(f.t==='regen')heal(u,(u.vhp||u.maxhp)*.06)}
   if(u.hp<=0){u.hp=0;u.fx=[];lg(`${u.n} succombe au poison.`);upd();await sleep(400);continue}
   upd();
   if(has(u,'stun')){lg(`${u.n} est étourdi.`);flt(u,'Étourdi','info');endTurn(u,-1);upd();await sleep(600);continue}
