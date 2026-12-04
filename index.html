@@ -660,6 +660,15 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .artw{position:relative;margin:clamp(30px,4.5vw,56px) clamp(34px,5.5vw,66px)}.artw .art{box-shadow:0 0 50px color-mix(in srgb,var(--rc) 45%,transparent),0 30px 60px #000a}
 .cgrid:has(.tourf){gap:54px 58px;grid-template-columns:repeat(5,min(12.5vw,124px))}@media(max-width:720px){.cgrid:has(.tourf){gap:22px 26px}}
 .cone{margin:8vh 0 5vh;height:min(56vh,500px)}
+
+.rgrid.side .tourf,.rgrid.side .tmat{display:none}
+.rgrid .rc i.tourf{top:var(--y);right:var(--x);width:auto;height:auto;border-radius:0;background:var(--tf) center/100% 100% no-repeat;box-shadow:none}.rgrid .rc i.tmat{top:-7.5%;right:-10%;width:auto;height:auto;border-radius:10px;background-color:transparent;background-position:center;background-size:cover;box-shadow:none}
+.rgrid.big:has(.tourf){grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:44px 48px;padding:34px 30px}@media(max-width:720px){.rgrid.big:has(.tourf){grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;padding:26px 24px}}
+.rgrid.big .rc:has(.tourf){overflow:visible;border-color:transparent!important;background:transparent}
+.rgrid.big .rc:has(.tourf) img{position:relative;z-index:1;border-radius:8px}
+.rgrid.big .rc:has(.tourf) span{z-index:2;border-radius:0 0 8px 8px}.rgrid.big .rc:has(.tourf) i,.rgrid.big .rc:has(.tourf) .evdot{z-index:4}
+.rgrid.big .rc:has(.tourf) i.tmat{border-radius:10px;z-index:0}.rgrid.big .rc:has(.tourf) i.tourf{z-index:3}
+.rgrid.big .rc:has(.tourf):hover{box-shadow:none;transform:translateY(-3px)}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1344,7 +1353,7 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
- const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
+ const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${tourF(H[x.id].rar,H[x.id].look.img)}${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
  if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
   <div class="rgrid big">${cards}</div></div>
