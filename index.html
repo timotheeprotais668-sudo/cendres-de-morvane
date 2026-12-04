@@ -274,7 +274,7 @@ header{background:#0d0b0fb3}nav{background:#0d0b0f66;backdrop-filter:blur(6px)}
 .art img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000c);pointer-events:none}
 .artcap{position:absolute;left:18px;right:18px;bottom:14px;z-index:1}
-.rstars{display:inline-flex;gap:2px}.rstars svg{width:18px;height:18px;fill:var(--rc,#d1a84e);filter:drop-shadow(0 0 4px #000)}
+.rstars{display:inline-flex;gap:2px}.rstars svg{width:18px;height:18px;fill:var(--rc,#d1a84e);filter:drop-shadow(0 0 4px #000)}.rstars{align-items:center}.rstars img{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 3px #000)}.artcap .rstars img,.cone .rstars img{width:28px;height:28px}.cgrid .rstars img{width:14px;height:14px}
 .artcap .fam{display:block;font-family:Cinzel,serif;color:var(--fc);font-size:15px;text-shadow:0 1px 4px #000}
 .badges{display:flex;flex-wrap:wrap;gap:6px}.badge{font-size:14px;padding:3px 10px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1f}
 .hname{font-size:clamp(32px,4.4vw,52px);margin:10px 0 6px;text-shadow:0 2px 20px #000}
@@ -639,7 +639,7 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .cone.on::after{content:'';position:absolute;left:50%;top:50%;width:200%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff,var(--rc) 35%,transparent);mix-blend-mode:screen;animation:cfl .8s forwards;pointer-events:none}
 .cone.fast::after{display:none}
 
-.evg{display:flex;gap:5px}.evg i,.evp i{display:block;width:14px;height:20px;clip-path:polygon(50% 0,68% 28%,94% 52%,86% 88%,50% 100%,14% 88%,6% 52%,32% 28%);background:#2a2430}
+.evg{display:flex;gap:5px}.evg i,.evp i{display:block;width:14px;height:20px;--old:0;clip-path:polygon(50% 0,68% 28%,94% 52%,86% 88%,50% 100%,14% 88%,6% 52%,32% 28%);background:#2a2430}
 .evg i.on,.evp i.on{background:linear-gradient(#fff1b8,#ff9a3c 55%,#c0301e);filter:drop-shadow(0 0 4px #ff8a3c)}
 .evg i.av{background:linear-gradient(#6a4a2a,#3a2418);animation:evav 1s ease-in-out infinite alternate}
 @keyframes evav{to{background:linear-gradient(#c8873a,#6a2a18);filter:drop-shadow(0 0 5px #ff8a3c)}}
@@ -669,6 +669,20 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .rgrid.big .rc.tf span{z-index:2;border-radius:0 0 8px 8px}.rgrid.big .rc.tf i,.rgrid.big .rc.tf .evdot{z-index:4}
 .rgrid.big .rc.tf i.tmat{border-radius:10px;z-index:0}.rgrid.big .rc.tf i.tourf{z-index:3}
 .rgrid.big .rc.tf:hover{box-shadow:none;transform:translateY(-3px)}
+
+.evg i,.evp i{clip-path:none!important;background:url(img/eveil_off.webp) center/contain no-repeat!important;filter:brightness(1.6)!important;width:24px;height:40px}
+.evp i{width:15px;height:26px}.rstars img[src*=star_c]{filter:brightness(1.7) drop-shadow(0 1px 3px #000)}
+.evg i.on,.evp i.on{background-image:url(img/eveil_on.webp)!important;filter:drop-shadow(0 0 5px #ff7a2a)!important}
+.evg i.av{animation:evav2 1.1s ease-in-out infinite alternate!important}
+@keyframes evav2{from{filter:drop-shadow(0 0 0 #ff8a3c) brightness(1)}to{filter:drop-shadow(0 0 7px #ff8a3c) brightness(1.8)}}
+
+.rstars img{width:20px!important;height:20px!important;aspect-ratio:1!important;display:inline-block!important;object-fit:contain!important;border-radius:0!important;position:static!important;transform:none!important;animation:none!important}
+.artcap .rstars img,.cone .rstars img{width:28px!important;height:28px!important}.cgrid .rstars img,.cx .rstars img{width:14px!important;height:14px!important}
+.rstars img{filter:drop-shadow(0 1px 2px #000)}.rstars img[src*=star_c]{filter:brightness(1.7) drop-shadow(0 1px 2px #000)}.cx.miss .rstars img{filter:grayscale(1) brightness(.9)!important}
+.rstars img{filter:drop-shadow(0 0 4px var(--rc)) drop-shadow(0 1px 2px #000)!important}.rstars img[src*=star_c]{filter:brightness(1.8) drop-shadow(0 1px 2px #000)!important}.rstars img[src*=star_e]{filter:brightness(1.35) drop-shadow(0 0 4px var(--rc)) drop-shadow(0 1px 2px #000)!important}
+.cgrid .rstars img{width:18px!important;height:18px!important}
+.ascg{gap:4px}.ascg i{clip-path:none!important;background:url(img/asc_off.webp) center/contain no-repeat!important;filter:brightness(1.5)!important;width:22px!important;height:40px!important}
+.ascg i.on{background-image:url(img/asc_on.webp)!important;filter:drop-shadow(0 0 5px #6fa8ff)!important}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1342,7 +1356,7 @@ const KW=[['briser l’armure','bad'],['Armure brisée','bad'],['étourdissement
 const KWRE=new RegExp('('+KW.map(k=>k[0]).sort((a,b)=>b.length-a.length).join('|')+')','g');
 const hi=t=>t.replace(/(\+?\d+(?:,\d+)? ?%|\+?\d+ tours?|1 PV)/g,'<b class="num">$1</b>').replace(KWRE,m=>`<span class="kw ${(KW.find(k=>k[0]===m)||[0,''])[1]}">${m}</span>`);
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg>';
-const rstars=r=>`<span class="rstars" style="--rc:${RAR[r].c}">${STAR.repeat(RAR[r].i+1)}</span>`;
+const rstars=r=>`<span class="rstars" style="--rc:${RAR[r].c}">${`<img src="img/star_${r}.webp" alt="">`.repeat(RAR[r].i+1)}</span>`;
 const skCards=(id)=>{const b=H[id];return `<div class="skgrid"><div class="skc pas"><h4><span class="ab">Passif</span>${PAS[id][0]}</h4><p>${hi(PAS[id][1])}</p></div>${b.sk.map((s,k)=>`<div class="skc"><h4><span class="ab">A${k+1}</span>${s.n}<span class="tag2">${s.cd?`recharge ${s.cd} tours`:s.tg==='ae'?'zone':'attaque de base'}</span></h4><p>${hi(s.d)}</p></div>`).join('')}</div>`};
 let rosterFam='all',rosterSort='rar',rosterQ='';
 function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[...S.heroes].sort(rosterSort==='lvl'?(a,b)=>b.lvl-a.lvl||RAR[H[b.id].rar].i-RAR[H[a.id].rar].i:rosterSort==='pow'?(a,b)=>pw[b.uid]-pw[a.uid]:rosterSort==='name'?(a,b)=>H[a.id].n.localeCompare(H[b.id].n,'fr'):(a,b)=>RAR[H[b.id].rar].i-RAR[H[a.id].rar].i||b.lvl-a.lvl);if(!selHero||!S.heroes.find(h=>h.uid===selHero))selHero=hs[0].uid;
