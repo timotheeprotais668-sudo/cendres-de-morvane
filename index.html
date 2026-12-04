@@ -129,6 +129,10 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .v-img{pointer-events:none;width:var(--s);height:var(--s);background:center/contain no-repeat;--fx:1;--r:0deg;--rr:0deg;--s0:.35;--sc:1.15;animation:fximg var(--d,.6s) ease-out forwards}
 @keyframes fximg{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(calc(var(--fx)*var(--s0)),var(--s0))}22%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r) + var(--rr))) scale(calc(var(--fx)*var(--sc)),var(--sc))}}
 .v-img.down{animation-name:fxdown}@keyframes fxdown{0%{opacity:0;transform:translate(-50%,-62%) scale(.9)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-40%) scale(1)}}
+.cfx{position:absolute;inset:-6px;z-index:6;pointer-events:none;background:center/100% 100% no-repeat;animation:cfx var(--d,.9s) ease-out forwards}
+@keyframes cfx{0%{opacity:0;transform:scale(1.2)}18%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.03)}}
+.cveil{position:absolute;inset:0;border-radius:7px;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,var(--c2) 0,var(--c) 85%);mix-blend-mode:screen;opacity:0;animation:cveil var(--d,.9s) ease-out forwards}
+@keyframes cveil{15%{opacity:1}70%{opacity:.85}100%{opacity:0}}
 .v-proj{background:center/contain no-repeat;pointer-events:none}
 .v-img.up{animation-name:fxup}@keyframes fxup{0%{opacity:0;transform:translate(-50%,-45%) scale(calc(var(--fx)*.85),.85)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-55%) scale(var(--fx),1)}}
 .v-slash{width:150px;height:6px;border-radius:50%;background:linear-gradient(90deg,transparent,var(--c),#fff,var(--c),transparent);box-shadow:0 0 14px var(--c);animation:slash .38s ease-out forwards}
@@ -1557,7 +1561,13 @@ const sp=ms=>ms/(B?B.speed:1);
 function ctr(u){const f=$('#field'),el=$('#u'+u.i);if(!f||!el)return null;const fr=f.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-fr.left+r.width/2,y:r.top-fr.top+r.height*.4,w:r.width,h:r.height}}
 const FXI={};['slash','sang','givre','fer','soin','poison','bouclier','critique','mort','ult','buff','etourdi','affaibli','drain','proj_sang','proj_givre','proj_fer'].forEach(k=>{const i=new Image();i.src='img/fx_'+k+'.webp';FXI[k]=i});
 const FXD={slash:{s:1.3,d:.45,rot:25,flip:1,sc:1.05},sang:{s:1.55,d:.7,rot:15,rr:12,sc:1.2},givre:{s:1.55,d:.7,rot:15,rr:12,sc:1.2},fer:{s:1.55,d:.7,flip:1,g:.81,sc:1.1,s0:.6},critique:{s:1.75,d:.55,rot:20,rr:15,sc:1.25},poison:{s:1.5,d:.9,rot:10,rr:8,flip:1},bouclier:{s:1.45,d:1,g:.81,up:1},soin:{s:1.4,d:.9,g:.91,up:1},buff:{s:1.4,d:.9,g:.92,up:1},mort:{s:1.5,d:1.3,g:.94,up:1},ult:{s:1.9,d:1,rr:40,sc:1.25},etourdi:{s:1.2,d:1.2,head:1,sc:1.05,s0:.7},affaibli:{s:1.45,d:1.1,down:1},drain:{s:1.6,d:.8,rr:-90,s0:1.3,sc:.45}};
-function fxImg(u,k,o){const D=Object.assign({},FXD[k]||{},o||{}),p=ctr(u);if(!p)return;const sz=p.w*(D.s||1.4)*(D.k||1),top=p.y-p.h*.4;
+const CFR={givre:'#86c3cf',fer:'#ff7a2a',poison:'#7ad35a',soin:'#c8e86a',bouclier:'#5ab0ff',affaibli:'#a050e0',critique:'#ff3040',buff:'#ffa030',mort:'#a0a0a0'};
+['givre','fer','poison','soin','bouclier','affaibli','critique','buff','mort'].forEach(k=>{const i=new Image();i.src='img/cadre_'+k+'.webp'});
+function cardFx(u,k,o){o=o||{};const el=$('#u'+u.i);if(!el)return;const c=CFR[k],d=o.d||(k==='mort'?1.4:k==='critique'?.6:.95);
+ el.querySelectorAll('.cfx.k-'+k+',.cveil.k-'+k).forEach(x=>x.remove());
+ const v=document.createElement('i');v.className='cveil k-'+k;v.style.setProperty('--c',c+'55');v.style.setProperty('--c2',c+'10');v.style.setProperty('--d',d+'s');el.appendChild(v);setTimeout(()=>v.remove(),d*1000+60);
+ if(o.veil)return;const f=document.createElement('i');f.className='cfx k-'+k;f.style.backgroundImage=`url(img/cadre_${k}.webp)`;f.style.setProperty('--d',d+'s');el.appendChild(f);setTimeout(()=>f.remove(),d*1000+60)}
+function fxImg(u,k,o){if(CFR[k])return cardFx(u,k,{veil:o&&o.k&&o.k<.8&&k==='poison',d:o&&o.d});const D=Object.assign({},FXD[k]||{},o||{}),p=ctr(u);if(!p)return;const sz=p.w*(D.s||1.4)*(D.k||1),top=p.y-p.h*.4;
  const y=D.g?top+p.h*.8-(D.g-.5)*sz:D.head?top+p.h*.02:p.y,r=D.r!=null?D.r:(Math.random()*2-1)*(D.rot||0);
  vfx('v-img'+(D.up?' up':D.down?' down':''),p.x,y,'#fff',{'--s':sz+'px','background-image':'url(img/fx_'+k+'.webp)','--d':(D.d||.6)+'s','--r':r+'deg','--rr':((D.rr||0)*(Math.random()<.5?-1:1))+'deg','--sc':D.sc||1.15,'--s0':D.s0||.35,'--fx':D.flip&&Math.random()<.5?-1:1},(D.d||.6)*1000+100)}
 function vfx(cls,x,y,c,css,life){const L=$('#vfx');if(!L)return null;const d=document.createElement('div');d.className='v '+cls;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--c',c);if(css)for(const k in css)d.style.setProperty(k,css[k]);L.appendChild(d);setTimeout(()=>d.remove(),life||1100);return d}
