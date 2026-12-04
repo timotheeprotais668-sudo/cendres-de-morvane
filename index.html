@@ -638,6 +638,19 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 @keyframes craysp{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .cone.on::after{content:'';position:absolute;left:50%;top:50%;width:200%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff,var(--rc) 35%,transparent);mix-blend-mode:screen;animation:cfl .8s forwards;pointer-events:none}
 .cone.fast::after{display:none}
+
+.evg{display:flex;gap:5px}.evg i,.evp i{display:block;width:14px;height:20px;clip-path:polygon(50% 0,68% 28%,94% 52%,86% 88%,50% 100%,14% 88%,6% 52%,32% 28%);background:#2a2430}
+.evg i.on,.evp i.on{background:linear-gradient(#fff1b8,#ff9a3c 55%,#c0301e);filter:drop-shadow(0 0 4px #ff8a3c)}
+.evg i.av{background:linear-gradient(#6a4a2a,#3a2418);animation:evav 1s ease-in-out infinite alternate}
+@keyframes evav{to{background:linear-gradient(#c8873a,#6a2a18);filter:drop-shadow(0 0 5px #ff8a3c)}}
+.evst{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;color:var(--mute)}.evst .up{color:#8be08f}
+.evb.can [data-evup]{box-shadow:0 0 16px #ff8a3c88;animation:glowb 1.4s ease-in-out infinite alternate}
+@keyframes glowb{to{box-shadow:0 0 26px #ff8a3ccc}}
+.evb.flash{animation:evfl .9s ease-out}@keyframes evfl{0%{background:#ff9a3c33}100%{background:transparent}}
+.evp{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.evp i{width:10px;height:14px}
+.art.evfx::after{content:'';position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 60%,#ffd27a,#ff7a2a 30%,transparent 65%);mix-blend-mode:screen;animation:cfl 1.2s forwards;pointer-events:none}
+.art.evfx img{animation:evpop .9s ease-out}@keyframes evpop{30%{transform:scale(1.04);filter:brightness(1.4)}}
+.evdot{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 8px #ff8a3c;z-index:2}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -983,7 +996,7 @@ const pg=d=>d?(S.pd[d]||0):S.prog;
 const spg=(d,v)=>{if(d)S.pd[d]=v;else S.prog=v};
 const dOpen=d=>d===0||pg(d-1)>=12;
 const ascCost=h=>({ess:10*((h.asc||0)+1)*(RAR[H[h.id].rar].i+1),om:1000*((h.asc||0)+1)});
-const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+h.ev*2+Math.floor(h.lvl/5)+(h.asc||0)*5,om:100+h.lvl*20});
+const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+(h.ev+(h.dup||0))*2+Math.floor(h.lvl/5)+(h.asc||0)*5,om:100+h.lvl*20});
 
 /* ---------- état ---------- */
 let S;const KEY='cendres-morvane-v1';
@@ -1154,7 +1167,7 @@ function shopHeroes(){const f=featF();let h=0;for(const c of wk())h=(h*17+c.char
 function shopItem(id){if(id==='pass')return SHOP.pass;return [...SHOP.packs,...SHOP.gems,...SHOP.shards,...SHOP.res,...shopHeroes()].find(x=>x.id===id)}
 function passOn(){return S.pass&&S.pass.until>=today()}
 function passClaim(){return passOn()&&S.pass.last!==today()}
-function giveHero(id){let h=S.heroes.find(x=>x.id===id);if(!h){h=addHero(id);h.asc=0;return 'nouveau héros'}if(h.ev<5){h.ev++;return 'éveil '+h.ev}S.ess=(S.ess||0)+40;return '+40 essences'}
+function giveHero(id){let h=S.heroes.find(x=>x.id===id);if(!h){h=addHero(id);h.asc=0;return 'nouveau héros'}if((h.ev||0)+(h.dup||0)<5){h.dup=(h.dup||0)+1;return 'écho d’éveil'}S.ess=(S.ess||0)+40;return '+40 essences'}
 function shIco(r){return Object.keys(r).map(k=>ICO[k]?ICO[k].replace('<svg','<svg width="34" height="34"'):'').join('')}
 function loginPanel(){daily();const ld=S.login.streak;return `<section class="panel shlog"><h3>Cadeau de connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Chaque jour donne un éclat terne, et le jour 7 ajoute 15 gemmes.</p>
   <div class="days">${LOGIN.map((r,k)=>`<div class="${k+1<ld||(k+1===ld&&S.login.claimed)?'got':''} ${k+1===ld?'now':''}"><b>J${k+1}</b>${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="18" height="18" style="display:block;margin:2px auto"')}${fmt(v)}</span>`).join('')}</div>`).join('')}</div>
@@ -1322,13 +1335,13 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
- const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${S.team.includes(x.uid)?'<i></i>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
+ const cards=shown.map(x=>`<button class="rc ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${H[x.id].look.img}" alt="" loading="lazy">${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
  if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}<button data-team1="1">Équipe : ${S.team.length}/4</button></div>
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
   <div class="rgrid big">${cards}</div></div>
 `;return}
  $('#view').innerHTML=`<div class="hbar"><button data-hback="1" class="hback">‹ Tous les héros</button><input id="rq" type="search" placeholder="Chercher un héros" value="${rosterQ.replace(/"/g,'&quot;')}"></div><div class="hlay"><aside class="hside"><div class="rgrid side">${cards}</div></aside><div class="hmain"> <section class="show" style="--rc:${RAR[b.rar].c};--fc:${FAMC[b.fac]}">
-  <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}<span class="fam">${FAC[b.fac]}</span></div></div>
+  <div class="art"><img src="${b.look.img}" alt=""><div class="artcap">${rstars(b.rar)}${evPips(h)}<span class="fam">${FAC[b.fac]}</span></div></div>
   <div>
    <div class="badges"><span class="badge" style="color:${RAR[b.rar].c}">${RAR[b.rar].n}</span><span class="badge" style="color:${AFF[b.aff].c}">◆ ${AFF[b.aff].n}</span><span class="badge">${b.role}</span>${h.ev?`<span class="badge" style="color:var(--gold)">Éveil ${h.ev}/5</span>`:''}${inT?'<span class="badge" style="color:var(--verd)">Dans l’équipe</span>':''}</div>
    <h2 class="hname">${b.n}</h2>
@@ -1338,13 +1351,19 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
    <p class="small sec">Critique ${Math.round(15+(st.x.crit||0)*100)} % · Précision ${Math.round(st.x.acc||0)} · Résistance ${Math.round(st.x.res||0)}${st.x.ls?` · Vol de vie ${Math.round(st.x.ls*100)} %`:''}</p>
    <div class="row-btn"><button class="prim" id="lvlup" ${S.om<cost||h.lvl>=maxL(h)?'disabled':''}>Infuser +1 niveau · ${fmt(cost)} ombres</button><button id="tteam">${inT?'Retirer de l’équipe':S.team.length>=4?'Ajouter (remplacer un héros)':'Ajouter à l’équipe'}</button></div>
    ${syn?`<p class="syn">Synergies d’équipe : ${syn}</p>`:''}
-   ${ascBox(h)}
+   ${evBox(h)}${ascBox(h)}
   </div></section>
  <h3 class="sect">Compétences</h3>${skCards(h.id)}
  <h3 class="sect">Équipement <button data-auto="1" class="mini-b">Équiper le meilleur</button></h3><p class="small" style="margin:0 0 8px">${setsOf(h).length?setsOf(h).map(([f,n])=>`<span style="color:${FAMC[f]}">Set ${FAMS_N[f]} (${n}) : ${SET[f].t2}${n>=3?', '+SET[f].t3:''}</span>`).join(' · '):'<span class="muted">2 objets du même set donnent un bonus, 3 objets un bonus de plus.</span>'}</p>
  <div class="slots">${Object.keys(SLN).map(k=>{const g=gear(k);return `<button class="slot ${slotPick===k?'sk on':''}" data-slot="${k}">${g?ico(g):''}<span><small>${SLN[k]}</small>${g?`<span style="color:${RAR[g.rar].c}">${iname(g)}</span><small>${stTxt(g)}</small><small style="color:${FAMC[g.fam]}">Set ${FAMS_N[g.fam]}</small>`:'<span class="muted">Vide, touchez pour équiper</span>'}</span></button>`}).join('')}</div>
  ${slotPick?`<div class="inv">${free.length?free.map(i=>`<div class="item" style="border-left-color:${RAR[i.rar].c}"><div class="irow">${ico(i)}<div><b style="color:${RAR[i.rar].c}">${iname(i)}</b> ${setTag(i)}<br><span class="small muted">${stTxt(i)}${i.on?` · porté par ${H[S.heroes.find(x=>x.uid===i.on)?.id]?.n||'?'}`:''}</span></div></div><span>${i.on===h.uid?`<button data-unequip="${i.uid}">Retirer</button>`:`<button data-equip="${i.uid}">Équiper</button>`} ${i.up<10?`<button data-upg="${i.uid}" ${S.om<upCost(i)?'disabled':''}>Améliorer · ${fmt(upCost(i))}</button>`:''}</span></div>`).join(''):`<p class="muted small">Aucun ${SLN[slotPick].toLowerCase()} dans l’inventaire. La campagne et la Crypte en font tomber.</p>`}</div>`:''}</div></div>`;
  const se=document.querySelector('.rgrid.side .sel');if(se)se.scrollIntoView({block:'nearest'})}
+const evPips=h=>`<span class="evp" title="Éveil ${h.ev||0}/5">${[0,1,2,3,4].map(k=>`<i class="${k<(h.ev||0)?'on':''}"></i>`).join('')}</span>`;
+function evBox(h){const e=h.ev||0,d=h.dup||0,can=e<5&&d>0,s0=stats(h);let s1=null;if(e<5){h.ev=e+1;s1=stats(h);h.ev=e}
+ const fl=[0,1,2,3,4].map(k=>`<i class="${k<e?'on':k<e+d?'av':''}"></i>`).join(''),R=Math.round,row=(n,a,b)=>`<span>${n} ${fmt(R(a))} → <b class="up">${fmt(R(b))}</b></span>`;
+ return `<div class="asc evb ${can?'can':''}"><div class="evg" title="Éveil ${e}/5">${fl}</div><div><b>Éveil ${e}/5</b> <span class="muted small">${e<5?'Chaque doublon invoqué donne un écho. Un écho éveille le héros.':'Éveil complet : +40 % PV, ATQ, DÉF et +10 VIT.'}</span>
+  ${e<5?`<br><span class="small">Échos disponibles : <b style="color:${d?'var(--gold)':'inherit'}">${d}</b></span><div class="evst small">${row('PV',s0.hp,s1.hp)}${row('ATQ',s0.atk,s1.atk)}${row('DÉF',s0.def,s1.def)}${row('VIT',s0.spd,s1.spd)}</div>`:''}</div>
+  ${e<5?`<div class="row-btn" style="margin:0"><button class="prim" data-evup="1" ${can?'':'disabled'}>${d?'Éveiller · 1 écho':'Aucun écho'}</button></div>`:''}</div>`}
 function ascBox(h){const a=h.asc||0,c=ascCost(h),atMax=h.lvl>=maxL(h),can=a<5&&atMax&&S.ess>=c.ess&&S.om>=c.om,rv=relV(h);
  const gems=[0,1,2,3,4].map(k=>`<i class="${k<a?'on':''}"></i>`).join('');
  return `<div class="asc"><div class="ascg" title="Ascension ${a}/5">${gems}</div><div><b>Ascension ${a}/5</b> <span class="muted small">${a<5?`Niveau max ${maxL(h)} → ${maxL(h)+4}, +10 % à toutes les stats.`:'Ascension complète.'}</span>
@@ -1521,7 +1540,7 @@ const PITY={te:{r:'e',n:60},sa:{r:'l',n:40}};
 const featF=()=>{let h=7;for(const c of wk())h=(h*31+c.charCodeAt(0))%100003;return FAMS[h%FAMS.length]};
 function pickId(rar){const p=POOL[rar],f=p.filter(id=>H[id].fac===featF()),o=p.filter(id=>H[id].fac!==featF());if(!f.length)return rnd(p);return Math.random()<2*f.length/(2*f.length+o.length)?rnd(f):rnd(o)}
 function pull(rar,k){const id=pickId(rar);let h=S.heroes.find(x=>x.id===id),note,nw=false;
- if(!h){h=addHero(id);h.asc=0;note='Nouveau';nw=true}else if(h.ev<5){h.ev++;note=`Éveil ${h.ev}`}else{const om=k==='sa'?500:100,es=[2,4,8,15][RAR[rar].i];S.om+=om;S.ess=(S.ess||0)+es;note=`+${om} ombres, +${es} essences`}return {h,rar,note,nw}}
+ if(!h){h=addHero(id);h.asc=0;note='Nouveau';nw=true}else if((h.ev||0)+(h.dup||0)<5){h.dup=(h.dup||0)+1;note='Écho d’éveil +1'}else{const om=k==='sa'?500:100,es=[2,4,8,15][RAR[rar].i];S.om+=om;S.ess=(S.ess||0)+es;note=`+${om} ombres, +${es} essences`}return {h,rar,note,nw}}
 function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;track('sum',n);if(S.tut===3)S.tut=4;
  const rs=Array.from({length:n},()=>rollRar(k));if(n===10){const floor=k==='te'?1:2;if(!rs.some(r=>RAR[r].i>=floor)){const j=Math.floor(Math.random()*10);rs[j]=k==='te'?'r':'e'}}
  S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
@@ -1952,6 +1971,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.ps!==undefined){S.presets[+d.ps]=[...S.team];play('heal');save();toast('Équipe '+(+d.ps+1)+' enregistrée');return vCamp()}
  if(d.pl!==undefined){const k=+d.pl,p=(S.presets[k]||[]).filter(u=>S.heroes.some(h=>h.uid===u));if(p.length){S.team=p;play('shield');toast('Équipe '+(k+1)+' chargée')}else{S.presets[k]=[...S.team];play('heal');toast('Équipe '+(k+1)+' enregistrée')}save();return vCamp()}
  if(d.diff!==undefined){S.diff=+d.diff;save();return vCamp()}
+ if(d.evup){const h=S.heroes.find(x=>x.uid===selHero);if(h&&(h.dup||0)>0&&(h.ev||0)<5){h.dup--;h.ev=(h.ev||0)+1;play('reveal','e');tone(392,784,.5,'triangle',.08);save();vHeros();const a=document.querySelector('.show .art');if(a){a.classList.add('evfx');setTimeout(()=>a.classList.remove('evfx'),1300)}const e=document.querySelector('.evb');if(e)e.classList.add('flash');toast(`<b style="color:var(--gold)">Éveil ${h.ev}/5</b> · ${H[h.id].n} gagne en puissance`)}return}
  if(d.asc){const h=S.heroes.find(x=>x.uid===selHero),c=ascCost(h);if((h.asc||0)<5&&h.lvl>=maxL(h)&&S.ess>=c.ess&&S.om>=c.om){S.ess-=c.ess;S.om-=c.om;h.asc=(h.asc||0)+1;play('reveal','l');save();renderRes();vHeros();const e=document.querySelector('.asc');if(e)e.classList.add('flash')}return}
  if(d.rel){const h=S.heroes.find(x=>x.uid===selHero);if(S.team.includes(h.uid)){t.textContent='Retire-le de l’équipe d’abord';return}if(S.heroes.length<=1){t.textContent='Dernier héros';return}
   if(!t.dataset.c){t.dataset.c=1;const rv=relV(h);t.textContent=`Confirmer : +${rv.ess} essences`;return}
