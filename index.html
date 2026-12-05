@@ -929,6 +929,12 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 @keyframes cpulse{from{opacity:.75}to{opacity:1}}
 .cpil::after{display:none!important}
 #sumo.rev .cpil{opacity:.4!important;transform:translateX(-50%) scale(1.1,1)!important}
+/* rayon v4 fluide */
+.cpil{will-change:transform,opacity;transform:translateX(-50%) scaleY(0) translateZ(0)}
+.cpil::before{filter:brightness(1.5)!important}
+#sumo.pil .cpil{animation:cpil3 1s cubic-bezier(.22,1,.36,1) forwards!important}
+@keyframes cpil3{0%{opacity:0;transform:translateX(-50%) scaleY(.05) translateZ(0)}25%{opacity:1}100%{opacity:1;transform:translateX(-50%) scaleY(1) translateZ(0)}}
+#sumo.rev .cpil{transform:translateX(-50%) scaleY(1) translateZ(0)!important;transition:opacity .8s!important}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1852,6 +1858,7 @@ const featF=()=>{let h=7;for(const c of wk())h=(h*31+c.charCodeAt(0))%100003;ret
 function pickId(rar){const p=POOL[rar],f=p.filter(id=>H[id].fac===featF()),o=p.filter(id=>H[id].fac!==featF());if(!f.length)return rnd(p);return Math.random()<2*f.length/(2*f.length+o.length)?rnd(f):rnd(o)}
 function pull(rar,k){const id=pickId(rar);let h=S.heroes.find(x=>x.id===id),note,nw=false;
  if(!h){h=addHero(id);h.asc=0;note='Nouveau';nw=true}else if((h.ev||0)+(h.dup||0)<5){h.dup=(h.dup||0)+1;note='Écho d’éveil +1'}else{const om=k==='sa'?500:100,es=[2,4,8,15][RAR[rar].i];S.om+=om;S.ess=(S.ess||0)+es;note=`+${om} ombres, +${es} essences`}return {h,rar,note,nw}}
+['pilier_a','pilier_c'].forEach(n=>{const im=new Image();im.src='img/'+n+'.webp';im.decode&&im.decode().catch(()=>{})});
 function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;track('sum',n);if(S.tut===3)S.tut=4;
  const rs=Array.from({length:n},()=>rollRar(k));if(n===10){const floor=k==='te'?1:2;if(!rs.some(r=>RAR[r].i>=floor)){const j=Math.floor(Math.random()*10);rs[j]=k==='te'?'r':'e'}}
  S.pity=S.pity||{te:0,sa:0};const PT=PITY[k];for(let j=0;j<rs.length;j++){S.pity[k]++;if(S.pity[k]>=PT.n&&RAR[rs[j]].i<RAR[PT.r].i)rs[j]=PT.r;if(RAR[rs[j]].i>=RAR[PT.r].i)S.pity[k]=0}
