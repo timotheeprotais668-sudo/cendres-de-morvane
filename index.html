@@ -797,6 +797,34 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 @keyframes pkout{0%{transform:translateY(26%) scale(.9);filter:brightness(2.2)}55%{transform:translateY(-5%) scale(1.06);filter:brightness(1.25)}100%{transform:none;filter:none}}
 .cone.pko .tourf,.cone.pko .tmat{opacity:0}.cone.pko.on .tourf,.cone.pko.on .tmat{animation:pkfd .45s .5s both}@keyframes pkfd{from{opacity:0}to{opacity:1}}.cone.pko.fast .tourf,.cone.pko.fast .tmat{animation:none;opacity:1}
 .cone.pko.fast .cpk{display:none}.cone.pko.fast .cfi{animation:none;opacity:1;transform:none}
+
+/* carte de chapitre */
+.chm{display:grid;gap:14px 22px;grid-template-columns:1fr}.chm h3{grid-column:1/-1;margin-bottom:0}
+@media(min-width:900px){.chm{grid-template-columns:minmax(0,440px) 1fr;align-items:start}.chm .stages{grid-template-columns:1fr}}
+.cmap{position:relative;width:min(440px,92vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:center/cover;box-shadow:0 0 0 1px var(--line),0 20px 60px #000c;margin:0 auto}
+.cmap::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 45%,#000a 100%);pointer-events:none}
+.cfog{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07060aee 0%,#07060add calc(var(--fog) - 8%),#07060a00 var(--fog));backdrop-filter:grayscale(.6);-webkit-mask:linear-gradient(180deg,#000 calc(var(--fog) - 6%),#0000 var(--fog))}
+.cnode{position:absolute;z-index:2;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:url(img/tw_node.webp) center/contain no-repeat;display:grid;place-items:center;min-height:0;box-shadow:none;transition:transform .15s,filter .2s}
+.cnode b{font-family:Cinzel,serif;font-size:clamp(14px,3.4vw,19px);color:#f0dcc0;text-shadow:0 0 6px #000,0 0 3px #000}
+.cnode>span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Cinzel,serif;font-size:clamp(10px,2.6vw,12.5px);color:#f3e6c8;background:#000b;border:1px solid #ffffff1c;border-radius:8px;padding:1px 7px;margin-top:2px}
+.cnode.cb{width:23%;background:none;height:auto}.cnode.cb img{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:cover;object-position:50% 18%;border-radius:50%;border:3px solid #b0303f;box-shadow:0 0 0 3px #000a,0 0 24px #d04558aa}
+.cnode.done{filter:sepia(.35) hue-rotate(60deg) saturate(1.15)}.cnode.done b{color:#b6f0bf}
+.cnode.on{transform:translate(-50%,-50%) scale(1.12);animation:tnp 1.4s ease-in-out infinite alternate}
+.cnode:disabled{filter:grayscale(1) brightness(.5);opacity:1}.cnode.cb:disabled{filter:grayscale(.8) brightness(.55)}
+.cnode:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.1)}
+.cnode em{position:absolute;bottom:78%;left:50%;width:56%;aspect-ratio:1;transform:translateX(-50%);animation:cnb 1.2s ease-in-out infinite alternate}
+.cnode em img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--gold);box-shadow:0 4px 10px #000c}
+.cnode em::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--gold)}
+@keyframes cnb{to{transform:translateX(-50%) translateY(-5px)}}
+.affb{display:flex;align-items:center;gap:12px;margin-top:16px}.affb img{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 10px #000)}.affb p{margin:0}
+/* paquets illustrés */
+.cone.pko .cpk{inset:-11% 0}
+.cone.pko .pk3{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--rc) 60%,transparent)) drop-shadow(0 10px 20px #000c)}
+.cone.pko .pkh{background:var(--pi) center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:0;animation:none}
+.cone.pko .pkh::after,.cone.pko .pke,.cone.pko .pkb b{display:none}
+.cone.pko .pkh::before{content:'';top:0;bottom:0;height:auto;left:0;right:0;border-radius:0;opacity:.55;background:linear-gradient(115deg,transparent 35%,#fff9 48%,transparent 60%) 0 0/250% 100% no-repeat;-webkit-mask:var(--pi) center/100% 100%;mask:var(--pi) center/100% 100%;mix-blend-mode:overlay;animation:pksh 2.4s linear infinite}
+.cone.pko .pkl{top:7%;height:6%}
+.cone.pko.cpr .pk3{filter:drop-shadow(0 0 34px var(--rc)) drop-shadow(0 10px 20px #000c)}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1359,8 +1387,8 @@ function vCamp(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Bo
  $('#view').innerHTML=`<div class="banner bleed"><img class="scene" src="img/bg${cur.ch+1}.jpg" alt=""><div class="cap"><h2>${CH[cur.ch].n}</h2><p>${CH[cur.ch].d}</p></div></div>
  <div class="team"><strong>Équipe</strong>${[0,1,2,3].map(k=>{const h=team[k];return h?`<button class="mini tmini" data-tmopen="1" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</button>`:`<button class="mini tmini tme" data-tmopen="1" title="Ajouter un héros">+</button>`}).join('')}<span class="muted">Puissance ${fmt(team.reduce((a,h)=>a+power(h),0))}</span><button class="prim" data-tmopen="1">Composer l’équipe</button><span class="pre">${[0,1,2].map(k=>{const p=(S.presets||[])[k];const hs=(p||[]).map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),on=hs.length&&hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]);return `<span class="pset ${on?'on':''}"><button data-pl="${k}" title="${hs.length?'Charger : '+hs.map(x=>H[x.id].n).join(', '):'Emplacement vide : clique pour y enregistrer ton équipe actuelle'}"><b>Équipe ${k+1}</b>${hs.length?`<i>${hs.map(x=>`<img src="${H[x.id].look.img}" alt="">`).join('')}</i>`:'<small>vide</small>'}</button><button data-ps="${k}" title="Enregistrer l’équipe actuelle dans l’équipe ${k+1}">Sauver</button></span>`}).join('')}</span></div>${synTxt(team.map(h=>h.id))?`<p class="syn" style="margin:-6px 0 10px">Synergies : ${synTxt(team.map(h=>h.id))}</p>`:`<p class="muted small" style="margin:-6px 0 10px">Astuce : 2 héros ou plus d’une même famille donnent une synergie.</p>`}
  <div class="pills diffs">${DIF.map((x,k)=>`<button data-diff="${k}" class="${S.diff===k?'on':''}" style="color:${x.c}" ${dOpen(k)?'':'disabled'}>${dOpen(k)?'':'🔒 '}${x.n}${k?` · niv. +${x.l}`:''}</button>`).join('')}<span class="muted small">${S.diff?`Ennemis plus forts (+${Math.round((D.m-1)*100)} %), récompenses ×${D.r}, meilleurs objets.`:dOpen(1)?'Le Cauchemar est ouvert.':'Termine la campagne pour ouvrir le Cauchemar.'}</span></div>
- ${CH.map((c,ci)=>`<section class="chap"><h3>Chapitre ${ci+1}. ${c.n}</h3><div class="stages">${STG.map((s,i)=>s.ch!==ci?'':`<button class="stg ${s.boss?'boss':''} ${i<P?'done':''}" data-stage="${i}" ${i>P||!team.length?'disabled':''}><b>${ci+1}-${i%4+1} ${s.n}</b><span class="st">Ennemis niv. ${elvl(i)+D.l} · ${s.e.length} adversaires</span><span class="st">${i<P&&STORY[i]?`<span class="replay" data-story="${i}">Revoir l’histoire</span> · `:''}${i<P?'Terminé, rejouable':i===P?(s.boss?'Boss, à vaincre':'À vaincre'):'Verrouillé'}</span></button>`).join('')}</div></section>`).join('')}
- <p class="muted small">Affinités : le Sang domine le Givre, le Givre domine le Fer, le Fer domine le Sang (+30 % de dégâts, −20 % dans l’autre sens).</p>`}
+ ${CH.map((c,ci)=>`<section class="chap ${CMAP[ci]?'chm':''}"><h3>Chapitre ${ci+1}. ${c.n}</h3>${CMAP[ci]?chMap(ci,P,team):''}<div class="stages">${STG.map((s,i)=>s.ch!==ci?'':`<button class="stg ${s.boss?'boss':''} ${i<P?'done':''}" data-stage="${i}" ${i>P||!team.length?'disabled':''}><b>${ci+1}-${i%4+1} ${s.n}</b><span class="st">Ennemis niv. ${elvl(i)+D.l} · ${s.e.length} adversaires</span><span class="st">${i<P&&STORY[i]?`<span class="replay" data-story="${i}">Revoir l’histoire</span> · `:''}${i<P?'Terminé, rejouable':i===P?(s.boss?'Boss, à vaincre':'À vaincre'):'Verrouillé'}</span></button>`).join('')}</div></section>`).join('')}
+ <div class="affb"><img src="img/affinites.webp" alt="Cycle des affinités"><p class="muted small">Affinités : le Sang domine le Givre, le Givre domine le Fer, le Fer domine le Sang (+30 % de dégâts, −20 % dans l’autre sens).</p></div>`}
 const elvl=i=>i<12?1+Math.round(i*3.5):40+Math.round((i-12)*1.5);const ENM=1.25;
 const LORE={
 tibalt:['Il a creusé dix mille tombes à Ourle et n’en a jamais refermé une sans prier. Le soir où les morts se sont relevés, il a simplement retourné sa pelle.','« Chacun sa place. La tienne est sous terre. »'],
@@ -1733,6 +1761,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.tmf){tmFam=d.tmf;return rTeam()}
  if(d.tmok){if(!tmSel.length)return;S.team=[...tmSel];save();$('#modal').classList.add('hide');play('heal');toast('Équipe prête');return go(view)}
 },true);
+
+const CMAP={0:{img:'img/camp_1.jpg',pos:[[35,67.5],[65,52.5],[28.5,42],[67,13.5]]}};
+function chMap(ci,P,team){const m=CMAP[ci],idx=STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),cur=idx.indexOf(P),lead=team[0];
+ const fog=cur<0?(P>idx[idx.length-1]?0:100):Math.max(0,m.pos[cur][1]-9);
+ return `<div class="cmap" style="background-image:url(${m.img});--fog:${fog}%"><i class="cfog"></i>${idx.map((i,k)=>{const s=STG[i],[x,y]=m.pos[k],e=EN[s.e[0]];
+  return `<button data-stage="${i}" class="cnode ${s.boss?'cb':''} ${i<P?'done':''} ${i===P?'on':''}" style="left:${x}%;top:${y}%" ${i>P||!team.length?'disabled':''} title="${s.n}">${s.boss&&e?`<img src="${e.look.img}" alt="">`:`<b>${k+1}</b>`}<span>${s.n}${i<P?' ✓':''}</span>${i===P&&lead?`<em><img src="${H[lead.id].look.img}" alt=""></em>`:''}</button>`}).join('')}</div>`}
 let cineT=[];const tourF=(r,im)=>`${im?`<i class="tmat" style="--mc:${RAR[r].c}"></i>`:''}<i class="tourf t-${r}" style="--tf:url(img/tour_${r}.webp?v=3)"></i>`;
 function crackSvg(){const R=Math.random,cx=112+R()*16-8,cy=300+R()*40-20,P=[];
  const br=(x,y,a,len,st,w,d)=>{let pts=[[x,y]];const n=3+Math.floor(R()*3);for(let i=0;i<n;i++){a+=(R()-.5)*.9;const l=len/n*(.7+R()*.6);x+=Math.cos(a)*l;y+=Math.sin(a)*l;pts.push([x,y]);
@@ -1762,9 +1796,9 @@ function sumCine(k,n,res,best){
  const reveal=fast=>{if(revealed)return;revealed=true;done();o.classList.add('rev');o.style.setProperty('--rc',RAR[best.rar].c);if(fast){ctx.textContent='';o.classList.add('wg','pil')}if(!fast){play('reveal',best.rar);if(bi>=3){play('boom');shake(8)}}
   const rv=o.querySelector('.crev');
   if(n===1){const x=best;
-   const jag=Array.from({length:15},(_,i)=>[i/14*100,17+(i%2?2.6:-1.4)+Math.random()*1.6]),jt=jag.map(q=>q[0].toFixed(1)+'% '+q[1].toFixed(1)+'%');
+   const jag=Array.from({length:17},(_,i)=>[i/16*100,9.5+(i%2?1.6:-1)+Math.random()*1.2]),jt=jag.map(q=>q[0].toFixed(1)+'% '+q[1].toFixed(1)+'%');
    const pk=`<div class="cpk"><div class="pk3"><div class="pkh pkb" style="clip-path:polygon(${jt.join(',')},100% 100%,0 100%)"><i class="pke" style="--em:url(img/eclat_${k}.webp)"></i><b>${RAR[x.rar].n}</b></div><div class="pkh pkt" style="clip-path:polygon(0 0,100% 0,${jt.slice().reverse().join(',')})"></div></div><i class="pkl"></i></div>`;
-   rv.innerHTML=`<div class="cone pko r${bi}" style="--rc:${RAR[x.rar].c}"><i class="cray"></i>${pk}<div class="cfi"><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
+   rv.innerHTML=`<div class="cone pko r${bi}" style="--rc:${RAR[x.rar].c};--pi:url(img/pack_${x.rar}.webp)"><i class="cray"></i>${pk}<div class="cfi"><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`;
    const c1=rv.querySelector('.cone'),flip=()=>{c1.classList.remove('cpr');c1.classList.add('on');btns()};
    if(fast){c1.classList.add('fast','on');btns()}
    else{ctx.textContent='';noise(1.2,600,.06);tone(220,660,1.4,'sine',.05);
