@@ -887,6 +887,10 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .achl{display:flex;gap:18px;align-items:center;margin-top:14px;border-color:var(--rc);background:linear-gradient(110deg,#2a1d0e,var(--p) 60%)}
 .achl img{width:110px;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;border:3px solid var(--rc);box-shadow:0 0 24px #c9a45a66;flex:none}
 .achl small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.achl h3{margin:2px 0 0;font-size:24px}.achl>div{flex:1}
+
+.wmap.wimg .wnode{width:clamp(56px,7.5%,96px)}.wmap.wimg .wnode i{border-width:3px}
+.wmap.wimg .wnode b{white-space:nowrap}
+@media(max-width:720px){.wmap.wimg{aspect-ratio:16/9}.wmap.wimg .wnode{width:11%}.wmap.wimg .wnode b{font-size:8px;padding:1px 4px}.wmap.wimg .wnode small{display:none}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1456,7 +1460,7 @@ function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).i
 function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v;{const w=document.getElementById('where');if(w)w.textContent=v==='hub'?'':(HUBN[v]||'')}musicMood(v);({hub:vHub,shop:vShop,camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild,fosse:vFosse,event:vEvent}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
 const hc=(h,extra='')=>{const b=H[h.id];return `<button class="hc ${extra}" data-uid="${h.uid}" style="border-color:${RAR[b.rar].c}">${S.team.includes(h.uid)?'<span class="tag">Équipe</span>':''}<span class="pw">${portrait(b.look,b.aff)}</span><div class="hn">${b.n}</div><div class="hm"><span class="aff" style="color:${AFF[b.aff].c}">${AFF[b.aff].n}</span> · Niv. ${h.lvl}${h.ev?` · Éveil ${h.ev}`:''}</div></button>`};
 let campCh=null;
-const WMAP={img:null,pos:[[17,74],[35,54],[20,30],[52,26],[70,52],[86,24]]};
+const WMAP={img:'img/monde.jpg',pos:[[11,74],[23.5,51],[52,53],[39,27],[69,27],[88,15]]};
 function vCamp(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);const cur=STG[Math.min(S.prog,STG.length-1)];if(!dOpen(S.diff))S.diff=0;const D=DIF[S.diff],P=pg(S.diff);
  const chIdx=ci=>STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),chOpen=ci=>P>=chIdx(ci)[0];if(campCh!==null&&!chOpen(campCh))campCh=null;
  const teamBar=`<div class="team"><strong>Équipe</strong>${[0,1,2,3].map(k=>{const h=team[k];return h?`<button class="mini tmini" data-tmopen="1" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</button>`:`<button class="mini tmini tme" data-tmopen="1" title="Ajouter un héros">+</button>`}).join('')}<span class="muted">Puissance ${fmt(team.reduce((a,h)=>a+power(h),0))}</span><button class="prim" data-tmopen="1">Composer l’équipe</button><span class="pre">${[0,1,2].map(k=>{const p=(S.presets||[])[k];const hs=(p||[]).map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),on=hs.length&&hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]);return `<span class="pset ${on?'on':''}"><button data-pl="${k}" title="${hs.length?'Charger : '+hs.map(x=>H[x.id].n).join(', '):'Emplacement vide : clique pour y enregistrer ton équipe actuelle'}"><b>Équipe ${k+1}</b>${hs.length?`<i>${hs.map(x=>`<img src="${H[x.id].look.img}" alt="">`).join('')}</i>`:'<small>vide</small>'}</button><button data-ps="${k}" title="Enregistrer l’équipe actuelle dans l’équipe ${k+1}">Sauver</button></span>`}).join('')}</span></div>${synTxt(team.map(h=>h.id))?`<p class="syn" style="margin:-6px 0 10px">Synergies : ${synTxt(team.map(h=>h.id))}</p>`:`<p class="muted small" style="margin:-6px 0 10px">Astuce : 2 héros ou plus d’une même famille donnent une synergie.</p>`}
@@ -1847,7 +1851,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.tmok){if(!tmSel.length)return;S.team=[...tmSel];save();$('#modal').classList.add('hide');play('heal');toast('Équipe prête');return go(view)}
 },true);
 
-const CMAP={0:{img:'img/camp_1.jpg',pos:[[50,80],[35,67.5],[52,59.5],[65,52.5],[28.5,42],[66,32],[46,24.5],[67,12]]}};
+const CMAP={0:{img:'img/camp_1.jpg',pos:[[50,80],[35,67.5],[52,59.5],[65,52.5],[28.5,42],[66,32],[46,24.5],[67,12]]},1:{img:'img/camp_2.jpg',pos:[[65,82],[24.5,68],[77.5,57],[23.5,50],[77.5,40.7],[33,32.7],[79.5,23.7],[65,13]]},2:{img:'img/camp_3.jpg',pos:[[72,83],[21,73],[77,59.8],[24,50],[74.5,41.3],[40,32.5],[74.5,23],[66,13]]},3:{img:'img/camp_4.jpg',pos:[[26,86],[25,70],[76,62],[22,54],[76,42],[26,35],[76,24],[52,13]]},4:{img:'img/camp_5.jpg',pos:[[38,90],[37,74],[70,63],[32,56],[74,45],[32,37],[69,28],[63,14]]},5:{img:'img/camp_6.jpg',pos:[[38,92],[77,81],[42,69],[76,60],[32,51],[77,42],[42,33],[70,16]]}};
 function chMap(ci,P,team){const m=CMAP[ci],idx=STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),cur=idx.indexOf(P),lead=team[0];
  const fog=cur<0?(P>idx[idx.length-1]?0:100):Math.max(0,m.pos[cur][1]-9);
  return `<div class="cmap" style="background-image:url(${m.img});--fog:${fog}%"><i class="cfog"></i>${idx.map((i,k)=>{const s=STG[i],[x,y]=m.pos[k],e=EN[s.e[0]];
