@@ -920,6 +920,8 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .cpil i{bottom:-1.5cqh!important;width:70%!important;height:8cqh!important;filter:blur(.8cqw);background:radial-gradient(closest-side,#fff 0,color-mix(in srgb,var(--rc) 85%,#fff) 25%,color-mix(in srgb,var(--rc) 40%,transparent) 60%,transparent)!important}
 @keyframes cpil2{0%{opacity:0;transform:translateX(-50%) scale(.3,0)}30%{opacity:1;transform:translateX(-50%) scale(1.5,.6)}100%{opacity:1;transform:translateX(-50%) scale(1,1)}}
 #sumo.rev .cpil{opacity:.35!important;transform:translateX(-50%) scale(1.2,1)!important}
+.sk{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px;text-align:left}.sk .skico.b{width:56px!important;height:56px!important;margin:0!important}.sk .skt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.sk .skt b{line-height:1.15}
+.sk .skico.b{flex:none!important}@media(max-width:600px){.sk .skico.b{width:40px!important;height:40px!important}.sk{gap:6px;padding:6px 6px}.sk .skt b{font-size:13px}.sk .skt small{font-size:11px}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1994,7 +1996,7 @@ function upd(){if(!B)return;foeWrap();if(B.cfg.kind==='clan'){const el=$('#clanc
   el.classList.toggle('dead',u.hp<=0);el.classList.toggle('cur',B.cur===u);el.classList.toggle('tgt',!!(w&&cs.tg==='e'&&canT(u)));
   el.querySelector('.fxs').innerHTML=u.fx.map(f=>`<span class="${BAD.includes(f.t)?'bad':'good'}">${FXN[f.t][0]}</span>`).join('')});if(utipU)utipDraw();
  $('#mid').textContent=B.cur?(B.cur.hp>0?`Au tour de ${B.cur.n}`:''):'';
- const sb=$('#skills');sb.innerHTML=w?B.cur.sk.map((s,i)=>`<button class="sk ${B.sel===i?'on':''}" data-sk="${i}" ${B.cur.cd[i]?'disabled':''}>${skI(s,'skico b')}<b>${s.n}</b><small>${B.cur.cd[i]?`recharge ${B.cur.cd[i]}`:s.tg==='e'?'choisir une cible':'lancer'}</small></button>`).join(''):'';
+ const sb=$('#skills');sb.innerHTML=w?B.cur.sk.map((s,i)=>`<button class="sk ${B.sel===i?'on':''}" data-sk="${i}" ${B.cur.cd[i]?'disabled':''}>${skI(s,'skico b')}<span class="skt"><b>${s.n}</b><small>${B.cur.cd[i]?`recharge ${B.cur.cd[i]}`:s.tg==='e'?'choisir une cible':'lancer'}</small></span></button>`).join(''):'';
  $('#skd').textContent=w?(cs.tg==='e'?`${cs.d} ${B.units.some(y=>y.side==='e'&&y.hp>0&&has(y,'taunt'))?'Un ennemi vous provoque : vous devez le viser.':'Touchez un ennemi pour frapper.'}`:cs.d):(B.auto?'Combat automatique.':'');
  $('#log').innerHTML=B.log.slice(0,30).map(l=>`<li>${l}</li>`).join('')}
 const lg=t=>{B.log.unshift(t)};
