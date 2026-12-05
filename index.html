@@ -891,6 +891,18 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .wmap.wimg .wnode{width:clamp(56px,7.5%,96px)}.wmap.wimg .wnode i{border-width:3px}
 .wmap.wimg .wnode b{white-space:nowrap}
 @media(max-width:720px){.wmap.wimg{aspect-ratio:16/9}.wmap.wimg .wnode{width:11%}.wmap.wimg .wnode b{font-size:8px;padding:1px 4px}.wmap.wimg .wnode small{display:none}}
+
+.achg{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))!important}
+.ach{background:none!important;border:0!important;box-shadow:none!important;padding:0 6px 8px!important}
+.achp{position:relative;aspect-ratio:2152/698;background:url(img/ach_plaque.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 12px #000a)}
+.achm{position:absolute;left:15.8%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 2px 6px #000)}
+.ach.done .achm{animation:achg 1.4s ease-in-out infinite alternate}@keyframes achg{to{filter:drop-shadow(0 0 14px #e0b050) brightness(1.15)}}
+.ach:not(.done):not(.got) .achm{filter:grayscale(.3) brightness(.85) drop-shadow(0 2px 6px #000)}
+.acht{position:absolute;left:27%;right:10%;top:27%;bottom:24%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.acht h4{margin:0;font-family:Cinzel,serif;font-size:clamp(13px,1.35vw,17px);line-height:1.1;color:#f3e6c8;text-shadow:0 1px 3px #000}
+.acht p{margin:3px 0 0;font-size:clamp(10px,1vw,12px);line-height:1.25;color:#cbbfa8}
+.ach.got .acht h4{color:var(--gold)}
+.ach>.xp,.ach>.small,.ach>.tl{margin-left:12%!important;margin-right:6%!important}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1378,12 +1390,13 @@ ACH=[
 ['k2','Tueur de titans','Infliger 1 000 000 de dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e6],{gem:200},'Tueur de titans'],
 ['lg7','Fidèle','Se connecter 7 jours de suite.',()=>[(S.login&&S.login.streak)||0,7],{gem:100},'Fidèle']]}
 const ACHL='malgrave';
+const achT=id=>/^(w|k)/.test(id)?'skull':/^(a|t|d)\d/.test(id)?'sword':/^(c|l\d)/.test(id)?'crown':/^(h|fam|lv|as)/.test(id)?'book':'flame';
 function vAch(){setBg('img/bg1.jpg');S.ach=S.ach||{};const done=ACH.filter(a=>S.ach[a[0]]).length,tl=ACH.filter(a=>a[5]&&S.ach[a[0]]===2),got=ACH.filter(a=>S.ach[a[0]]===2).length,lb=H[ACHL];
  $('#view').innerHTML=trTabs('ach')+`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Succès</h2><p class="lore" style="margin:6px 0 0">Chaque exploit rapporte une récompense. Certains donnent un titre à afficher sous le nom du jeu.</p></div>
  <div style="min-width:220px"><div class="sbar"><span>${done}/${ACH.length}</span><div class="tr"><i style="width:${done/ACH.length*100}%;background:var(--gold)"></i></div><b>${Math.round(done/ACH.length*100)} %</b></div></div></div>
  <section class="panel achl" style="--rc:${RAR.l.c}"><img src="${lb.look.img}" alt=""><div><small>Récompense ultime</small><h3>${lb.n}</h3><p class="muted small" style="margin:2px 0 8px">Récupère tous les succès pour réveiller ce légendaire. ${got}/${ACH.length} récupérés.</p><div class="xp"><i style="width:${got/ACH.length*100}%;background:var(--gold)"></i></div>${S.achL?'<p class="small" style="color:var(--gold);margin:8px 0 0">Déjà réclamé.</p>':`<button class="prim" data-achl="1" ${got>=ACH.length?'':'disabled'} style="margin-top:10px">Réclamer la légende</button>`}</div></section>
  <h3 class="sect" style="margin-top:14px">Titre</h3><div class="pills"><button data-ptitle="" class="${!S.title?'on':''}">Aucun</button>${tl.map(a=>`<button data-ptitle="${a[0]}" class="${S.title===a[0]?'on':''}">${a[5]}</button>`).join('')}${tl.length?'':'<span class="small muted" style="align-self:center">Récupère un succès qui donne un titre pour le débloquer.</span>'}</div>
- <div class="achg">${ACH.map(a=>{const st=S.ach[a[0]]||0,[c,m]=a[3](),p=Math.min(1,c/m);return `<div class="ach ${st===1?'done':''} ${st===2?'got':''}"><h4>${a[1]}</h4><p class="small muted">${a[2]}</p>${a[5]?`<span class="tl">Titre : ${a[5]}</span>`:''}<div class="xp" style="margin:4px 0"><i style="width:${p*100}%;${st?'background:var(--gold)':''}"></i></div><div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${fmt(Math.min(c,m))} / ${fmt(m)} · ${rwTxt(a[4])}</span><button class="mini-b" data-achc="${a[0]}" ${st!==1?'disabled':''}>${st===2?'Récupéré':st===1?'Récupérer':'En cours'}</button></div></div>`}).join('')}</div>`}
+ <div class="achg">${ACH.map(a=>{const st=S.ach[a[0]]||0,[c,m]=a[3](),p=Math.min(1,c/m);return `<div class="ach ${st===1?'done':''} ${st===2?'got':''}"><div class="achp"><img class="achm" src="img/med_${achT(a[0])}_${st?'on':'off'}.webp" alt=""><div class="acht"><h4>${a[1]}</h4><p class="small">${a[2]}</p></div></div>${a[5]?`<span class="tl">Titre : ${a[5]}</span>`:''}<div class="xp" style="margin:4px 0"><i style="width:${p*100}%;${st?'background:var(--gold)':''}"></i></div><div class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${fmt(Math.min(c,m))} / ${fmt(m)} · ${rwTxt(a[4])}</span><button class="mini-b" data-achc="${a[0]}" ${st!==1?'disabled':''}>${st===2?'Récupéré':st===1?'Récupérer':'En cours'}</button></div></div>`}).join('')}</div>`}
 
 
 
