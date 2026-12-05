@@ -935,6 +935,10 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 #sumo.pil .cpil{animation:cpil3 1s cubic-bezier(.22,1,.36,1) forwards!important}
 @keyframes cpil3{0%{opacity:0;transform:translateX(-50%) scaleY(.05) translateZ(0)}25%{opacity:1}100%{opacity:1;transform:translateX(-50%) scaleY(1) translateZ(0)}}
 #sumo.rev .cpil{transform:translateX(-50%) scaleY(1) translateZ(0)!important;transition:opacity .8s!important}
+/* explosion: plus d'image de fragments, juste un éclat de lumière */
+.cfr{background:radial-gradient(closest-side,#fff 0,color-mix(in srgb,var(--sg,#fff) 70%,#fff) 18%,color-mix(in srgb,var(--sg,#fff) 35%,transparent) 45%,transparent 72%)!important;aspect-ratio:1!important;height:46cqh!important;mix-blend-mode:screen}
+@keyframes cfr{0%{opacity:1;transform:translate(-50%,-50%) scale(.15)}35%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+#sumo.brk .cfr{animation:cfr .55s cubic-bezier(.1,.8,.3,1) forwards!important}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
