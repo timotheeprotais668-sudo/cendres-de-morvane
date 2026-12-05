@@ -910,6 +910,7 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 #sumo.k1 .csb{animation:cbob 2.4s ease-in-out infinite alternate,ckfl .35s ease-out}#sumo.k2 .csb{animation:cbob 2.4s ease-in-out infinite alternate,cjit .12s steps(2) infinite}#sumo.k3 .csb{animation:cjit .07s steps(2) infinite}
 #sumo.k3 .csb .ek2{filter:brightness(1.25) drop-shadow(0 0 14px var(--rc,#fff))}
 @keyframes ckfl{0%{filter:brightness(3)}100%{filter:none}}
+.csb .ek3{position:absolute;inset:0;opacity:0;transition:opacity .1s}#sumo.k3 .csb .ek3{opacity:1;filter:brightness(1.15) drop-shadow(0 0 16px var(--rc,#fff))}#sumo.k3 .csb .ek2{opacity:0}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1893,7 +1894,7 @@ function sumCine(k,n,res,best){
  const bits=Array.from({length:8},(_,i)=>`<i style="--x:${((i-3.5)*3.2+Math.random()*2-1).toFixed(1)}cqh;--r:${Math.round(Math.random()*500-250)}deg;--d:${(Math.random()*.25).toFixed(2)}s;--s:${(.5+Math.random()*.7).toFixed(2)};--p:${['50% 0,100% 60%,30% 100%','0 20%,100% 0,70% 100%','20% 0,100% 40%,0 100%','0 0,100% 30%,50% 100%'][i%4]}"></i>`).join('');
  const em=`url(img/eclat_${k}.webp)`;
  o.innerHTML=`<div class="cst"><i class="cbg"></i><i class="cwg"></i><i class="cond"></i><i class="cpil"><i></i></i>
-  <div class="csh"><i class="csg"></i><div class="csb"><img src="img/eclat_${k}.webp" alt=""><img class="ek1" src="img/eclat_${k}_k1.webp" alt=""><img class="ek2" src="img/eclat_${k}_k2.webp" alt=""><i class="ccr" style="-webkit-mask-image:${em};mask-image:${em}">${crackSvg()}</i></div></div>
+  <div class="csh"><i class="csg"></i><div class="csb"><img src="img/eclat_${k}.webp" alt=""><img class="ek1" src="img/eclat_${k}_k1.webp" alt=""><img class="ek2" src="img/eclat_${k}_k2.webp" alt=""><img class="ek3" src="img/eclat_${k}_k3.webp" alt=""><i class="ccr" style="-webkit-mask-image:${em};mask-image:${em}">${crackSvg()}</i></div></div>
   <i class="cfr"></i><div class="cbits" style="--em:${em}">${bits}</div></div>
   <i class="cfl"></i><p class="ctx">${k==='te'?'L’éclat terne':'L’éclat sanglant'} frémit…</p><div class="crev"></div><small class="cskip">Toucher pour passer</small>`;
  document.body.appendChild(o);
