@@ -1807,7 +1807,7 @@ function sumCine(k,n,res,best){
     T(()=>{c1.classList.remove('cpr');c1.classList.add('tear');noise(.35,2600,.18);tone(1400,500,.25,'sawtooth',.03);shake(3+bi)},tt);
     T(()=>{flip();say(RAR[x.rar].n+(bi>=2?' !':''),RAR[x.rar].c);const f=[392,440,523,659][bi];tone(f,f*2,.5,'triangle',.1);tone(f*1.5,f*3,.6,'sine',.05,.08);if(bi>=2)shake(4+bi*2)},tt+380)}}
   else{const ord=res.map((x,j)=>j).sort((a,b)=>RAR[res[a].rar].i-RAR[res[b].rar].i||a-b);
-   rv.innerHTML=`<div class="cgrid tf">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_carte.webp?v=2" alt=""></div><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
+   rv.innerHTML=`<div class="cgrid tf">${res.map((x,j)=>`<div class="cflip r${RAR[x.rar].i}" data-j="${j}" style="--rc:${RAR[x.rar].c};animation-delay:${j*.05}s"><div class="cfi"><div class="cfb"><img src="img/dos_${x.rar}.webp" alt=""></div><div class="cff tf">${card(x)}${tourF(x.rar,H[x.h.id].look.img)}</div></div></div>`).join('')}</div>`;
    const fl=[...rv.querySelectorAll('.cflip')];
    if(fast){fl.forEach(c=>c.classList.add('on'));btns()}
    else{ctx.textContent='';let t=700;ord.forEach((j,m)=>{const ri=RAR[res[j].rar].i,last=m===ord.length-1;if(ri>=2||last){T(()=>fl[j].classList.add('cpr'),t);t+=ri>=3?900:ri>=2?500:300}
