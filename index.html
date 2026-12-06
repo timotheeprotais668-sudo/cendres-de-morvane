@@ -987,6 +987,100 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 @media(max-width:700px){.merch .mst{display:none}.merch .mlab{padding:0!important}.merch .mli{display:block}.merch .mli svg,.merch .mli .mglyph{width:48px;height:48px}.merch .mq{margin-top:-8px}}
 .merch .mpers img{-webkit-mask:none!important;mask:none!important;max-height:330px;width:auto!important;margin:0 auto;filter:drop-shadow(0 8px 14px #000c)}
 .merch .mq{margin-top:4px!important}
+/* crypte en cartes */
+.crp .crk{margin:8px 0 10px;display:flex;align-items:center;gap:6px;font-size:13px}.crp .crk svg{width:22px;height:22px}
+.crm{position:relative;width:100%;aspect-ratio:1672/941;border-radius:14px;overflow:hidden;background:center/cover;box-shadow:0 0 0 1px var(--line),0 20px 60px #000c}
+.crm::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000a 100%);pointer-events:none}
+.crn{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;box-shadow:none;padding:0;min-height:0;transition:transform .2s}
+.crn .crl{width:clamp(34px,5.5vw,64px);height:auto;filter:drop-shadow(0 0 8px var(--fc)) drop-shadow(0 3px 4px #000)}
+.crn b{font-family:Cinzel,serif;font-size:clamp(10px,1.3vw,15px);color:#f3e6c8;background:#000c;padding:1px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--fc) 60%,transparent)}
+.crn small{font-size:clamp(9px,1vw,11px);color:#ddd;background:#0009;padding:0 6px;border-radius:6px}
+.crn.done b{border-color:var(--gold)}
+.crn:hover{transform:translate(-50%,-50%) scale(1.08)}
+.crh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.crh h3{margin:0;display:flex;align-items:center;gap:8px}.crh .crl{width:36px;height:auto}.crh .pills{margin:0}
+.crwrap{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:18px;align-items:start}
+.crmap{margin:0!important;aspect-ratio:720/1280!important;width:100%!important}
+.crinfo{position:sticky;top:12px}.crinfo h4{margin:0 0 4px;font-family:Cinzel,serif;font-size:20px}
+@media(max-width:760px){.crwrap{grid-template-columns:1fr}.crmap{max-width:440px;margin:0 auto!important}}
+.crmap .cfog{background:linear-gradient(0deg,#07060aee 0%,#07060add calc(var(--fog) - 8%),#07060a00 var(--fog))!important;-webkit-mask:linear-gradient(0deg,#000 calc(var(--fog) - 6%),#0000 var(--fog))!important;mask:linear-gradient(0deg,#000 calc(var(--fog) - 6%),#0000 var(--fog))!important}
+/* arène illustrée */
+.arh{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.arrk{width:clamp(90px,12vw,140px);height:auto;filter:drop-shadow(0 0 18px #c9303f66) drop-shadow(0 6px 10px #000)}
+.arhi small{color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:11px}.arhi h3{margin:0 0 6px;font-size:clamp(24px,3vw,34px)}
+.arrks{display:flex;gap:6px;margin-top:8px}.arrks img{width:34px;height:auto;filter:grayscale(1) brightness(.45)}.arrks img.ok{filter:none}
+.arht{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.arht .crk{margin:0;display:flex;align-items:center;gap:6px}.arht .crk svg{width:22px;height:22px}
+.arposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.arpo{position:relative;aspect-ratio:1086/1448;background:url(img/ar_affiche.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 16px #000c);display:flex;flex-direction:column;align-items:center;padding:13% 13% 9%;color:#2a1a12;transform:rotate(var(--rt,0deg));transition:transform .2s}
+.arpo:nth-child(1){--rt:-1.6deg}.arpo:nth-child(2){--rt:.8deg}.arpo:nth-child(3){--rt:-.6deg}.arpo:hover{transform:rotate(0) translateY(-4px)}
+.arpp{position:relative;width:86%;aspect-ratio:1.12;overflow:hidden;border:2px solid #3a2414;box-shadow:inset 0 0 18px #000a}
+.arpi{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:sepia(.35) contrast(1.05)}
+.arpd{position:absolute;right:6px;top:6px;font-family:Cinzel,serif;font-size:12px;padding:2px 8px;border-radius:6px;background:#000c;color:#f3e6c8}.arpd.d0{color:#9bd38a}.arpd.d1{color:#e9c27a}.arpd.d2{color:#ff7b7b}
+.arpt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;margin-top:6px;width:100%}
+.arpt b{font-family:Cinzel,serif;font-size:clamp(14px,1.6vw,19px);line-height:1.1;color:#3a160e}.arpt small{font-size:12px;color:#5a3a26;font-weight:600}
+.arpt .minis{display:flex;gap:3px;justify-content:center}.arpt .mini{width:30px;height:30px}
+.arpt .arrw{display:flex;align-items:center;gap:3px}.arpt .arrw svg{width:14px;height:14px}
+.arpt button{margin-top:auto;min-height:38px;padding:6px 18px}
+@media(max-width:760px){.arh{grid-template-columns:auto 1fr}.arht{grid-column:1/-1;align-items:flex-start}.arposts{grid-template-columns:1fr;max-width:330px;margin-inline:auto}}
+#arvs{position:fixed;inset:0;z-index:95;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2vw;padding:4vw;background:radial-gradient(ellipse at center,#3a0a10ee,#050304f5 70%);animation:fadein .25s}
+#arvs.out{opacity:0;transition:opacity .35s}
+#arvs .avr{display:flex;gap:1vw;flex-wrap:nowrap}#arvs .avr.l{justify-content:flex-end;animation:avl .5s cubic-bezier(.2,1.3,.4,1) both}#arvs .avr.r{animation:avrr .5s cubic-bezier(.2,1.3,.4,1) both}
+#arvs .avr img{width:clamp(44px,7.5vw,110px);aspect-ratio:3/4;object-fit:cover;border:2px solid;border-radius:8px;box-shadow:0 8px 20px #000}
+#arvs .avx{width:clamp(110px,18vw,220px);animation:avx .6s .25s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 30px #ff304088)}
+#arvs .avn{position:absolute;bottom:14vh;font-family:Cinzel,serif;font-size:clamp(16px,2.4vw,28px);color:#f3e6c8;text-shadow:0 2px 8px #000}#arvs .avn.l{left:8vw}#arvs .avn.r{right:8vw}
+@keyframes avl{from{transform:translateX(-60vw)}to{transform:none}}@keyframes avrr{from{transform:translateX(60vw)}to{transform:none}}@keyframes avx{from{transform:scale(3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:600px){#arvs{grid-template-columns:1fr;grid-template-rows:1fr auto 1fr;justify-items:center}#arvs .avr{justify-content:center!important}}
+/* forge illustrée */
+.fings{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+.fib{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 2px 4px;min-height:0;background:#0006;border:1px solid var(--line);border-radius:10px}
+.fib>img:first-child{width:72%;height:auto;filter:brightness(.7) saturate(.8)}
+.fib .fil{position:absolute;left:50%;top:34%;width:28%;height:auto;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 0 4px var(--fc));opacity:.85}
+.fib small{font-size:11px;color:var(--fc)}
+.fib.on{border-color:var(--fc);box-shadow:0 0 14px color-mix(in srgb,var(--fc) 45%,transparent)}.fib.on>img:first-child{filter:brightness(1.05)}
+.fstage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:url(img/fo_fond.jpg) 50% 60%/cover;margin:4px 0 12px;box-shadow:inset 0 0 40px #000c,0 0 0 1px var(--line)}
+.fstage .fon{position:absolute;left:48%;bottom:38.5%;width:20%;transform:translateX(-50%);transition:filter 1s}
+.fstage .fing{width:100%;height:auto;display:block}
+.fstage .fingl{position:absolute;left:50%;top:36%;width:30%;height:auto;transform:translate(-50%,-50%) rotate(-8deg);opacity:.9}
+.fstage.idle .fon{filter:brightness(.55) saturate(.4) drop-shadow(0 6px 6px #000)}
+.fstage.hot .fon{filter:sepia(calc(var(--h)*.6)) saturate(calc(1 + var(--h)*2.5)) brightness(calc(.8 + var(--h)*.9)) drop-shadow(0 0 calc(4px + var(--h)*26px) #ff5a00)}
+.fstage.hot .fsp{position:absolute;left:48%;bottom:48%;width:2px;height:2px;border-radius:50%;box-shadow:10px -20px #ffcf6a,-14px -34px #ff9a3a,22px -46px #ffdf9a,-6px -58px #ffb84d;opacity:calc(var(--h));animation:fspk 1.1s linear infinite}
+@keyframes fspk{from{transform:translateY(0);opacity:calc(var(--h))}to{transform:translateY(-40px);opacity:0}}
+.fstage.ready .fon{filter:brightness(1.25) drop-shadow(0 0 22px #ffd27a);animation:fready 1.2s ease-in-out infinite alternate}
+@keyframes fready{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-4px)}}
+.fstage .fvap{position:absolute;left:48%;bottom:30%;width:60%;transform:translateX(-50%) scale(.4);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.fstage.steam .fvap{animation:fvap 1.6s ease-out forwards}
+@keyframes fvap{0%{opacity:0;transform:translateX(-50%) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-18%) scale(1.3)}}
+@media(max-width:600px){.fings{grid-template-columns:repeat(5,1fr);gap:4px}.fib small{font-size:9px}}
+/* défis du jour: tableau de contrats */
+.dfh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.dfc{display:flex;align-items:center;gap:10px;background:#0007;border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px}
+.dfc img{width:74px;height:auto;filter:brightness(.75) drop-shadow(0 4px 6px #000)}.dfc.ok img{filter:drop-shadow(0 0 14px #ffcf7a);animation:cdnow 1.4s ease-in-out infinite alternate}.dfc.got img{filter:none}
+.dfc div{display:flex;flex-direction:column;gap:2px}.dfc b{font-family:Cinzel,serif}.dfc small{color:var(--mute);font-size:12px}.dfc button{min-height:34px;padding:4px 14px;margin-top:2px}
+.dfboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;padding:6% 7% 7%;background:url(img/df_tableau.jpg) center/100% 100%;border-radius:12px;box-shadow:0 12px 30px #000c}
+.dfp{position:relative;aspect-ratio:1122/1402;background:url(img/df_parchemin.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22% 13% 12%;color:#2a1a12;filter:drop-shadow(0 8px 10px #000b);transform:rotate(var(--rt,0deg))}
+.dfp:nth-child(1){--rt:-2deg}.dfp:nth-child(2){--rt:1.2deg}.dfp:nth-child(3){--rt:-.8deg}
+.dfp b{font-family:Cinzel,serif;font-size:clamp(13px,1.5vw,18px);line-height:1.15;color:#3a160e}
+.dfp .dfv{font-weight:700;font-size:clamp(16px,2vw,24px);color:#5a2a16}
+.dfp .xp{width:100%;background:#0003}.dfp .xp i{background:#8a2a1c}
+.dfp small{font-size:12px;font-weight:600;color:#5a3a26}
+.dfp button{margin-top:auto;min-height:34px;padding:4px 14px}
+.dfp.ok{filter:drop-shadow(0 0 14px #ffcf7a) drop-shadow(0 8px 10px #000b)}
+.dfp.got{opacity:.92}
+.dfp .dfs{position:absolute;left:50%;top:52%;width:46%;transform:translate(-50%,-50%) rotate(-14deg);filter:drop-shadow(0 4px 4px #0009);animation:dfst .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dfst{from{transform:translate(-50%,-50%) rotate(-14deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
+@media(max-width:700px){.dfboard{grid-template-columns:1fr;max-width:300px;margin:0 auto;padding:10% 12%;background-size:cover}.dfp{aspect-ratio:auto;min-height:250px}}
+.dfp button,.dfc button{color:#f3e6c8}.dfp button:disabled{background:#2a1d18cc;color:#d9c7a7}
+/* événement illustré */
+.evban{background-size:cover;background-position:right center;min-height:230px;display:flex;flex-direction:column;justify-content:center;border-color:#c9a45a99}
+.evban>*{max-width:560px}.evban .evbar,.evban .evpts{max-width:520px}
+.evpath{position:relative;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding-top:26px!important;margin-top:14px!important}
+.evpath::before,.evpath::after{content:'';position:absolute;top:8px;z-index:0;left:10%;height:4px;border-radius:4px}
+.evpath::before{right:10%;background:#0009;border:1px solid #c9a45a44}
+.evpath::after{width:calc(var(--fill)*.8);background:linear-gradient(90deg,#8a2030,#e2b45a);box-shadow:0 0 10px #e2b45a88}
+.evpath .evt{position:relative;padding-top:24px}
+.evpath .evdot2{position:absolute;top:-26px;margin-top:0;left:50%;width:20px;height:20px;transform:translateX(-50%);border-radius:50%;background:#1a1216;border:2px solid #6a5a4a;z-index:1}
+.evpath .evt.ok .evdot2,.evpath .evt.got .evdot2{background:radial-gradient(#fff3c4,#e2b45a 60%,#8a5a1a);border-color:#ffe2a0;box-shadow:0 0 12px #e2b45a}
+.evpath .evt.ok{animation:cdnow 1.6s ease-in-out infinite alternate}
+@media(max-width:700px){.evban{background-position:70% center;min-height:200px}.evpath{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px}.evpath .evt{padding:22px 2px 8px;font-size:11px}.evpath .evt button{font-size:11px;padding:4px 6px;min-height:30px}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1469,8 +1563,8 @@ ACH=[
 ['d20','Pilleur de cryptes','Vaincre l’étage 20 d’une aile de la Crypte.',()=>[mx(Object.values(S.dfloor||{})),20],{gem:100},'Pilleur de cryptes'],
 ['t10','Ascension de la Tour','Vaincre l’étage 10 de la Tour des Damnés.',()=>[S.tower||0,10],{gem:50}],
 ['t50','Seigneur de la Tour','Vaincre l’étage 50 de la Tour des Damnés.',()=>[S.tower||0,50],{gem:300},'Seigneur de la Tour'],
-['a1','Gladiateur','Atteindre le rang Argent en arène.',()=>[S.glory||0,100],{om:500}],
-['a3','Champion de l’Arène','Atteindre le rang Sang en arène.',()=>[S.glory||0,500],{gem:200},'Champion de l’Arène'],
+['a1','Gladiateur','Atteindre le rang Fer en arène.',()=>[S.glory||0,100],{om:500}],
+['a3','Champion de l’Arène','Atteindre le rang Os en arène.',()=>[S.glory||0,500],{gem:200},'Champion de l’Arène'],
 ['k1','Tueur de bêtes','Infliger 100 000 dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e5],{gem:50}],
 ['k2','Tueur de titans','Infliger 1 000 000 de dégâts au boss de clan en un combat.',()=>[(S.clan&&S.clan.best)||0,1e6],{gem:200},'Tueur de titans'],
 ['lg7','Fidèle','Se connecter 7 jours de suite.',()=>[(S.login&&S.login.streak)||0,7],{gem:100},'Fidèle']]}
@@ -1808,25 +1902,28 @@ function evCur(){const w=wk();let h=3;for(const c of w)h=(h*17+c.charCodeAt(0))%
 function evPts(){const e=evCur();let p=0;for(const k in e.k)p+=Math.max(0,(S.life[k]||0)-(S.ev.base[k]||0))*e.k[k];return p}
 function evClaim(){try{const p=evPts();return EVT.some((t,i)=>p>=t[0]&&!S.ev.got.includes(i))}catch(e){return false}}
 function vEvent(){setBg('img/bg5.jpg');const e=evCur(),p=evPts(),mx=EVT[EVT.length-1][0],d=new Date(),dl=7-((d.getDay()+6)%7);
- $('#view').innerHTML=trTabs('event')+`<section class="evhero"><small>Événement de la semaine</small><h2>${e.n}</h2><p>${e.d}</p><p class="muted small">Se termine dans ${dl} jour${dl>1?'s':''}. Points : ${Object.entries(e.k).map(([k,v])=>`${EVK[k]} ×${v}`).join(' · ')}</p><div class="evbar"><i style="width:${Math.min(100,p/mx*100)}%"></i>${EVT.map(t=>`<b style="left:${t[0]/mx*100}%"></b>`).join('')}</div><div class="evpts"><b>${p}</b> points</div></section>
- <div class="evtiers">${EVT.map((t,i)=>{const got=S.ev.got.includes(i),ok=p>=t[0];return `<div class="evt ${got?'got':ok?'ok':''}"><span class="evn">${t[0]}</span><div class="evr">${shIco(t[1])}<span>${rwTxt(t[1])}</span></div><button data-evc="${i}" ${got||!ok?'disabled':''}>${got?'Récupéré':ok?'Récupérer':'À débloquer'}</button></div>`}).join('')}</div>`}
+ const eb=['lune','ossuaire','fosse','puits','tour'][EVS.indexOf(e)]||'lune',reach=EVT.filter(t=>p>=t[0]).length;
+ $('#view').innerHTML=trTabs('event')+`<section class="evhero evban" style="background-image:linear-gradient(90deg,#0b0709f2 0%,#0b0709c0 42%,#0b070933 75%,#0b070900),url(img/ev_${eb}.jpg)"><small>Événement de la semaine</small><h2>${e.n}</h2><p>${e.d}</p><p class="muted small">Se termine dans ${dl} jour${dl>1?'s':''}. Points : ${Object.entries(e.k).map(([k,v])=>`${EVK[k]} ×${v}`).join(' · ')}</p><div class="evbar"><i style="width:${Math.min(100,p/mx*100)}%"></i>${EVT.map(t=>`<b style="left:${t[0]/mx*100}%"></b>`).join('')}</div><div class="evpts"><b>${p}</b> points</div></section>
+ <div class="evtiers evpath" style="--fill:${Math.max(0,reach-1)/(EVT.length-1)*100}%">${EVT.map((t,i)=>{const got=S.ev.got.includes(i),ok=p>=t[0];return `<div class="evt ${got?'got':ok?'ok':''}"><i class="evdot2"></i><span class="evn">${t[0]}</span><div class="evr">${shIco(t[1])}<span>${rwTxt(t[1])}</span></div><button data-evc="${i}" ${got||!ok?'disabled':''}>${got?'Récupéré':ok?'Récupérer':'À débloquer'}</button></div>`}).join('')}</div>`}
 /* ---------- forge ---------- */
 let invTab='inv',fSlot='arme',fFam=null,forgeSel=null,forgeLast='';
 const invTabs=c=>`<div class="pills ttabs"><button data-itab="inv" class="${c==='inv'?'on':''}">Inventaire</button><button data-itab="forge" class="${c==='forge'?'on':''}">Forge</button></div>`;
-function vForge(){setBg('img/bg3.jpg');fFam=fFam||FAMS[0];const lv=Math.max(2,Math.floor(S.prog/2)),cs={om:2500+lv*150,ess:4},can=S.om>=cs.om&&(S.ess||0)>=cs.ess;
+let fSteam=0;
+function vForge(){setBg('img/fo_fond.jpg');fFam=fFam||FAMS[0];const lv=Math.max(2,Math.floor(S.prog/2)),cs={om:2500+lv*150,ess:4},can=S.om>=cs.om&&(S.ess||0)>=cs.ess;
  const rf=S.inv.filter(i=>i.rar!=='c').sort((a,b)=>RAR[b.rar].i-RAR[a.rar].i||b.lv-a.lv);if(!rf.find(i=>i.uid===forgeSel))forgeSel=rf[0]?rf[0].uid:null;const it=rf.find(i=>i.uid===forgeSel),rc=it?{om:600*(1+RAR[it.rar].i)*(1+Math.round(it.lv/4)),ess:2+RAR[it.rar].i}:null;
  $('#view').innerHTML=invTabs('forge')+`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">La Forge</h2><p class="lore" style="margin:6px 0 0">Le feu de l’Enclume noire refond le métal des morts.</p></div></div>
  <div class="dgrid"><section class="panel"><h3>Fabriquer</h3><p class="muted small" style="margin:0 0 6px">Choisis le type et le set. La rareté reste une surprise, mais la forge favorise les objets rares et épiques. Niveau d’objet ${lv}.</p>
  <div class="pills">${[['arme','Arme'],['armure','Armure'],['talisman','Talisman']].map(([k,t])=>`<button data-fslot="${k}" class="${fSlot===k?'on':''}">${t}</button>`).join('')}</div>
- <div class="pills">${FAMS.map(f=>`<button data-ffam="${f}" class="${fFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}</div>
+ <div class="fings">${FAMS.map(f=>`<button data-ffam="${f}" class="fib ${fFam===f?'on':''}" style="--fc:${FAMC[f]}" title="Set ${FAMS_N[f]}"><img src="img/fo_lingot.webp" alt="">${famI(f,'fil')}<small>${FAMS_N[f]}</small></button>`).join('')}</div>
+ ${(()=>{const q=S.fq,st=q?(Date.now()>=q.end?'ready':'hot'):'idle',fam=q?q.fam:fFam,h=q?Math.max(0,Math.min(1,(q.end-Date.now())/FDUR)):0,sv=fSteam;fSteam=0;return `<div class="fstage ${st} ${sv?'steam':''}" style="--h:${h.toFixed(3)};--fc:${FAMC[fam]}"><div class="fon"><img class="fing" src="img/fo_lingot.webp" alt="">${famI(fam,'fingl')}</div><img class="fvap" src="img/fo_vapeur.jpg" alt=""><span class="fsp"></span></div>`})()}
  ${S.fq?(Date.now()>=S.fq.end?`<div class="fq ok"><b>${SLN[S.fq.slot]||S.fq.slot} du set ${FAMS_N[S.fq.fam]} prêt !</b><button class="prim" data-ftake="1">Récupérer</button></div>`:`<div class="fq"><span>${SLN[S.fq.slot]||S.fq.slot} du set ${FAMS_N[S.fq.fam]} sur l’enclume… <b id="fqt">${mmss(S.fq.end-Date.now())}</b></span><div class="xp"><i id="fqb" style="width:${100-(S.fq.end-Date.now())/FDUR*100}%"></i></div><button data-fskip="1" ${(S.gem||0)<FSKIP?'disabled':''}>Terminer maintenant · ${FSKIP} gemmes</button></div>`):`<button class="prim" data-craft="1" ${can?'':'disabled'}>Forger · ${fmt(cs.om)} ombres, ${cs.ess} essences · 20 min</button>`}${forgeLast?`<p class="small fres">${forgeLast}</p>`:''}</section>
  <section class="panel"><h3>Reforger</h3><p class="muted small" style="margin:0 0 6px">Efface les statistiques secondaires d’un objet et en tire de nouvelles. Les stats principales et l’amélioration restent.</p>
  ${it?`<select id="fsel" class="ginp">${rf.map(i=>`<option value="${i.uid}" ${i.uid===forgeSel?'selected':''}>${iname(i)} · ${RAR[i.rar].n}${i.on?' · porté':''}</option>`).join('')}</select><p class="small">${itLine(it)}</p><p class="small muted">Secondaires : ${subTxt(it)||'aucune'}</p><button class="prim" data-reforge="${it.uid}" ${S.om>=rc.om&&(S.ess||0)>=rc.ess?'':'disabled'}>Reforger · ${fmt(rc.om)} ombres, ${rc.ess} essences</button>`:'<p class="muted small">Il te faut un objet rare ou mieux.</p>'}</section></div>`}
 const FDUR=20*60e3,FSKIP=10;
 function fCraft(){if(S.fq)return;const lv=Math.max(2,Math.floor(S.prog/2)),cs={om:2500+lv*150,ess:4};if(S.om<cs.om||(S.ess||0)<cs.ess)return;S.om-=cs.om;S.ess-=cs.ess;S.fq={lv,fam:fFam,slot:fSlot,end:Date.now()+FDUR};forgeLast='';play('heal');save();renderRes();vForge()}
-function fTake(){const q=S.fq;if(!q||Date.now()<q.end)return;let it;for(let t=0;t<80;t++){it=genItem(q.lv,q.fam,.12);if(it.slot===q.slot)break}S.inv.push(it);S.fq=null;forgeLast='Forgé : '+itLine(it);play(RAR[it.rar].i>=2?'reveal':'heal',it.rar);save();renderRes();vForge()}
+function fTake(){const q=S.fq;if(!q||Date.now()<q.end)return;let it;for(let t=0;t<80;t++){it=genItem(q.lv,q.fam,.12);if(it.slot===q.slot)break}S.inv.push(it);S.fq=null;fSteam=1;forgeLast='Forgé : '+itLine(it);play(RAR[it.rar].i>=2?'reveal':'heal',it.rar);save();renderRes();vForge()}
 const mmss=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/6e4),sc=Math.floor(ms%6e4/1e3);return m+' min '+String(sc).padStart(2,'0')+' s'};
-setInterval(()=>{if(view!=='invent'||!S||!S.fq)return;const e=document.getElementById('fqt');if(!e)return;const r=S.fq.end-Date.now();if(r<=0)return vForge();e.textContent=mmss(r);const b=document.getElementById('fqb');if(b)b.style.width=(100-r/FDUR*100)+'%'},1000);
+setInterval(()=>{if(view!=='invent'||!S||!S.fq)return;const e=document.getElementById('fqt');if(!e)return;const r=S.fq.end-Date.now();if(r<=0)return vForge();e.textContent=mmss(r);const fs=document.querySelector('.fstage');if(fs)fs.style.setProperty('--h',(r/FDUR).toFixed(3));const b=document.getElementById('fqb');if(b)b.style.width=(100-r/FDUR*100)+'%'},1000);
 function fReforge(u){const it=S.inv.find(i=>i.uid===u);if(!it)return;const rc={om:600*(1+RAR[it.rar].i)*(1+Math.round(it.lv/4)),ess:2+RAR[it.rar].i};if(S.om<rc.om||(S.ess||0)<rc.ess)return;S.om-=rc.om;S.ess-=rc.ess;it.sub=genSub(it.rar,it.lv);play('heal');save();renderRes();vForge()}
 /* ---------- fusion ---------- */
 let sumTab='sum',fuseLast='';
@@ -1850,22 +1947,44 @@ function fFuse(){const [f,L]=fuseF.split('|'),st=fuseState(f,L);if(!st.ok)return
  let h=S.heroes.find(x=>x.id===L),note;if(!h){h=addHero(L);h.asc=0;note='Nouveau'}else if((h.ev||0)+(h.dup||0)<5){h.dup=(h.dup||0)+1;note='Écho d’éveil +1'}else{S.om+=5000;S.ess=(S.ess||0)+30;note='+5 000 ombres, +30 essences'}
  if(!S.team.length)S.team=[h.uid];const b=H[L];fuseLast=`<img src="${b.look.img}" alt=""><span><b style="color:${RAR.l.c}">${b.n}</b> · ${note}</span>`;play('reveal','l');save();renderRes();vFuse()}
 let fosTab='dun';
+
+/* ---------- crypte des reliques en cartes ---------- */
+let crW=true,dunPg=0;
+const CRPOS={airain:[24,18],suaire:[50,12],cendre:[74,14],puits:[85,36],noyes:[86,56],carmin:[79,76],meute:[52,83],ronces:[24,80],ossuaire:[13,56],voile:[17,35]};
+const CRN=[[50,9],[30,19],[66,25],[34,31],[50,40],[30,49],[68,54],[34,61],[64,68],[50,85]];
+function crView(){const keys=`<p class="crk">${ICO.key} Clés de Crypte : <b>${S.keys}/5</b> · rechargées à minuit</p>`;
+ if(crW)return ` <section class="panel wide crp"><h3>Crypte des reliques</h3><p class="muted small" style="margin:0">Dix ailes, une par clan. Chaque aile donne les objets du set de son clan, plus rares à chaque étage, avec un boss de garde tous les 5 étages.</p>${keys}
+  <div class="crm" style="background-image:url(img/cr_monde.jpg)">${FAMS.map(f=>{const [x,y]=CRPOS[f],fl=S.dfloor[f]||0;return `<button class="crn ${fl>=20?'done':''}" data-crw="${f}" style="left:${x}%;top:${y}%;--fc:${FAMC[f]}">${famI(f,'crl')}<b>${FAMS_N[f]}</b><small>${fl}/20</small></button>`}).join('')}</div></section>`;
+ const f=dunFam,done=S.dfloor[f]||0,cur=Math.min(20,done+1),pg=dunPg,team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),lead=team[0];
+ const fl0=pg*10,fogY=cur>fl0+10?0:cur<=fl0?100:Math.max(0,100-(CRN[cur-fl0-1][1]+9));
+ const nodes=CRN.map(([x,y],i)=>{const fl=fl0+i+1,boss=fl%5===0,e=boss?EN[BOSSES[(fl/5-1)%3]]:null,ok=fl<=cur;return `<button data-floor="${fl}" class="cnode ${boss?'cb':''} ${fl<=done?'done':''} ${fl===dunFloor?'on':''}" style="left:${x}%;top:${y}%" ${ok?'':'disabled'} title="Étage ${fl}">${boss&&e?`<img src="${e.look.img}" alt="">`:`<b>${fl}</b>`}<span>Étage ${fl}${fl<=done?' ✓':''}</span>${fl===cur&&lead&&fl<=20?`<em><img src="${H[lead.id].look.img}" alt=""></em>`:''}</button>`}).join('');
+ return ` <section class="panel wide crp"><div class="crh"><button data-crw="">‹ Toutes les ailes</button><h3 style="color:${FAMC[f]}">${famI(f,'crl')} Aile ${FAMS_N[f]}</h3><div class="pills"><button data-crpg="0" class="${pg===0?'on':''}">Étages 1 à 10</button><button data-crpg="1" class="${pg===1?'on':''}" ${done<10?'disabled':''}>Étages 11 à 20</button></div></div>${keys}
+  <div class="crwrap"><div class="cmap crmap" style="background-image:url(img/cr_${f}.jpg);--fog:${fogY}%"><i class="cfog"></i>${nodes}</div>
+  <div class="crinfo"><h4>Étage ${dunFloor}${dunFloor%5===0?' · étage de garde':''}</h4><p class="small muted">Ennemis niv. ${flvl(dunFloor)}${dunFloor%5===0?`, boss : ${EN[BOSSES[(dunFloor/5-1)%3]].n}`:''}.</p><p class="small">Set ${FAMS_N[f]} : ${SET[f].t2} (2 pièces), ${SET[f].t3} (3 pièces).</p>
+  <div class="row-btn"><button class="prim" data-dun="${f}|${dunFloor}" ${S.keys<1||!S.team.length?'disabled':''}>Entrer (1 clé)</button>${tmBtn()}</div></div></div></section>`}
+
+/* ---------- arène illustrée ---------- */
+const rkImg=n=>`img/ar_rang_${{Cendre:'cendre',Fer:'fer',Sang:'sang',Os:'os',Couronne:'couronne'}[n]}.webp`;
+function arView(){const g=S.glory||0,ri=RANKS.filter(r=>g>=r[0]).length-1,r=RANKS[ri],nx=RANKS[ri+1],p=nx?(g-r[0])/(nx[0]-r[0]):1;
+ return ` <section class="panel wide arp"><div class="arh"><img class="arrk" src="${rkImg(r[1])}" alt=""><div class="arhi"><small>Rang d’arène</small><h3>${r[1]}</h3><div class="xp"><i style="width:${p*100}%;background:var(--gold)"></i></div><p class="small muted" style="margin:4px 0 0">${fmt(g)} points de gloire${nx?` · ${fmt(nx[0]-g)} avant le rang ${nx[1]}`:' · rang maximal'} · une défaite coûte 5 points</p>
+  <div class="arrks">${RANKS.map((x,i)=>`<img src="${rkImg(x[1])}" class="${i<=ri?'ok':''}" title="${x[1]} · ${x[0]} gloire" alt="">`).join('')}</div></div>
+  <div class="arht"><p class="crk">${ICO.tix} Tickets : <b>${S.tix}/5</b></p><div class="row-btn">${tmBtn()}<button data-reroll="1">Autres adversaires</button></div></div></div>
+  <div class="arposts">${arenaOpp.map((o,k)=>{const L=H[o.team[0].id];return `<div class="arpo"><div class="arpp"><img class="arpi" src="${L.look.img}" alt=""><span class="arpd d${k}">${['Facile','Moyen','Difficile'][k]}</span></div><div class="arpt"><b>${o.n}</b><small>Niv. ${o.lvl} · ${o.team.length} héros</small><div class="minis">${o.team.map(h=>`<div class="mini" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</div>`).join('')}</div><small class="arrw">+${o.g} gloire · ${fmt(o.om)} ${ICO.om}</small><button class="prim" data-arena="${k}" ${S.tix<1||!S.team.length?'disabled':''}>Combattre</button></div></div>`}).join('')}</div></section>`}
+function arVs(o,go){const me=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),ov=document.createElement('div');ov.id='arvs';
+ const row=(t,c)=>`<div class="avr ${c}">${t.map(h=>`<img src="${H[h.id].look.img}" style="border-color:${RAR[H[h.id].rar].c}" alt="">`).join('')}</div>`;
+ ov.innerHTML=`${row(me,'l')}<img class="avx" src="img/ar_vs.webp" alt="">${row(o.team,'r')}<b class="avn l">${esc(S.name||'Toi')}</b><b class="avn r">${o.n}</b>`;document.body.appendChild(ov);try{play('boom')}catch(e){}
+ setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),350);go()},1500)}
 function vFosse(){setBg(fosTab==='arena'?'img/arene.jpg':'img/bg4.jpg');daily();if(!arenaOpp)genArena();const maxF=Math.min(20,S.dfloor[dunFam]+1);if(dunFloor>maxF)dunFloor=maxF;
- $('#view').innerHTML=`<div class="pills ttabs"><button data-ftab="dun" class="${fosTab==='dun'?'on':''}">Crypte des reliques</button><button data-ftab="arena" class="${fosTab==='arena'?'on':''}">Arène</button></div><h2 style="font-size:clamp(24px,3vw,32px)">La Fosse aux serments</h2><p class="muted" style="margin:6px 0 0">${fosTab==='dun'?'5 clés de Crypte par jour, rechargées à minuit.':'5 tickets d’arène par jour, rechargés à minuit.'}</p><div class="dgrid fos">${fosTab==='dun'?` <section class="panel"><h3>Crypte des reliques</h3><p class="muted small" style="margin:0">Chaque aile donne des objets de son set, plus rares à chaque étage. Un étage de garde avec un boss tous les 5 étages. Clés : <b style="color:var(--ink)">${S.keys}/5</b>.</p>
-  <div class="pills">${FAMS.map(f=>`<button data-fam="${f}" class="${dunFam===f?'on':''}" style="color:${FAMC[f]}">${FAMS_N[f]}</button>`).join('')}</div>
-  <div class="pills">${Array.from({length:maxF},(_,k)=>k+1).slice(-8).map(f=>`<button data-floor="${f}" class="${dunFloor===f?'on':''}">Étage ${f}${f<=S.dfloor[dunFam]?' ✓':''}</button>`).join('')}</div>
-  <p class="small" style="margin:4px 0 10px">Étage ${dunFloor} : ennemis niv. ${flvl(dunFloor)}${dunFloor%5===0?', boss de garde':''}. Set ${SET[dunFam].t2} (2 pièces), ${SET[dunFam].t3} (3 pièces).</p>
-  <button class="prim" data-dun="${dunFam}|${dunFloor}" ${S.keys<1||!S.team.length?'disabled':''}>Entrer (1 clé)</button>${tmBtn()}</section>`:` <section class="panel wide"><h3>Arène</h3><p class="muted small" style="margin:0">Rang <b style="color:var(--gold)">${rank(S.glory)}</b> · ${fmt(S.glory)} points de gloire · tickets : <b style="color:var(--ink)">${S.tix}/5</b>. Une défaite coûte 5 points.</p>
-  <div class="row-btn" style="margin:8px 0">${tmBtn()}</div>${arenaOpp.map((o,k)=>`<div class="opp"><div class="minis">${o.team.map(h=>`<div class="mini" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</div>`).join('')}</div><div><b>${o.n}</b><br><span class="muted small">Niv. ${o.lvl} · ${['facile','moyen','difficile'][k]} · +${o.g} gloire, ${o.om} ombres</span>${synTxt(o.team.map(h=>h.id))?`<br><span class="syn">${synTxt(o.team.map(h=>h.id))}</span>`:''}</div><button data-arena="${k}" ${S.tix<1||!S.team.length?'disabled':''}>Combattre</button></div>`).join('')}
-  <div class="row-btn"><button data-reroll="1">Autres adversaires</button></div></section>`}</div>`}
+ $('#view').innerHTML=`<div class="pills ttabs"><button data-ftab="dun" class="${fosTab==='dun'?'on':''}">Crypte des reliques</button><button data-ftab="arena" class="${fosTab==='arena'?'on':''}">Arène</button></div><h2 style="font-size:clamp(24px,3vw,32px)">La Fosse aux serments</h2><p class="muted" style="margin:6px 0 0">${fosTab==='dun'?'5 clés de Crypte par jour, rechargées à minuit.':'5 tickets d’arène par jour, rechargés à minuit.'}</p><div class="dgrid fos">${fosTab==='dun'?crView():arView()}</div>`}
 function vDaily(){setBg('img/bg3.jpg');daily();if(!arenaOpp)genArena();const ld=S.login.streak;
- const qs=S.q.map((q,k)=>{const d=QP.find(x=>x.id===q.id),v=Math.min(d.g,S.dstat[q.id]||0);return `<div class="qst"><div><b>${d.n}</b> <span class="muted small">${v}/${d.g} · ${rwTxt(d.r)}</span></div><div class="xp"><i style="width:${v/d.g*100}%"></i></div><button data-claimq="${k}" ${q.c||v<d.g?'disabled':''}>${q.c?'Récupéré':'Récupérer'}</button></div>`}).join('');
+ const qs=S.q.map((q,k)=>{const d=QP.find(x=>x.id===q.id),v=Math.min(d.g,S.dstat[q.id]||0),ok=v>=d.g;return `<div class="dfp ${q.c?'got':ok?'ok':''}"><b>${d.n}</b><span class="dfv">${v} / ${d.g}</span><div class="xp"><i style="width:${v/d.g*100}%"></i></div><small>${rwTxt(d.r)}</small><button class="${ok&&!q.c?'prim':''}" data-claimq="${k}" ${q.c||!ok?'disabled':''}>${q.c?'Récupéré':ok?'Récupérer':'En cours'}</button>${q.c?'<img class="dfs" src="img/df_sceau.webp" alt="">':''}</div>`}).join('');
  const all=S.q.length&&S.q.every(q=>q.c);
  
  $('#view').innerHTML=trTabs('daily')+`<h2 style="font-size:clamp(24px,3vw,32px)">Chaque jour</h2><p class="muted" style="margin:6px 0 0">Trois quêtes chaque jour, la quête de la semaine et la famille de la semaine. La Crypte et l’arène sont dans la Fosse aux serments.</p>
  <div class="dgrid">
 
- <section class="panel"><h3>Quêtes du jour</h3>${qs}<div class="qst"><div><b>Toutes les quêtes</b> <span class="muted small">3 gemmes et 300 ombres</span></div><div class="xp"><i style="width:${S.q.filter(q=>q.c).length/3*100}%"></i></div><button data-claimall="1" ${!all||S.qall?'disabled':''}>${S.qall?'Récupéré':'Récupérer'}</button></div></section>
+ <section class="panel wide dfb"><div class="dfh"><div><h3>Contrats du jour</h3><p class="muted small" style="margin:0">Trois contrats affichés chaque matin à la taverne. Remplis-les tous pour ouvrir le coffre.</p></div><div class="dfc ${S.qall?'got':all?'ok':''}"><img src="img/log_coffre_${S.qall||all?'on':'off'}.webp" alt=""><div><b>${S.q.filter(q=>q.c).length} / 3 contrats</b><small>3 gemmes et 300 ombres</small><button data-claimall="1" ${!all||S.qall?'disabled':''}>${S.qall?'Récupéré':'Ouvrir'}</button></div></div></div>
+ <div class="dfboard">${qs}</div></section>
 
  ${wsaPanel()}
  ${fwPanel()}
@@ -2045,8 +2164,8 @@ function genArena(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter
  const nm=[...names].sort(()=>Math.random()-.5);arenaOpp=[0,1,2].map(k=>{const lvl=Math.max(1,Math.round(avg+[-3,-1,1][k]));const tm=[...ids].sort(()=>Math.random()-.5).slice(0,k?4:3).map((id,j)=>({uid:-(k*10+j+1),id,lvl,xp:0,ev:k===2?Math.floor(Math.random()*3):0}));
   return {n:nm[k],k,lvl,g:[12,20,30][k],om:[150,250,400][k],team:tm}})}
 function startArena(k){if((S.tix||0)<1||!arenaOpp)return;const o=arenaOpp[k];
- if(startFight({kind:'arena',k,o,title:`Arène : ${o.n}`,sub:`Équipe niv. ${o.lvl} · ${o.g} points de gloire en jeu`,bg:'img/arene.jpg',foes:o.team.map(h=>({hero:h}))})){S.tix--;save();renderRes()}}
-const RANKS=[[0,'Bronze'],[100,'Argent'],[250,'Or'],[500,'Sang']];
+ arVs(o,()=>{if(startFight({kind:'arena',k,o,title:`Arène : ${o.n}`,sub:`Équipe niv. ${o.lvl} · ${o.g} points de gloire en jeu`,bg:'img/arene.jpg',foes:o.team.map(h=>({hero:h}))})){S.tix--;save();renderRes()}})}
+const RANKS=[[0,'Cendre'],[100,'Fer'],[250,'Sang'],[500,'Os'],[900,'Couronne']];
 const rank=g=>RANKS.filter(r=>g>=r[0]).pop()[1];
 const B0={auto:false,speed:1};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/(B?B.speed:1)));
@@ -2429,7 +2548,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.claimlogin){if(!S.login.claimed){give(LOGIN[S.login.streak-1]);S.login.claimed=true;play('heal');save();renderRes();dotUpd()}return view==='shop'?vShop():vDaily()}
  if(d.claimq!==undefined){const q=S.q[+d.claimq],qd=QP.find(x=>x.id===q.id);if(!q.c&&(S.dstat[q.id]||0)>=qd.g){q.c=1;give(qd.r);play('heal');save();renderRes()}dotUpd();return vDaily()}
  if(d.claimall){if(!S.qall&&S.q.every(q=>q.c)){S.qall=1;give({gem:3,om:300});play('reveal','e');save();renderRes()}dotUpd();return vDaily()}
- if(d.ftab){fosTab=d.ftab;return vFosse()}
+ if(d.ftab){fosTab=d.ftab;return vFosse()}if(d.crw!==undefined){if(d.crw){crW=false;dunFam=d.crw;dunFloor=Math.min(20,(S.dfloor[dunFam]||0)+1);dunPg=dunFloor>10?1:0}else crW=true;return vFosse()}if(d.crpg!==undefined){dunPg=+d.crpg;const lo=dunPg*10+1,hi=Math.min(dunPg*10+10,(S.dfloor[dunFam]||0)+1);if(dunFloor<lo||dunFloor>hi)dunFloor=hi>=lo?hi:lo;return vFosse()}
  if(d.fam){dunFam=d.fam;dunFloor=Math.min(20,S.dfloor[dunFam]+1);return vFosse()}
  if(d.floor){dunFloor=+d.floor;return vFosse()}
  if(d.dun){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}const [f,n]=d.dun.split('|');return startDungeon(f,+n)}
