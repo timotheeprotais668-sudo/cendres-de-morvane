@@ -1226,6 +1226,14 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 .cnode:has(.vst)>span{top:calc(100% + 15px)}
 .stg b .vst{position:static;transform:none;display:inline-flex;vertical-align:-2px;margin-left:8px}
 .cmap .vst2{position:absolute;z-index:3;transform:translate(-50%,calc(var(--nh,3.6vw) * .1 + 18px));display:flex;pointer-events:none;width:max-content}.cmap .vst2 img{flex:none;max-width:none;min-width:16px;width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 1px 2px #000)}.cmap .vst2 img:nth-child(2){transform:translateY(-3px) scale(1.15)}
+
+.rwfly{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.rwfly img,.rwfly .rwsv{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 18px #ffd27acc) drop-shadow(0 6px 14px #000)}
+.rwfly b{margin-top:-6px;font-family:Cinzel,serif;font-size:26px;color:#fff2c8;text-shadow:0 0 12px #ffb02e,0 2px 4px #000;white-space:nowrap}
+.rwfly::before{content:'';position:absolute;left:50%;top:55px;width:220px;height:220px;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd68a66,#ffd68a1a 45%,transparent 70%);z-index:-1}
+#res .rwhit{animation:rwhit .5s ease-out}
+@keyframes rwhit{0%{transform:scale(1)}35%{transform:scale(1.35);filter:brightness(1.8) drop-shadow(0 0 8px #ffd27a)}100%{transform:scale(1)}}
+#res>span{display:inline-flex;align-items:center;gap:4px;transform-origin:center}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1698,7 +1706,7 @@ const ICO={en:'<svg viewBox="0 0 20 20"><defs><linearGradient id="nrgg" x1="0" y
 
 /* ---------- interface ---------- */
 let view='camp',selHero=null,heroOpen=false,slotPick=null,lastSum=[];
-function renderRes(){const pt=document.getElementById('ptitle');if(pt){const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);pt.textContent=(S.name?S.name+(a?' · ':''):'')+(a?a[5]:'')}try{nrgTick()}catch(e){}$('#res').innerHTML=`<span class="nrg" title="Braises : cliquer pour les raviver">${ICO.en}${S.en}<small>/${NRG_MAX}</small></span><span title="Ombres">${ICO.om}${fmt(S.om)}</span><span title="Éclats ternes">${ICO.te}${S.te}</span><span title="Éclats sanglants">${ICO.sa}${S.sa}</span><span title="Essences d’ascension">${ICO.ess}${fmt(S.ess||0)}</span><span title="Gemmes">${ICO.gem}${fmt(S.gem||0)}</span>`}
+function renderRes(){const pt=document.getElementById('ptitle');if(pt){const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);pt.textContent=(S.name?S.name+(a?' · ':''):'')+(a?a[5]:'')}try{nrgTick()}catch(e){}const rsNow={en:S.en||0,om:S.om||0,te:S.te||0,sa:S.sa||0,ess:S.ess||0,gem:S.gem||0};$('#res').innerHTML=`<span class="nrg" data-r="en" title="Braises : cliquer pour les raviver">${ICO.en}${S.en}<small>/${NRG_MAX}</small></span><span data-r="om" title="Ombres">${ICO.om}${fmt(S.om)}</span><span data-r="te" title="Éclats ternes">${ICO.te}${S.te}</span><span data-r="sa" title="Éclats sanglants">${ICO.sa}${S.sa}</span><span data-r="ess" title="Essences d’ascension">${ICO.ess}${fmt(S.ess||0)}</span><span data-r="gem" title="Gemmes">${ICO.gem}${fmt(S.gem||0)}</span>`;try{rwFly(rsNow)}catch(e){}}
 {const own=()=>new Set(S.heroes.map(h=>h.id)),nr=r=>S.heroes.filter(h=>H[h.id]&&H[h.id].rar===r).length,L=k=>(S.life||{})[k]||0,mx=a=>a.length?Math.max(...a):0,N=STG.length;
 ACH=[
 ['w1','Premier sang','Gagner un combat.',()=>[L('win'),1],{om:300}],
@@ -2873,6 +2881,25 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(d.gq!==undefined){const k=+d.gq,tq=GQT[k];if(gWeekPts()>=tq.p&&!S.gq.got.includes(k)){S.gq.got.push(k);give(tq.r);save();renderRes();toast('Récompense de guilde : '+rwTxt(tq.r));vGuild()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gmsg'){const b=document.querySelector('[data-gsend]');if(b)b.click()}});
 
+
+/* ---------- récompenses qui s'envolent vers la réserve ---------- */
+let rsPrev=null,lastTap={x:innerWidth/2,y:innerHeight/2,t:0};
+document.addEventListener('pointerdown',e=>{lastTap={x:e.clientX,y:e.clientY,t:Date.now()}},true);
+const RWIMG={om:'img/i_om.webp',te:'img/i_te.webp',sa:'img/i_sa.webp',ess:'img/i_ess.webp',gem:'img/i_gem.webp'};
+function rwFly(now){const prev=rsPrev;rsPrev={...now};if(!prev||Date.now()-lastTap.t>2500||view==='combat'||RM)return;
+ const gains=Object.keys(now).filter(k=>now[k]>prev[k]&&!(k==='en'&&now[k]-prev[k]<5)).map(k=>[k,now[k]-prev[k]]);if(!gains.length)return;
+ const cx=innerWidth/2,cy=innerHeight*.45,n=gains.length;
+ gains.forEach(([k,v],j)=>{const tgt=document.querySelector(`#res [data-r="${k}"]`);if(!tgt)return;const tr=(tgt.querySelector('svg')||tgt).getBoundingClientRect();
+  const d=document.createElement('div');d.className='rwfly';d.innerHTML=`${RWIMG[k]?`<img src="${RWIMG[k]}" alt="">`:ICO.en.replace('<svg','<svg class="rwsv"')}<b>+${fmt(v)}</b>`;document.body.appendChild(d);
+  const mx=cx+(j-(n-1)/2)*Math.min(150,innerWidth/(n+1)),my=cy,sx=lastTap.x,sy=lastTap.y,ex=tr.left+tr.width/2,ey=tr.top+tr.height/2,del=j*140;
+  const a=d.animate([
+   {transform:`translate(${sx}px,${sy}px) translate(-50%,-50%) scale(.3)`,opacity:0},
+   {transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.5)`,opacity:1,offset:.25},
+   {transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.3)`,opacity:1,offset:.52},
+   {transform:`translate(${(mx+ex)/2}px,${Math.min(my,ey)-60}px) translate(-50%,-50%) scale(.6)`,opacity:1,offset:.75},
+   {transform:`translate(${ex}px,${ey}px) translate(-50%,-50%) scale(.18)`,opacity:.9}],{duration:1900,delay:del,easing:'cubic-bezier(.45,0,.35,1)',fill:'both'});
+  const lb=d.querySelector('b');lb.animate([{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.55},{opacity:0,offset:.7},{opacity:0}],{duration:1900,delay:del,fill:'both'});
+  a.onfinish=()=>{d.remove();const t2=document.querySelector(`#res [data-r="${k}"]`);if(t2){t2.classList.remove('rwhit');void t2.offsetWidth;t2.classList.add('rwhit')}try{play('heal')}catch(e){}}})}
 
 /* ---------- farm & braises ---------- */
 let FARM=null;
