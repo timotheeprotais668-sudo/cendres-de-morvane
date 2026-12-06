@@ -948,6 +948,45 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .tband::after{display:none}
 .hsw .art,.tf img,.tf .sc,.artw .art,.rgrid.big .rc.tf img{box-shadow:0 0 14px color-mix(in srgb,var(--rc) 40%,transparent)!important}
 .cone.pko .tband{opacity:1}
+/* cadeau de connexion: autel aux cierges */
+.shlog .alt{position:relative;max-width:620px;margin:10px auto 6px}
+.shlog .altc,.shlog .altl{display:grid;grid-template-columns:repeat(6,1fr) 1.45fr;gap:2px;padding:0 11% 0 9%}
+.shlog .altc{position:relative;z-index:1;align-items:end;margin-bottom:-10.5%}
+.shlog .cd{display:flex;justify-content:center}
+.shlog .cd img{height:clamp(60px,15vw,96px);width:auto;filter:brightness(.75) saturate(.6) drop-shadow(0 4px 6px #000a)}
+.shlog .cd.cdx img{height:clamp(56px,14vw,92px);margin-bottom:-2%}
+.shlog .cd.got img{filter:drop-shadow(0 0 10px #ffb84d88) drop-shadow(0 4px 6px #000a)}
+.shlog .cd.now img{animation:cdnow 1.6s ease-in-out infinite alternate}
+@keyframes cdnow{from{filter:brightness(.85) drop-shadow(0 0 4px #c9a45a66)}to{filter:brightness(1.2) drop-shadow(0 0 16px #ffcf7a)}}
+.shlog .altb{position:relative;z-index:0;display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px #000c)}
+.shlog .altl{margin-top:-4%;position:relative;z-index:2}
+.shlog .cl{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11px;line-height:1.15}
+.shlog .cl b{font-family:Cinzel,serif;font-size:12px;color:var(--mute)}.shlog .cl.now b{color:var(--gold)}.shlog .cl.got{opacity:.55}
+.shlog .cdr{display:flex;flex-direction:column;align-items:center;gap:1px}.shlog .cdr span{display:flex;align-items:center;gap:2px;white-space:nowrap}
+@media(max-width:600px){.shlog .cl{font-size:9.5px}.shlog .cl b{font-size:10px}}
+/* marchand ambulant illustré */
+.merch .mlant{height:30px;width:auto;vertical-align:-6px;margin-right:8px;filter:drop-shadow(0 0 8px #ffb84d88)}
+.merch .mwrap{display:grid;grid-template-columns:minmax(140px,230px) 1fr;gap:16px;align-items:end;margin-top:12px}
+.merch .mpers{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.merch .mpers img{width:100%;height:auto;border-radius:10px;-webkit-mask:radial-gradient(75% 70% at 50% 42%,#000 55%,transparent 100%);mask:radial-gradient(75% 70% at 50% 42%,#000 55%,transparent 100%)}
+.merch .mq{margin:-14px 6px 0;position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#e9c27a;text-align:center;text-shadow:0 2px 6px #000}
+.merch .mstal{min-width:0}
+.merch .mgoods,.merch .mlab{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 6%}
+.merch .mgoods{position:relative;z-index:1;align-items:end;margin-bottom:-12.5%}
+.merch .mg{display:flex;justify-content:center}.merch .mg svg,.merch .mg .mglyph{width:clamp(38px,6vw,64px);height:clamp(38px,6vw,64px);filter:drop-shadow(0 6px 6px #000c)}
+.merch .mg.sold{opacity:.25;filter:grayscale(1)}
+.merch .metal{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 12px #000c)}
+.merch .mlab{margin-top:2px}.merch .ml{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;line-height:1.15}
+.merch .ml b{min-height:2.3em;display:flex;align-items:center}.merch .ml button{min-height:34px;padding:4px 8px;font-size:12px;display:flex;gap:4px;align-items:center}.merch .ml button svg{width:14px;height:14px}
+.merch .ml.sold{opacity:.5}
+@media(max-width:700px){.merch .mwrap{grid-template-columns:1fr}.merch .mpers{max-width:220px;margin:0 auto}.merch .mgoods,.merch .mlab{grid-template-columns:repeat(3,1fr)}.merch .mgoods{margin-bottom:0}.merch .metal{display:none}.merch .mlab{margin-top:8px}}
+.merch .mstal{max-width:780px}.merch .mst{position:relative}
+.merch .mgoods{position:absolute!important;left:0;right:0;bottom:33%;margin:0!important;padding:0 13% 0 12%!important}
+.merch .mlab{padding:0 13% 0 12%!important}
+.merch .mli{display:none}
+@media(max-width:700px){.merch .mst{display:none}.merch .mlab{padding:0!important}.merch .mli{display:block}.merch .mli svg,.merch .mli .mglyph{width:48px;height:48px}.merch .mq{margin-top:-8px}}
+.merch .mpers img{-webkit-mask:none!important;mask:none!important;max-height:330px;width:auto!important;margin:0 auto;filter:drop-shadow(0 8px 14px #000c)}
+.merch .mq{margin-top:4px!important}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -1397,6 +1436,7 @@ const SCENE=()=>`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice
 <g class="fog" fill="#c9a6a6"><ellipse cx="260" cy="250" rx="260" ry="16" opacity=".07"/><ellipse cx="760" cy="244" rx="320" ry="18" opacity=".07"/><ellipse cx="1180" cy="256" rx="240" ry="14" opacity=".06"/></g></svg>`;
 const GEMP={te:60,sa:400};
 const ICO={gem:'<svg viewBox="0 0 20 20"><image href="img/i_gem.webp" width="20" height="20"/></svg>',ess:'<svg viewBox="0 0 20 20"><image href="img/i_ess.webp" width="20" height="20"/></svg>',om:'<svg viewBox="0 0 20 20"><image href="img/i_om.webp" width="20" height="20"/></svg>',te:'<svg viewBox="0 0 20 20"><image href="img/i_te.webp" width="20" height="20"/></svg>',sa:'<svg viewBox="0 0 20 20"><image href="img/i_sa.webp" width="20" height="20"/></svg>'};
+['key','ckey','tix','item'].forEach(k=>ICO[k]=`<svg viewBox="0 0 20 20"><image href="img/i_${k}.webp" width="20" height="20"/></svg>`);
 
 /* ---------- interface ---------- */
 let view='camp',selHero=null,heroOpen=false,slotPick=null,lastSum=[];
@@ -1478,7 +1518,7 @@ function passClaim(){return passOn()&&S.pass.last!==today()}
 function giveHero(id){let h=S.heroes.find(x=>x.id===id);if(!h){h=addHero(id);h.asc=0;return 'nouveau héros'}if((h.ev||0)+(h.dup||0)<5){h.dup=(h.dup||0)+1;return 'écho d’éveil'}S.ess=(S.ess||0)+40;return '+40 essences'}
 function shIco(r){return Object.keys(r).map(k=>ICO[k]?ICO[k].replace('<svg','<svg width="34" height="34"'):'').join('')}
 function loginPanel(){daily();const ld=S.login.streak;return `<section class="panel shlog"><h3>Cadeau de connexion</h3><p class="muted small" style="margin:0">Jour ${ld} de la série. Chaque jour donne un éclat terne, et le jour 7 ajoute 15 gemmes.</p>
-  <div class="days">${LOGIN.map((r,k)=>`<div class="${k+1<ld||(k+1===ld&&S.login.claimed)?'got':''} ${k+1===ld?'now':''}"><b>J${k+1}</b>${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="18" height="18" style="display:block;margin:2px auto"')}${fmt(v)}</span>`).join('')}</div>`).join('')}</div>
+  <div class="alt">${(()=>{const st=k=>({got:k+1<ld||(k+1===ld&&S.login.claimed),now:k+1===ld,last:k===LOGIN.length-1});return `<div class="altc">${LOGIN.map((r,k)=>{const q=st(k);return `<div class="cd ${q.got?'got':''} ${q.now?'now':''} ${q.last?'cdx':''}"><img src="img/${q.last?'log_coffre_':'log_cierge_'}${q.got?'on':'off'}.webp" alt=""></div>`}).join('')}</div><img class="altb" src="img/log_autel.webp" alt=""><div class="altl">${LOGIN.map((r,k)=>{const q=st(k);return `<div class="cl ${q.got?'got':''} ${q.now?'now':''}"><b>J${k+1}</b><span class="cdr">${Object.entries(r).map(([kk,v])=>`<span title="${rwTxt({[kk]:v})}">${ICO[kk].replace('<svg','<svg width="15" height="15"')}${fmt(v)}</span>`).join('')}</span></div>`}).join('')}</div>`})()}</div>
   <button class="prim" data-claimlogin="1" ${S.login.claimed?'disabled':''}>${S.login.claimed?'Déjà récupéré aujourd’hui':'Récupérer : '+rwTxt(LOGIN[ld-1])}</button></section>`}
 function vShop(){setBg('img/hub.jpg');S.buys=S.buys||{};const hs=shopHeroes(),po=passOn(),pc=passClaim();
  const card=(it,title,sub)=>`<div class="shc">${SHI[it.id]?`<img class="shimg" src="img/sh_${SHI[it.id]}.webp" alt="">`:`<div class="shi">${shIco(it.r)}</div>`}${it.tag?`<span class="shtag">${it.tag}</span>`:''}<b>${title||rwTxt(it.r)}</b>${sub?`<small>${sub}</small>`:''}<button class="prim" data-buy="${it.id}" ${it.once&&S.buys[it.id]?'disabled':''}>${it.once&&S.buys[it.id]?'Déjà acheté':chf(it.p)}</button></div>`;
@@ -1750,13 +1790,14 @@ function fwPanel(){const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:
 
 /* ---------- marchand ambulant ---------- */
 const srng=seed=>{let x=Math.abs(Math.floor(seed))%2147483647||1;return()=>(x=x*16807%2147483647)/2147483647};
-const MPOOL=[{n:'1 éclat terne',ic:'te',g:{te:1},c:{om:3000}},{n:'1 éclat sanglant',ic:'sa',g:{sa:1},c:{gem:60}},{n:'6 essences',ic:'ess',g:{ess:6},c:{om:2200}},{n:'15 essences',ic:'ess',g:{ess:15},c:{gem:20}},{n:'2 clés de Crypte',ic:'key',g:{keys:2},c:{om:900}},{n:'2 tickets d’arène',ic:'tix',g:{tix:2},c:{om:900}},{n:'1 clé du Gouffre',ic:'key',g:{ckeys:1},c:{gem:15}},{n:'6 000 ombres',ic:'om',g:{om:6000},c:{gem:25}},{n:'Objet épique ou mieux',ic:'item',it:1,c:{om:4500}},{n:'Objet légendaire',ic:'item',it:2,c:{gem:90}}];
+const MPOOL=[{n:'1 éclat terne',ic:'te',g:{te:1},c:{om:3000}},{n:'1 éclat sanglant',ic:'sa',g:{sa:1},c:{gem:60}},{n:'6 essences',ic:'ess',g:{ess:6},c:{om:2200}},{n:'15 essences',ic:'ess',g:{ess:15},c:{gem:20}},{n:'2 clés de Crypte',ic:'key',g:{keys:2},c:{om:900}},{n:'2 tickets d’arène',ic:'tix',g:{tix:2},c:{om:900}},{n:'1 clé du Gouffre',ic:'ckey',g:{ckeys:1},c:{gem:15}},{n:'6 000 ombres',ic:'om',g:{om:6000},c:{gem:25}},{n:'Objet épique ou mieux',ic:'item',it:1,c:{om:4500}},{n:'Objet légendaire',ic:'item',it:2,c:{gem:90}}];
 const MSLOT=8*3600e3,mrrC=()=>Math.min(50,10+10*S.mer.rr);
 function merch(){const sl=Math.floor(Date.now()/MSLOT);if(!S.mer||S.mer.s!==sl)S.mer={s:sl,b:[],rr:0};const r=srng(sl*97+S.mer.rr*131+7),p=[...MPOOL],o=[];while(o.length<6&&p.length)o.push(p.splice(Math.floor(r()*p.length),1)[0]);return o}
 const mIco=k=>ICO[k]||`<b class="mglyph">${{key:'⚿',tix:'⚔',item:'⚒'}[k]||'✦'}</b>`;
 const costTxt=c=>c.om?`${fmt(c.om)} ${ICO.om}`:`${c.gem} ${ICO.gem}`;
 function merchPanel(){const o=merch(),lf=MSLOT-(Date.now()%MSLOT),h=Math.floor(lf/36e5),m=Math.floor(lf%36e5/6e4);
- return `<section class="panel merch"><div class="mhead"><div><h3>Le marchand ambulant</h3><p class="muted small" style="margin:0">Il repart dans ${h} h ${m} min avec d’autres marchandises. Tout se paie en monnaie du jeu.</p></div><button data-mrr="1" ${(S.gem||0)<mrrC()?'disabled':''}>Autres marchandises · ${mrrC()} ${ICO.gem}</button></div><div class="mgrid">${o.map((x,k)=>{const sold=S.mer.b.includes(k),can=x.c.om?S.om>=x.c.om:(S.gem||0)>=x.c.gem;return `<div class="mcard ${sold?'sold':''}"><div class="mic">${mIco(x.ic)}</div><b>${x.n}</b><button ${sold||!can?'disabled':''} data-mbuy="${k}">${sold?'Vendu':costTxt(x.c)}</button></div>`}).join('')}</div></section>`}
+ return `<section class="panel merch"><div class="mhead"><div><h3><img class="mlant" src="img/mer_lanterne.webp" alt="">Le marchand ambulant</h3><p class="muted small" style="margin:0">Il repart dans ${h} h ${m} min avec d’autres marchandises. Tout se paie en monnaie du jeu.</p></div><button data-mrr="1" ${(S.gem||0)<mrrC()?'disabled':''}>Autres marchandises · ${mrrC()} ${ICO.gem}</button></div><div class="mwrap"><div class="mpers"><img src="img/mer_perso.webp" alt=""><p class="mq">« ${MQ[Math.floor(Date.now()/MSLOT)%MQ.length]} »</p></div><div class="mstal"><div class="mst"><img class="metal" src="img/mer_etal.webp" alt=""><div class="mgoods">${o.map((x,k)=>`<div class="mg ${S.mer.b.includes(k)?'sold':''}">${mIco(x.ic)}</div>`).join('')}</div></div><div class="mlab">${o.map((x,k)=>{const sold=S.mer.b.includes(k),can=x.c.om?S.om>=x.c.om:(S.gem||0)>=x.c.gem;return `<div class="ml ${sold?'sold':''}"><span class="mli">${mIco(x.ic)}</span><b>${x.n}</b><button ${sold||!can?'disabled':''} data-mbuy="${k}">${sold?'Vendu':costTxt(x.c)}</button></div>`}).join('')}</div></div></div></section>`}
+const MQ=['Tout a un prix, même ton ombre.','Je ne reste jamais longtemps au même endroit.','Ces clés ouvrent des portes que tu ne devrais pas ouvrir.','Ne demande pas d’où vient la marchandise.','Les morts ne marchandent pas. Toi, si.'];
 function mBuy(k){const o=merch(),x=o[k];if(!x||S.mer.b.includes(k))return;if(x.c.om){if(S.om<x.c.om)return;S.om-=x.c.om}else{if((S.gem||0)<x.c.gem)return;S.gem-=x.c.gem}S.mer.b.push(k);
  if(x.it){let it;for(let t=0;t<60;t++){it=genItem(Math.max(2,Math.floor(S.prog/2)),null,x.it===2?1:.3);if(RAR[it.rar].i>=x.it+1)break}S.inv.push(it);toast('Acheté : '+it.n)}else{give(x.g);toast('Acheté : '+x.n)}play('heal');save();renderRes();vShop()}
 /* ---------- événements ---------- */
@@ -1878,7 +1919,7 @@ function summon(k,n){n=n||1;if(summoning||S[k]<n)return;S[k]-=n;summoning=true;t
  const res=rs.map(r=>pull(r,k)),best=res.reduce((a,b)=>RAR[b.rar].i>RAR[a.rar].i?b:a);save();renderRes();
  sumCine(k,n,res,best)}
 const famI=(f,c='fico')=>`<img class="${c}" src="img/fam_${f}.webp" alt="">`;
-const SHI={pass:'pass',p_nov:'p_nov',p_vei:'p_vei',p_sei:'p_sei',g80:'g80',g500:'g500',g1200:'g1200',g2600:'g2600',g7000:'g7000',te10:'te10',sa1:'sa1',sa5:'sa5',om20:'om20',om100:'om100',es100:'es500',es500:'es500'};
+const SHI={pass:'pass',p_nov:'p_nov',p_vei:'p_vei',p_sei:'p_sei',g80:'g80',g500:'g500',g1200:'g1200',g2600:'g2600',g7000:'g7000',te10:'te10',sa1:'sa1',sa5:'sa5',om20:'om20',om100:'om100',es100:'es100',es500:'es500'};
 function skIco(s){const f=t=>(s.fx||[]).some(x=>x.t===t),ally=s.tg==='aa'||s.tg==='s';
  if(s.rez)return 'soin_g';if(s.heal)return s.tg==='aa'?'soin_g':'soin';if(s.cleanse&&ally)return 'cleanse';if(s.shield||f('shield'))return 'bouclier';
  if(ally){if(f('atkup'))return 'atkup';if(f('spdup'))return 'spdup';if(f('regen'))return 'regen';if(s.cleanse)return 'cleanse';return 'atkup'}
