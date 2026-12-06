@@ -943,9 +943,9 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 /* cadre: une seule bande entre le cadre et l'illustration */
 .hsw .tmat,.hsw .tf i.tmat,.tf i.tmat,.tmat{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--mc) 22%,#16100f),#070506 70%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 35%,transparent),inset 0 0 18px #000!important;filter:none!important}
 .hsw .art,.tf img,.tf .sc,.artw .art,.rgrid.big .rc.tf img{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--rc) 80%,#fff 10%),0 0 14px color-mix(in srgb,var(--rc) 45%,transparent),0 6px 18px #000a!important}
-/* bande intérieure gravée */
-.tf i.tband,.tband{position:absolute;left:-5.06%;top:-3.7%;width:110.1%;height:107.4%;z-index:2!important;pointer-events:none;background:url(img/bande.webp) center/100% 100% no-repeat;isolation:isolate;filter:drop-shadow(0 2px 4px #000c)}
-.tband::after{content:'';position:absolute;inset:0;background:var(--mc);-webkit-mask:url(img/bande.webp) center/100% 100% no-repeat;mask:url(img/bande.webp) center/100% 100% no-repeat;mix-blend-mode:color;opacity:.25}
+/* bande intérieure gravée v2: épaisse, noire */
+.tf i.tband,.tband{position:absolute;left:-10%;top:-7.5%;width:120%;height:115%;z-index:2!important;pointer-events:none;background:none;box-sizing:border-box;border:1px solid transparent;border-image:url(img/bande.webp) 40 39 39 39;border-image-width:7.8% 9.6%;border-image-repeat:stretch;filter:brightness(.5) contrast(1.15) drop-shadow(0 0 3px #000)}
+.tband::after{display:none}
 .hsw .art,.tf img,.tf .sc,.artw .art,.rgrid.big .rc.tf img{box-shadow:0 0 14px color-mix(in srgb,var(--rc) 40%,transparent)!important}
 .cone.pko .tband{opacity:1}
 </style></head><body>
