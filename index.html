@@ -1091,6 +1091,41 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .fstage.hot .fsp{left:47.5%;bottom:47.5%}
 .fstage .fvap{bottom:36%!important}
 .fib .fil{left:52%!important;top:33%!important;width:24%!important;transform:translate(-50%,-50%) rotate(-32deg) scaleY(.85)!important}
+.vic-body{display:flex;gap:18px;align-items:flex-start;margin:16px 0 20px}
+.vic-body .vic-loot{flex:1;margin:0;align-content:start}
+.vic-card{flex:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:fadeup .5s 1.8s backwards}
+.vcard{position:relative;width:118px;aspect-ratio:3/4;margin:12px 0 14px}
+.vcard>img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:8px;display:block}
+.vcard .tourf{display:block}
+.vic-card b{font-family:Cinzel,serif;color:#f3dfb0;font-size:14px;line-height:1.15;text-align:center}
+.vic-card small{font-size:11px;color:#9e8a6a;letter-spacing:.06em;text-align:center}
+.vlit{gap:12px}
+.vlit .vit{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:7px;border:2px solid var(--rc);box-shadow:0 0 12px color-mix(in srgb,var(--rc) 45%,transparent);overflow:hidden;background:#0008;font-size:22px;color:var(--rc)}
+.vlit .vit .iico{width:100%;height:100%;border:0;border-radius:0}
+.vlit b{display:block;font-family:Cinzel,serif;font-size:14px}
+.vlit small{display:block;font-size:11px;color:#9e8a6a}
+@media (max-width:640px){.vic-body{flex-direction:column;align-items:center}.vic-body .vic-loot{width:100%}}
+.modal:has(.vic-col.def){background:radial-gradient(ellipse at 50% 40%,#2a0a0ecc,#000000f5 70%)}
+.vic-col.def .vic-main{border-color:#8a2a2a99;box-shadow:0 0 0 5px #0009,0 0 0 6px #8a2a2a40,0 0 80px #8a1a1a26,0 30px 80px #000}
+.vic-col.def .vic-main::before,.vic-col.def .vic-main::after{border-color:#9a3a3a}
+.vic-col.def .vic-ban{filter:grayscale(.9) brightness(.62) drop-shadow(0 14px 22px #000c)}
+.vic-col.def h2{background:linear-gradient(#f4e4e0 10%,#c9524a 55%,#5a1414);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px #a0202080) drop-shadow(0 2px 0 #000)}
+.vic-col.def .vic-stars img{filter:grayscale(1) brightness(.55)}
+.def-q{font-style:italic;color:#b8a49a;margin:6px 0 4px;font-size:14px}
+.def-pen{color:#e06a5a;font-weight:700;margin:2px 0}
+.def-team{display:flex;justify-content:center;gap:10px;margin:14px 0 16px}
+.dft{position:relative;width:64px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;border:2px solid color-mix(in srgb,var(--rc) 45%,#222);transform:rotate(var(--r));animation:dfall .7s cubic-bezier(.3,1.4,.5,1) backwards}
+.dft img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) brightness(.5) contrast(1.1)}
+.dft::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,#3a0606cc)}
+.dft em{position:absolute;left:0;right:0;bottom:3px;z-index:1;font-style:normal;font-size:10px;text-align:center;color:#d8c0b8;font-family:Cinzel,serif}
+@keyframes dfall{from{opacity:0;transform:translateY(-14px) rotate(0)}}
+.def-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px;text-align:left}
+.def-tips button{display:flex;gap:10px;align-items:center;padding:9px 10px;background:linear-gradient(90deg,#8a2a2a1c,#ffffff05);border:1px solid #8a3a3a50;border-radius:5px;min-height:0;font-weight:400}
+.def-tips button:hover{border-color:#c9524a}
+.def-tips b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#0007;border:1px solid #9a3a3a80;color:#e0a090;font-size:14px}
+.def-tips span{text-align:left;font-size:13px;line-height:1.2;color:#e8d8cc}
+.def-tips small{display:block;font-size:11px;color:#9e8a7a;margin-top:2px}
+@media (max-width:640px){.def-tips{grid-template-columns:1fr}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
@@ -2397,25 +2432,26 @@ async function loop(b){
   upd();await doSkill(u,act.sk,act.t);await counters();await phases();endTurn(u,act.sk);if(u.anc){b.bt++;upd()}if(u.extra){u.extra=0;if(u.hp>0){u.tm=Math.max(u.tm,1000);flt(u,'Insatiable','info')}}upd();await sleep(450)}}
 function endTurn(u,used){u.cd=u.cd.map((c,i)=>i===used?c:Math.max(0,c-1));u.fx.forEach(f=>f.d--);u.fx=u.fx.filter(f=>f.d>0)}
 function giveXp(xp,lines){S.team.forEach(uid=>{const h=S.heroes.find(x=>x.uid===uid);if(!h)return;h.xp+=xp;let up=0;while(h.lvl<maxL(h)&&h.xp>=need(h.lvl)){h.xp-=need(h.lvl);h.lvl++;up++}if(h.lvl>=maxL(h))h.xp=0;if(up)lines.push(`${H[h.id].n} passe niveau ${h.lvl}`)})}
+const itWin=it=>`<span class="vit" style="--rc:${RAR[it.rar].c}">${ico(it)||'✦'}</span><span><b style="color:${RAR[it.rar].c}">${it.n}</b><small>${RAR[it.rar].n} · ${SLN[it.slot]}</small></span>`;
 const itLine=it=>`${ico(it).replace('class="iico"','class="iico sm"')}<span style="color:${RAR[it.rar].c}">${it.n}</span> (${SLN[it.slot].toLowerCase()}, set ${FAMS_N[it.fam]}, ${stTxt(it)})`;
 function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lines=[],btns='',head='Victoire',extra='';
  const alive=b.units.filter(u=>u.side==='a'&&u.hp>0).length,tot=b.units.filter(u=>u.side==='a').length,stars=alive===tot?3:alive*2>=tot?2:1;
  if(r==='win'){track('win');{const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};if(S.team.map(u=>S.heroes.find(x=>x.uid===u)).filter(x=>x&&H[x.id].fac===f).length>=2)S.fw.n++}if(S.tut<2&&c.kind==='camp')S.tut=2;
   if(c.kind==='camp'){const dd=c.diff||0,D=DIF[dd],st=STG[c.si],first=c.si>=pg(dd),om=Math.round((120+35*c.si)*D.r),xp=Math.round((70+23*c.si)*D.r);S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);
    if(st.boss)track('boss');
-   if(Math.random()<.75+dd*.1){const it=genItem(Math.round(c.si/2)+dd*5,null,D.b);S.inv.push(it);lines.push(itLine(it))}
+   if(Math.random()<.75+dd*.1){const it=genItem(Math.round(c.si/2)+dd*5,null,D.b);S.inv.push(it);lines.push(itWin(it))}
    if(dd&&Math.random()<.5){const e=1+dd;S.ess+=e;lines.push(`${e} essences d’ascension`)}
    if(first){spg(dd,c.si+1);if(st.boss){S.te++;lines.push('1 éclat terne (boss final vaincu)')}}
    const fin=first&&c.si===STG.length-1;if(first&&c.si===23&&!dd)extra='<p>Azhrak est tombé. Trois nouveaux chapitres s’ouvrent, et le Cauchemar aussi.</p>';if(fin){head=dd===2?'L’Enfer est vaincu':'Morvane respire';extra=dd<2?`<p>Le Colosse est tombé, la campagne est terminée. La difficulté <b style="color:${DIF[dd+1].c}">${DIF[dd+1].n}</b> est maintenant ouverte dans la Campagne : mêmes lieux, ennemis bien plus forts, meilleures récompenses.</p>`:'<p>Vous avez terminé la campagne dans sa difficulté la plus dure. Respect.</p>'}
    btns=`${c.si+1<STG.length&&c.si+1<=pg(dd)?`<button class="prim" data-stage="${c.si+1}">Niveau suivant</button>`:''}<button data-stage="${c.si}">Rejouer</button><button data-go="camp">Campagne</button>`}
   else if(c.kind==='dun'){const om=80+30*c.f,xp=50+30*c.f;S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);track('dun');
-   const n=Math.random()<.35?2:1;for(let k=0;k<n;k++){const it=genItem(c.f*.75,c.fam,.08+c.f*.012);S.inv.push(it);lines.push(itLine(it))}
+   const n=Math.random()<.35?2:1;for(let k=0;k<n;k++){const it=genItem(c.f*.75,c.fam,.08+c.f*.012);S.inv.push(it);lines.push(itWin(it))}
    {const e=2+Math.floor(c.f/6);S.ess+=e;lines.push(`${e} essences d’ascension`)}
    if(c.f>S.dfloor[c.fam]){S.dfloor[c.fam]=c.f;lines.push(`Étage ${c.f+1} débloqué dans l’aile ${FAMS_N[c.fam]}`)}
    btns=`${c.f<20&&S.keys>0?`<button class="prim" data-dun="${c.fam}|${c.f+1}">Étage suivant (1 clé)</button>`:''}<button data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Rejouer (1 clé)</button><button data-go="fosse" data-ft="dun">La Crypte</button>`}
   else if(c.kind==='tower'){track('tower');const first=c.f>(S.tower||0);giveXp(60+25*c.f,lines);
    if(first){S.tower=c.f;const r=trew(c.f);if(r.om)S.om+=r.om;if(r.gem)S.gem=(S.gem||0)+r.gem;if(r.ess)S.ess+=r.ess;lines.push(trTxt(r));
-    if(r.relic){const it=genItem(10+c.f/2,null,1);it.n=['Couronne des Damnés','Lame du Dixième Cercle','Suaire de la Tour','Cœur du Sommet'][(c.f/10-1)%4];it.rar='l';it.st=Object.fromEntries(Object.entries(it.st).map(([k,v])=>[k,Math.round(v*1.3)]));it.sub=genSub('l',it.lv);S.inv.push(it);lines.push(itLine(it))}
+    if(r.relic){const it=genItem(10+c.f/2,null,1);it.n=['Couronne des Damnés','Lame du Dixième Cercle','Suaire de la Tour','Cœur du Sommet'][(c.f/10-1)%4];it.rar='l';it.st=Object.fromEntries(Object.entries(it.st).map(([k,v])=>[k,Math.round(v*1.3)]));it.sub=genSub('l',it.lv);S.inv.push(it);lines.push(itWin(it))}
     if(r.hero){const own=new Set(S.heroes.map(h=>h.id)),pool=POOL.l.filter(id=>!own.has(id)),id=rnd(pool.length?pool:POOL.l);let nm;if(pool.length){addHero(id).asc=0;nm=`${H[id].n} rejoint vos rangs`}else{const x=pull('l','sa');nm=`${H[x.h.id].n} (${x.note})`}lines.push(`<b style="color:${RAR.l.c}">${nm}</b>`)}
     if(c.f===50){head='Le sommet';extra='<p>Vous avez vaincu la Tour des Damnés. Peu de héros de Morvane peuvent en dire autant.</p>'}}
    else{S.om+=100;lines.push('100 ombres')}
@@ -2428,13 +2464,14 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
    btns=`<button class="prim" data-go="fosse" data-ft="arena">Retour à l’arène</button>`}
   save();
   const al=b.units.filter(u=>u.side==='a'),mvp=al.slice().sort((x,y)=>(y.dd||0)-(x.dd||0))[0],mid=mvp&&H[mvp.pas]?mvp.pas:null,mimg=mid?(UCUT[mid]?`img/u_${mid}.webp`:`img/${mid}.jpg`):'';
-  {const lv=lines.filter(l=>/ passe niveau /.test(l));if(lv.length>1){const i=lines.indexOf(lv[0]);lines=lines.filter(l=>!lv.includes(l));lines.splice(i,0,'Niveau supérieur : '+lv.map(l=>l.replace(/ passe niveau (\d+)/,' ($1)')).join(', '))}}
+  lines=lines.filter(l=>!/ passe niveau /.test(l));const mh=mid&&S.heroes.find(h=>h.id===mid),vcard=mh?`<div class="vic-card"><div class="vcard" style="--rc:${RAR[H[mid].rar].c}"><img src="${H[mid].look.img}" alt="">${tourF(H[mid].rar,H[mid].look.img)}</div><b>${H[mid].n}</b><small>Héros du combat${mvp.dd?` · ${fmt(Math.round(mvp.dd))} dégâts`:''}</small></div>`:'';
   const vli=l=>{const t=l.replace(/<[^>]+>/g,'');return /ombre/.test(t)?ICO.om:/essence/.test(t)?ICO.ess:/gemme/.test(t)?ICO.gem:/éclat/i.test(t)?ICO.te:/XP/.test(t)?'<b>XP</b>':/niveau|étage/i.test(t)?'▲':/gloire|dégâts/.test(t)?'⚔':/coffre/.test(t)?'◆':'✦'};
-  html=`${mimg?`<div class="vic-mvp"><img src="${mimg}" alt=""></div>`:''}<div class="vic-col"><div class="vic-rays"></div><div class="vic-main"><div class="vic-ban"><h2>${head}</h2></div><small class="vic-st">${c.title||''}</small><div class="stars vic-stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<span class="vsl"><img src="img/vic_etoile_vide.webp" alt="">${k<stars?'<img class="on" src="img/vic_etoile.webp" alt="">':''}</span>`).join('')}</div>${mvp&&mvp.dd?`<div class="vic-mvpn"><span>Héros du combat</span><b>${mvp.n}</b> · ${fmt(Math.round(mvp.dd))} dégâts</div>`:''}${extra}<div class="vic-loot">${lines.map((l,k)=>`<div class="vl" style="animation-delay:${2.1+k*.12}s"><span class="vli">${vli(l)}</span><span>${l}</span></div>`).join('')}</div><div class="row-btn">${btns}</div></div></div>`}
+  html=`<div class="vic-col"><div class="vic-rays"></div><div class="vic-main"><div class="vic-ban"><h2>${head}</h2></div><small class="vic-st">${c.title||''}</small><div class="stars vic-stars" title="${stars} étoile(s) : ${alive}/${tot} héros debout">${[0,1,2].map(k=>`<span class="vsl"><img src="img/vic_etoile_vide.webp" alt="">${k<stars?'<img class="on" src="img/vic_etoile.webp" alt="">':''}</span>`).join('')}</div>${extra}<div class="vic-body">${vcard}<div class="vic-loot">${lines.map((l,k)=>/class="vit"/.test(l)?`<div class="vl vlit" style="animation-delay:${2.1+k*.12}s">${l}</div>`:`<div class="vl" style="animation-delay:${2.1+k*.12}s"><span class="vli">${vli(l)}</span><span>${l}</span></div>`).join('')}</div></div><div class="row-btn">${btns}</div></div></div>`}
  else{if(c.kind==='arena'){S.glory=Math.max(0,S.glory-5);arenaOpp=null;save()}
   btns=c.kind==='camp'?`<button class="prim" data-stage="${c.si}">Réessayer</button><button data-go="heros">Héros</button><button data-go="camp">Campagne</button>`:c.kind==='dun'?`<button class="prim" data-dun="${c.fam}|${c.f}" ${S.keys<1?'disabled':''}>Réessayer (1 clé)</button><button data-go="heros">Héros</button><button data-go="fosse" data-ft="dun">La Crypte</button>`:`<button class="prim" data-go="fosse" data-ft="arena">Retour à l’arène</button><button data-go="heros">Héros</button>`;
-  html=`<h2>Défaite</h2><p class="muted">${c.kind==='arena'?'−5 points de gloire. ':''}Montez vos niveaux, améliorez votre équipement, cherchez des synergies de famille, puis revenez.</p><div class="row-btn">${btns}</div>`}
- renderRes();$('#mbox').innerHTML=html;$('#mbox').className='mbox '+r+(r==='win'?' vic':'');
+  const fal=b.units.filter(u=>u.side==='a'&&H[u.pas]),DQ=['Les morts de Morvane ne gardent pas rancune. Leurs maîtres, si.','La terre d’Ourle est patiente. Elle vous attendra.','Ce soir, les corbeaux mangent bien.','Relevez-vous. Eux l’ont bien fait.','On ne gagne pas contre la nuit. On la repousse, un peu.'];
+  html=`<div class="vic-col def"><div class="vic-main"><div class="vic-ban"><h2>Défaite</h2></div><small class="vic-st">${c.title||''}</small><div class="stars vic-stars">${[0,1,2].map(()=>`<span class="vsl"><img src="img/vic_etoile_vide.webp" alt=""></span>`).join('')}</div><p class="def-q">« ${rnd(DQ)} »</p>${c.kind==='arena'?'<p class="def-pen">−5 points de gloire</p>':''}<div class="def-team">${fal.map((u,k)=>`<span class="dft" style="--rc:${RAR[H[u.pas].rar].c};--r:${(k-(fal.length-1)/2)*4}deg;animation-delay:${.4+k*.12}s"><img src="${H[u.pas].look.img}" alt=""><em>${H[u.pas].n.split(' ')[0]}</em></span>`).join('')}</div><div class="def-tips"><button data-go="heros"><b>▲</b><span>Monter les niveaux<small>Infuser et ascensionner</small></span></button><button data-go="inv"><b>⚒</b><span>Renforcer l’équipement<small>Améliorer, compléter les sets</small></span></button><button data-go="heros"><b>✦</b><span>Chercher des synergies<small>2 héros d’une même famille ou plus</small></span></button></div><div class="row-btn">${btns}</div></div></div>`}
+ renderRes();$('#mbox').innerHTML=html;$('#mbox').className='mbox '+r+' vic';
  const stNext=r==='win'&&c.kind==='camp'&&!(c.diff||0)&&sto(c.si)&&sto(c.si).o&&!(S.seen||{})['o'+stk(c.si)];
  const mtok=String(Math.random());$('#mbox').dataset.t=mtok;const openM=()=>{if($('#mbox').dataset.t!==mtok)return;play(r);$('#modal').classList.remove('hide')};
  if(stNext){S.seen=S.seen||{};S.seen['o'+stk(c.si)]=1;save();setTimeout(()=>showStory(sto(c.si).o,`img/bg${STG[c.si].ch+1}.jpg`,openM),700)}else openM()}
