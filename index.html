@@ -1126,11 +1126,88 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .def-tips span{text-align:left;font-size:13px;line-height:1.2;color:#e8d8cc}
 .def-tips small{display:block;font-size:11px;color:#9e8a7a;margin-top:2px}
 @media (max-width:640px){.def-tips{grid-template-columns:1fr}}
+
+.arreal{display:inline-block;margin:2px 0;padding:1px 9px;border-radius:10px;background:#4a1410;border:1px solid #2a0806;color:#f6e2c0;font-weight:700;font-size:11px;letter-spacing:.04em}
+.clm{max-width:520px}
+.clst{display:inline-block;padding:3px 10px;border-radius:12px;background:#ffffff10;font-size:13px}.clst.ok{color:#8fd08a;background:#2a4a2a60}.clst.ko{color:#e8907a;background:#4a2a2a60}
+.clcode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 6px;padding:12px 14px;border:1px dashed #c9a45a80;border-radius:6px;background:#c9a45a0f}
+.clcode small{flex-basis:100%;color:#9e8a6a;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-family:Cinzel,serif}
+.clcode b{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.12em;color:#f3dfb0;flex:1}
+.clh{margin:18px 0 6px;font-size:15px}
+.clrest{display:flex;gap:8px}.clrest input{flex:1;min-width:0;padding:9px 12px;border-radius:5px;border:1px solid var(--line);background:#0008;color:inherit;font:16px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.rkw{max-width:860px;margin:0 auto;padding-bottom:90px}
+.rkhead{text-align:center}.rkhead h2{margin-bottom:2px}
+.rktabs{justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.rkpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin:0 0 16px}
+.rkp{position:relative;text-align:center;padding:16px 10px 14px;border-radius:8px;background:linear-gradient(180deg,#1d1418ee,#0c080bf2);border:1px solid var(--pc);box-shadow:0 0 30px color-mix(in srgb,var(--pc) 22%,transparent),inset 0 0 0 1px #0008;display:flex;flex-direction:column;align-items:center;gap:2px;animation:fadeup .45s backwards}
+.rkp.p1{--pc:#e2c27a;padding-top:22px;animation-delay:.1s}.rkp.p2{--pc:#b8c4cc}.rkp.p3{--pc:#c08050;animation-delay:.2s}
+.rkpi{position:relative;width:84px;height:84px;margin-bottom:8px}.rkp.p1 .rkpi{width:104px;height:104px}
+.rkpi img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:50%;border:3px solid var(--pc);box-shadow:0 0 18px color-mix(in srgb,var(--pc) 50%,transparent)}
+.rkp.p1 .rkpi::before{content:'♛';position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:26px;color:#e2c27a;text-shadow:0 0 12px #e2c27a}
+.rkn{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#1a1012;font:700 15px Cinzel,serif;box-shadow:0 2px 6px #000}
+.rkp b{font-family:Cinzel,serif;font-size:15px;color:#f3dfb0;line-height:1.15}.rkp em{font-style:normal;font-family:Cinzel,serif;font-size:20px;color:var(--pc);margin-top:4px}.rkp small{font-size:11px;color:#9e8a6a}.rkp small.rkt{color:#c9a45a;font-style:italic}
+.rkp.me,.rkr.me{outline:2px solid #6aa0c8;outline-offset:2px}
+.rkgi{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--pc,#c9a45a);font-size:34px;color:var(--pc,#c9a45a);background:#0006}.rkgi.sm{width:38px;height:38px;font-size:18px;border-width:2px;flex:none}
+.rklist{display:flex;flex-direction:column;gap:5px}
+.rkr,.rkme{display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:6px;background:linear-gradient(90deg,#1d1418e6,#0c080bd9);border:1px solid #c9a45a26}
+.rkr img,.rkme img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #c9a45a60;flex:none}
+.rkk{width:34px;text-align:center;font-family:Cinzel,serif;color:#9e8a6a;font-size:14px;flex:none}
+.rkm{flex:1;min-width:0}.rkm b{display:block;color:#eadcc0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkm small{display:block;font-size:11px;color:#9e8a6a}
+.rkr em,.rkme em{font-style:normal;font-family:Cinzel,serif;color:#e2c27a;font-size:15px}
+.rkme{position:sticky;bottom:10px;margin-top:14px;border-color:#6aa0c8aa;background:linear-gradient(90deg,#14202aee,#0c0c12f2);box-shadow:0 8px 30px #000c}.rkme .rkk{color:#a8d0f0}.rkme button{min-height:0;padding:5px 10px;font-size:12px}
+@media (max-width:640px){.rkpod{gap:6px}.rkpi{width:60px;height:60px}.rkp.p1 .rkpi{width:74px;height:74px}.rkp b{font-size:12px}.rkp em{font-size:16px}.rkme button{display:none}}
+
+/* ---------- téléphone en paysage ---------- */
+@media (orientation:landscape) and (max-height:520px){
+ #topbar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:6;background:#0d0b0fe6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(10px,env(safe-area-inset-left)) 0 max(10px,env(safe-area-inset-left));height:44px}
+ #topbar header{position:static;flex:1;min-width:0;flex-wrap:nowrap;padding:0!important;border:0;background:none;backdrop-filter:none;gap:8px}
+ #topbar header h1{font-size:14px;white-space:nowrap;letter-spacing:.02em}
+ #topbar header h1 small{display:none}
+ #menu{margin:0 4px!important;padding:3px 8px;min-height:0;font-size:11px}
+ #topbar .res{flex-wrap:nowrap;gap:8px;font-size:11.5px;margin-left:auto;overflow:hidden}
+ #topbar .res img,#topbar .res svg{width:15px;height:15px}
+ #nav{display:flex;align-items:center;gap:4px;padding:0;border:0;background:none;margin:0;flex:none}
+ #nav button{min-height:0;padding:5px 9px;font-size:11.5px;letter-spacing:.02em}
+ #nav #where,#nav .navsp{display:none}
+ #nav .navhub{font-size:0;padding:5px 9px}#nav .navhub .navsig{font-size:14px}#nav .navhub .dot{font-size:0}
+ #setb{font-size:0!important;padding:5px 9px!important}#setb::first-letter{font-size:14px}
+ main{padding-top:8px;padding-bottom:16px}
+ h2{font-size:20px}
+ /* combat */
+ body.v-combat main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:auto minmax(0,1fr);column-gap:10px;height:calc(100dvh - 44px);padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));overflow:hidden}
+ body.v-combat .bt-top{grid-column:1/-1;margin:0 0 4px;flex-wrap:nowrap}
+ body.v-combat .bt-top h2{font-size:16px;white-space:nowrap}
+ body.v-combat .bt-top .muted{display:none}
+ body.v-combat .bt-top .ctrl button{min-height:0;padding:4px 10px;font-size:12px}
+ body.v-combat .field.bleed{grid-column:1;grid-row:2;min-height:0;height:100%;padding:4px;gap:4px;align-content:space-between}
+ body.v-combat .uc{flex:0 0 clamp(58px,calc((100dvh - 150px)*.31),120px)!important;padding:3px}
+ body.v-combat .urow{gap:8px}
+ body.v-combat .uc .un{font-size:10.5px;padding:2px 1px 1px}
+ body.v-combat .uc .bar{height:5px}
+ body.v-combat .mid{font-size:12px;min-height:16px}
+ body.v-combat .skills{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;margin:0;gap:6px;max-width:none}
+ body.v-combat .log{display:none}
+ body.v-hub main{padding:0}
+ body.v-hub .hub{width:min(100%,calc((100dvh - 44px)*16/9));margin:0 auto;border-radius:0}
+ .hlab{padding:2px 8px 3px}.hlab b{font-size:11px}.hlab small{font-size:8.5px;letter-spacing:.08em}
+ .hnext{display:none!important}
+ .mbox.vic{zoom:.58}
+ #modal{overflow-y:auto}
+ #nav .navhub{display:flex;align-items:center;gap:0}
+}
+.rotq{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 40%,#2a1a0c,#050305 75%)}
+.rotq .rph{width:64px;height:104px;border:3px solid #e2c27a;border-radius:12px;position:relative;animation:rotq 2.2s ease-in-out infinite}
+.rotq .rph::after{content:'';position:absolute;left:50%;bottom:6px;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:#e2c27a}
+@keyframes rotq{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rotq b{font-family:Cinzel,serif;font-size:20px;color:#f3dfb0}.rotq p{color:#b8a48a;font-size:14px;max-width:300px;margin:0}
+.rotq button{margin-top:6px}
+@media (orientation:portrait) and (max-width:600px) and (pointer:coarse){body:not(.rotok) .rotq{display:flex}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> Carte de Morvane<span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
+<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> Carte de Morvane<span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
 <main id="view"></main>
+<div class="rotq" id="rotq"><div class="rph"></div><b>Tourne ton téléphone</b><p>Morvane se joue à l’horizontale. Les combats et la carte y sont bien plus lisibles.</p><button class="ghost" data-rotok="1">Continuer quand même</button></div>
 
 <div class="modal hide" id="modal"><div class="mbox" id="mbox"></div></div>
 <script>
@@ -1485,7 +1562,7 @@ const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+(h.ev+(h.dup||0))*2+Math.flo
 let S;const KEY='cendres-morvane-v1';
 function fresh(){S={om:400,te:3,sa:1,gem:0,heroes:[],team:[],inv:[],prog:0,nid:1,tut:0,st8:1};['tibalt','grisaille','corbeau'].forEach(id=>addHero(id));S.team=S.heroes.map(h=>h.uid)}
 function addHero(id){const h={uid:S.nid++,id,lvl:1,xp:0,ev:0};S.heroes.push(h);return h}
-function save(){try{achCheck()}catch(e){}if(S)S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{achCheck()}catch(e){}if(S)S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{clSoon()}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.heroes)fresh();
 {const now=Date.now();if(S.last){const h=Math.min(12,(now-S.last)/36e5);if(h>=.25){const p=Math.floor((S.prog||0)/2),o=S.off||{om:0,xp:0,h:0};o.h=Math.min(12,o.h+h);o.om=Math.round(Math.min(12*(40+12*p),o.om+h*(40+12*p)));o.xp=Math.round(Math.min(12*(30+10*p),o.xp+h*(30+10*p)));S.off=o}}S.last=now}
@@ -1687,14 +1764,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 const HUB=[['camp','Porte des Brumes','Campagne',20,25,'img/bg1.jpg'],['tower','La Tour sans fin','Tour',55,31,'img/bg6.jpg'],['fosse','Fosse aux serments','Donjons et arène',82,28,'img/bg4.jpg'],
  ['heros','Le Feu de camp','Héros',17,56,null],['inv','Puits aux âmes','Invocation',51,58,'img/i_sa.webp'],['invent','L’Enclume noire','Inventaire',85,58,'img/i_plastron.jpg'],
  ['codex','Bibliothèque engloutie','Codex',17,90,'img/i_reliquaire.jpg'],['shop','Autel des offrandes','Boutique',52,92,'img/i_gem.webp'],['daily','Jardin des stèles','Défis, succès, événement',84,90,'img/i_oeil.jpg']];
-const HUBN=Object.fromEntries(HUB.map(x=>[x[0],x[1]]));HUBN.combat='Combat';HUBN.guild='Quartier des guildes';HUBN.event='Jardin des stèles';HUBN.ach='Jardin des stèles';
+const HUBN=Object.fromEntries(HUB.map(x=>[x[0],x[1]]));HUBN.combat='Combat';HUBN.rank='Classement';HUBN.guild='Quartier des guildes';HUBN.event='Jardin des stèles';HUBN.ach='Jardin des stèles';
 let hubImg=null;
 function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).id];setBg(hubImg||'img/bg5.jpg');
  const dot={daily:claimable()||evClaim()||!!(ACH&&ACH.some(x=>(S.ach||{})[x[0]]===1)),shop:passClaim()||loginClaim()};const pulse=(S.tut||0)<=1?'camp':S.tut===2?'inv':'';
  $('#view').innerHTML=`<div class="hub ${hubImg?'img':''}" style="${hubImg?`background-image:url('${hubImg}')`:''}"><div class="hubfog"></div>
   ${HUB.map(([v,n,sub,x,y,img])=>`<button class="hspot ${pulse===v?'pulse':''}" data-v="${v}" style="left:${x}%;top:${y}%"><span class="hmed" style="background-image:url('${img||(av?av.look.img:'')}')"></span>${dot[v]?'<i class="hdot"></i>':''}<span class="hlab"><b>${n}</b><small>${sub}</small></span></button>`).join('')}<button class="hnext" data-v="guild"><small>Vers le</small><b>Quartier des guildes</b><i>›</i></button></div>`}
 (function(){const im=new Image();im.onload=()=>{hubImg='img/hub.jpg';if(view==='hub')vHub()};im.src='img/hub.jpg'})();
-function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v;{const w=document.getElementById('where');if(w)w.textContent=v==='hub'?'':(HUBN[v]||'')}musicMood(v);({hub:vHub,shop:vShop,camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild,fosse:vFosse,event:vEvent}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
+function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v+(document.body.classList.contains('rotok')?' rotok':'');{const w=document.getElementById('where');if(w)w.textContent=v==='hub'?'':(HUBN[v]||'')}musicMood(v);({hub:vHub,shop:vShop,camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild,fosse:vFosse,event:vEvent,rank:vRank}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
 const hc=(h,extra='')=>{const b=H[h.id];return `<button class="hc ${extra}" data-uid="${h.uid}" style="border-color:${RAR[b.rar].c}">${S.team.includes(h.uid)?'<span class="tag">Équipe</span>':''}<span class="pw">${portrait(b.look,b.aff)}</span><div class="hn">${b.n}</div><div class="hm"><span class="aff" style="color:${AFF[b.aff].c}">${AFF[b.aff].n}</span> · Niv. ${h.lvl}${h.ev?` · Éveil ${h.ev}`:''}</div></button>`};
 let campCh=null;
 const WMAP={img:'img/monde.jpg',pos:[[11,74],[23.5,51],[52,53],[39,27],[69,27],[88,15]]};
@@ -2014,7 +2091,7 @@ function arView(){const g=S.glory||0,ri=RANKS.filter(r=>g>=r[0]).length-1,r=RANK
  return ` <section class="panel wide arp"><div class="arh"><img class="arrk" src="${rkImg(r[1])}" alt=""><div class="arhi"><small>Rang d’arène</small><h3>${r[1]}</h3><div class="xp"><i style="width:${p*100}%;background:var(--gold)"></i></div><p class="small muted" style="margin:4px 0 0">${fmt(g)} points de gloire${nx?` · ${fmt(nx[0]-g)} avant le rang ${nx[1]}`:' · rang maximal'} · une défaite coûte 5 points</p>
   <div class="arrks">${RANKS.map((x,i)=>`<img src="${rkImg(x[1])}" class="${i<=ri?'ok':''}" title="${x[1]} · ${x[0]} gloire" alt="">`).join('')}</div></div>
   <div class="arht"><p class="crk">${ICO.tix} Tickets : <b>${S.tix}/5</b></p><div class="row-btn">${tmBtn()}<button data-reroll="1">Autres adversaires</button></div></div></div>
-  <div class="arposts">${arenaOpp.map((o,k)=>{const L=H[o.team[0].id];return `<div class="arpo"><div class="arpp"><img class="arpi" src="${L.look.img}" alt=""><span class="arpd d${k}">${['Facile','Moyen','Difficile'][k]}</span></div><div class="arpt"><b>${o.n}</b><small>Niv. ${o.lvl} · ${o.team.length} héros</small><div class="minis">${o.team.map(h=>`<div class="mini" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</div>`).join('')}</div><small class="arrw">+${o.g} gloire · ${fmt(o.om)} ${ICO.om}</small><button class="prim" data-arena="${k}" ${S.tix<1||!S.team.length?'disabled':''}>Combattre</button></div></div>`}).join('')}</div></section>`}
+  <div class="arposts">${arenaOpp.map((o,k)=>{const L=H[o.team[0].id];return `<div class="arpo"><div class="arpp"><img class="arpi" src="${L.look.img}" alt=""><span class="arpd d${k}">${['Facile','Moyen','Difficile'][k]}</span></div><div class="arpt"><b>${esc(o.n)}</b>${o.real?`<span class="arreal">Joueur · ${fmt(o.gl)} gloire</span>`:''}<small>Niv. ${o.lvl} · ${o.team.length} héros${o.real?` · ${fmt(o.pow)} puissance`:''}</small><div class="minis">${o.team.map(h=>`<div class="mini" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(H[h.id].look,H[h.id].aff)}</div>`).join('')}</div><small class="arrw">+${o.g} gloire · ${fmt(o.om)} ${ICO.om}</small><button class="prim" data-arena="${k}" ${S.tix<1||!S.team.length?'disabled':''}>Combattre</button></div></div>`}).join('')}</div></section>`}
 function arVs(o,go){const me=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),ov=document.createElement('div');ov.id='arvs';
  const row=(t,c)=>`<div class="avr ${c}">${t.map(h=>`<img src="${H[h.id].look.img}" style="border-color:${RAR[H[h.id].rar].c}" alt="">`).join('')}</div>`;
  ov.innerHTML=`${row(me,'l')}<img class="avx" src="img/ar_vs.webp" alt="">${row(o.team,'r')}<b class="avn l">${esc(S.name||'Toi')}</b><b class="avn r">${o.n}</b>`;document.body.appendChild(ov);try{play('boom')}catch(e){}
@@ -2184,7 +2261,7 @@ function sumCine(k,n,res,best){
 let B=null,bid=0;
 const has=(u,t)=>u.fx.some(f=>f.t===t);
 function mkU(side,base,lvl,mod,i){const m=1+.07*(lvl-1);return {ph:mod.boss&&base.ph?base.ph.map(x=>({...x})):null,i,side,n:base.n,aff:base.aff,look:base.look,lvl,maxhp:Math.round(base.hp*m*mod.hp),atk:base.atk*m*mod.atk,def:base.def*m*mod.def,spd:base.spd+mod.spd,sk:base.sk,cd:base.sk.map(()=>0),fx:[],tm:Math.random()*200,boss:mod.boss,id:base.id,mech:mod.boss?base.mech:null,mt:0,acc:lvl*.8,res:lvl*.8+(mod.boss?15:0)}}
-function heroUnit(h,side,i){const s=stats(h);const u=mkU(side,H[h.id],1,{hp:1,atk:1,def:1,spd:0},i);Object.assign(u,{lvl:h.lvl,maxhp:s.hp,atk:s.atk,def:s.def,spd:s.spd,uid:h.uid,xcrit:s.x.crit||0,xls:s.x.ls||0,acc:s.x.acc||0,res:s.x.res||0});u.tm+=s.x.tm||0;u.pas=h.id;u.pt=(PAS[h.id]||[])[2];if(u.pt==='start_tm')u.tm+=300;if(u.pt==='leech')u.xls+=.15;if(u.pt==='crit')u.xcrit+=.15;return u}
+function heroUnit(h,side,i){const s=stats(h,h._its);const u=mkU(side,H[h.id],1,{hp:1,atk:1,def:1,spd:0},i);Object.assign(u,{lvl:h.lvl,maxhp:s.hp,atk:s.atk,def:s.def,spd:s.spd,uid:h.uid,xcrit:s.x.crit||0,xls:s.x.ls||0,acc:s.x.acc||0,res:s.x.res||0});u.tm+=s.x.tm||0;u.pas=h.id;u.pt=(PAS[h.id]||[])[2];if(u.pt==='start_tm')u.tm+=300;if(u.pt==='leech')u.xls+=.15;if(u.pt==='crit')u.xcrit+=.15;return u}
 function startFight(cfg){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);if(!team.length)return false;
  const units=[];team.forEach(h=>units.push(heroUnit(h,'a',units.length)));applySyn(units);
  const foes=[];cfg.foes.forEach(f=>{const u=f.hero?heroUnit(f.hero,'e',units.length+foes.length):mkU('e',f.base,f.lvl,f.mod||{hp:1,atk:1,def:1,spd:0},units.length+foes.length);foes.push(u)});applySyn(foes);units.push(...foes);
@@ -2199,15 +2276,15 @@ let dunFam='suaire',dunFloor=1,arenaOpp=null;
 const flvl=f=>1+f*2;
 function startDungeon(fam,f){if((S.keys||0)<1)return;const n=f%5===0?3:Math.min(4,2+Math.ceil(f/4));
  const foes=Array.from({length:n},(_,k)=>f%5===0&&k===0?{base:EN[BOSSES[(f/5-1)%3]],lvl:flvl(f)+1,mod:{hp:2.2,atk:1.05,def:1.05,spd:4,boss:1}}:{base:EN[rnd(REG)],lvl:flvl(f)});
- if(startFight({kind:'dun',fam,f,title:`Crypte des reliques, étage ${f}`,sub:`Aile ${FAMS_N[fam]} · objets du set ${FAMS_N[fam]}${f%5===0?' · étage de garde':''}`,bg:3,foes})){S.keys--;save();renderRes()}}
+ if(startFight({kind:'dun',fam,f,title:`Crypte des reliques, étage ${f}`,bgx:`img/cb_${fam}.jpg`,sub:`Aile ${FAMS_N[fam]} · objets du set ${FAMS_N[fam]}${f%5===0?' · étage de garde':''}`,bg:3,foes})){S.keys--;save();renderRes()}}
 function startClan(){if((S.ckeys||0)<1)return;const id=clanId(),e=EN[id],team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),avg=team.length?team.reduce((a,h)=>a+h.lvl,0)/team.length:1,lvl=Math.round(avg+5);
  const base={...e,n:e.n.split(',')[0]+' l’Ancien'};
- if(startFight({kind:'clan',title:`Boss de clan : ${base.n}`,sub:'15 tours du boss. Chaque point de dégât compte pour la semaine.',bg:3,foes:[{base,lvl,mod:{hp:1,atk:1.05,def:.85,spd:8,boss:1}}]})){
+ if(startFight({kind:'clan',bgx:`img/cb_gouffre_${id}.jpg`,title:`Boss de clan : ${base.n}`,sub:'15 tours du boss. Chaque point de dégât compte pour la semaine.',bg:3,foes:[{base,lvl,mod:{hp:1,atk:1.05,def:.85,spd:8,boss:1}}]})){
   const u=B.units.find(x=>x.side==='e');u.vhp=u.maxhp*25;u.maxhp=u.hp=2e7;u.anc=1;u.res+=40;u.ph=null;B.bt=0;S.ckeys--;save();renderRes();renderBattle()}}
 function genArena(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);const avg=team.length?team.reduce((a,h)=>a+h.lvl,0)/team.length:1;const ids=Object.keys(H);
  const names=['Seigneur Vosk','Dame Ilse','Le Banni','Hrolf Cendre-Noire','Sœur Agathe','Mordrek','La Tisseuse','Corvin le Pâle','Baronne Sel','Ulric Fend-Tombe'];
  const nm=[...names].sort(()=>Math.random()-.5);arenaOpp=[0,1,2].map(k=>{const lvl=Math.max(1,Math.round(avg+[-3,-1,1][k]));const tm=[...ids].sort(()=>Math.random()-.5).slice(0,k?4:3).map((id,j)=>({uid:-(k*10+j+1),id,lvl,xp:0,ev:k===2?Math.floor(Math.random()*3):0}));
-  return {n:nm[k],k,lvl,g:[12,20,30][k],om:[150,250,400][k],team:tm}})}
+  return {n:nm[k],k,lvl,g:[12,20,30][k],om:[150,250,400][k],team:tm}});arReal()}
 function startArena(k){if((S.tix||0)<1||!arenaOpp)return;const o=arenaOpp[k];
  arVs(o,()=>{if(startFight({kind:'arena',k,o,title:`Arène : ${o.n}`,sub:`Équipe niv. ${o.lvl} · ${o.g} points de gloire en jeu`,bg:'img/arene.jpg',foes:o.team.map(h=>({hero:h}))})){S.tix--;save();renderRes()}})}
 const RANKS=[[0,'Cendre'],[100,'Fer'],[250,'Sang'],[500,'Os'],[900,'Couronne']];
@@ -2215,7 +2292,7 @@ const rank=g=>RANKS.filter(r=>g>=r[0]).pop()[1];
 const B0={auto:false,speed:1};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/(B?B.speed:1)));
 const card=u=>`<div class="uc ${u.side==='e'?'foe':'ally'} ${u.boss?'boss':''} ${u.anc?'anc':''}" id="u${u.i}" data-i="${u.i}"><div class="pw">${portrait(u.look,u.aff)}</div><div class="un">${u.n} <small>${u.lvl}</small></div><div class="bar hp"><i></i><em></em></div><div class="bar tm"><i></i></div><div class="fxs"></div></div>`;
-function renderBattle(){const c=B.cfg;setBg(typeof c.bg==='string'?c.bg:`img/bg${c.bg}.jpg`);document.body.className='v-combat';musicMood('combat');
+function renderBattle(){const c=B.cfg;setBg(c.bgok?c.bgx:typeof c.bg==='string'?c.bg:`img/bg${c.bg}.jpg`);if(c.bgx&&!c.bgok&&!c.bgtry){c.bgtry=1;const im=new Image(),bb=B;im.onload=()=>{c.bgok=1;if(B===bb)setBg(c.bgx)};im.src=c.bgx}document.body.className='v-combat'+(document.body.classList.contains('rotok')?' rotok':'');musicMood('combat');
 
  $('#view').innerHTML=`<div class="bt-top"><div><h2>${c.title}</h2><span class="muted small">${c.sub}</span>${c.kind==='clan'?'<div id="clanc" class="clanc"></div>':''}</div><div class="ctrl"><button id="bAuto" class="${B.auto?'on':''}">Auto</button><button id="bSpd">×${B.speed}</button><button id="bFlee">Fuir</button></div></div>
  <div class="field bleed" id="field"><img class="bgimg" src="${typeof c.bg==='string'?c.bg:'img/bg'+c.bg+'.jpg'}" alt=""><div class="vfx" id="vfx"></div><div class="urow" id="foeRow">${B.units.filter(u=>u.side==='e').map(card).join('')}</div><div class="mid" id="mid"></div><div class="urow">${B.units.filter(u=>u.side==='a').map(card).join('')}</div></div>
@@ -2660,8 +2737,17 @@ function sbImpl(){let sb=null,uid=null,subs=[];
  const load=()=>new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>ko(new Error('script'));document.head.appendChild(s)});
  const chk=r=>{if(r.error)throw r.error;return r.data};
  return {
-  async init(){if(!SB_URL||!SB_KEY)throw new Error('config');await load();sb=window.supabase.createClient(SB_URL,SB_KEY);let {data}=await sb.auth.getSession();if(!data.session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;data=r.data}uid=(data.session||data).user.id;return uid},
+  init(){return this._ip||(this._ip=this._init().catch(e=>{this._ip=null;throw e}))},
+  async _init(){if(!SB_URL||!SB_KEY)throw new Error('config');await load();sb=window.supabase.createClient(SB_URL,SB_KEY);let {data}=await sb.auth.getSession();if(!data.session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;data=r.data}uid=(data.session||data).user.id;return uid},
   uid:()=>uid,
+  async saveGet(){return chk(await sb.from('saves').select('code,data,updated_at').eq('user_id',uid).maybeSingle())},
+  async savePut(code,data){return chk(await sb.from('saves').upsert({user_id:uid,code,data,updated_at:new Date().toISOString()},{onConflict:'user_id'}))},
+  async restore(code){return chk(await sb.rpc('restore_save',{p_code:code}))},
+  async playerPut(row){return chk(await sb.from('players').upsert({user_id:uid,...row,updated_at:new Date().toISOString()},{onConflict:'user_id'}))},
+  async top(col,flt){let q=sb.from('players').select('user_id,nick,title,av,pow,glory,tower,camp,crypt,clan_dmg,clan_week,heroes,leg');if(flt)q=q.eq(flt[0],flt[1]);return chk(await q.order(col,{ascending:false}).limit(100))},
+  async rankOf(col,v,flt){let q=sb.from('players').select('user_id',{count:'exact',head:true}).gt(col,v);if(flt)q=q.eq(flt[0],flt[1]);const r=await q;if(r.error)throw r.error;return (r.count||0)+1},
+  async opps(g){return chk(await sb.from('players').select('user_id,nick,title,av,glory,pow,team').neq('user_id',uid).not('team','is',null).gte('glory',Math.max(0,g-250)).lte('glory',g+350).order('updated_at',{ascending:false}).limit(40))},
+  async guildTop(w){return chk(await sb.rpc('guild_top',{w}))},
   async me(){return chk(await sb.from('members').select('*').eq('user_id',uid).maybeSingle())},
   async list(){return chk(await sb.from('guilds').select('id,name,motto,created_at,members(count)').order('created_at',{ascending:false}).limit(50)).map(g=>({...g,n:(g.members&&g.members[0]&&g.members[0].count)||0}))},
   async guild(id){return chk(await sb.from('guilds').select('*').eq('id',id).single())},
@@ -2739,8 +2825,80 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gmsg'){const b=document.querySelector('[data-gsend]');if(b)b.click()}});
 
 
+/* ---------- sauvegarde en ligne ---------- */
+var CL={st:'idle',at:0,err:'',t:null,busy:false};
+const genCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));return [...r].map(x=>A[x%31]).join('').replace(/(.{4})(?=.)/g,'$1-')};
+function pRow(){const tm=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);
+ return {nick:(S.name||'Commandant').slice(0,18)||'Commandant',title:a?a[5]:'',av:S.avatar&&H[S.avatar]?S.avatar:(tm[0]&&tm[0].id)||null,pow:tm.reduce((x,h)=>x+power(h),0),glory:S.glory||0,tower:S.tower||0,
+  camp:(S.prog||0)+((S.pd||[])[1]||0)+((S.pd||[])[2]||0),crypt:Object.values(S.dfloor||{}).reduce((x,y)=>x+(y||0),0),clan_dmg:S.clan&&S.clan.week===wk()?Math.round(S.clan.dmg||0):0,clan_week:wk(),
+  heroes:new Set(S.heroes.map(h=>h.id)).size,leg:new Set(S.heroes.filter(h=>H[h.id]&&H[h.id].rar==='l').map(h=>h.id)).size,
+  team:tm.map(h=>({id:h.id,lvl:h.lvl,ev:h.ev||0,asc:h.asc||0,its:S.inv.filter(i=>i.on===h.uid).map(i=>({...i,uid:undefined,on:undefined}))}))}}
+async function clStart(){if(CL.st!=='idle'||window.__NET_MOCK)return;CL.st='loading';try{await NET.init();S.cloud=S.cloud||{};const r=await NET.saveGet();
+  if(r&&r.data&&r.data.heroes&&(r.data.last||0)>(S.last||0)+60000){S=r.data;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}location.reload();return}
+  if(r&&r.code)S.cloud.code=r.code;if(!S.cloud.code)S.cloud.code=genCode();CL.st='on';await clPush()}catch(e){CL.st='off';CL.err=(e&&(e.message||e.code))||String(e);console.warn('sauvegarde',e)}clDraw()}
+function clSoon(){if(CL.st!=='on')return;clearTimeout(CL.t);CL.t=setTimeout(clPush,20000)}
+async function clPush(){if(CL.st!=='on'||CL.busy)return;CL.busy=true;clearTimeout(CL.t);try{try{await NET.savePut(S.cloud.code,S)}catch(e){if(e&&e.code==='23505'){S.cloud.code=genCode();await NET.savePut(S.cloud.code,S)}else throw e}
+  CL.at=Date.now();CL.err='';try{await NET.playerPut(pRow())}catch(e){console.warn('profil',e)}}catch(e){CL.err=(e&&(e.message||e.code))||String(e);console.warn('sauvegarde',e)}CL.busy=false;clDraw()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.st==='on')clPush()});
+setTimeout(clStart,2500);
+const ago=t=>{const d=(Date.now()-t)/1000;return d<60?'à l’instant':d<3600?`il y a ${Math.round(d/60)} min`:`il y a ${Math.round(d/3600)} h`};
+function clModal(){$('#mbox').className='mbox clm';$('#mbox').innerHTML=`<button class="xclose" data-closem="1" aria-label="Fermer">×</button><h2>Sauvegarde en ligne</h2><div id="clbody"></div>`;clDraw();$('#modal').classList.remove('hide')}
+function clDraw(){const b=document.getElementById('clbody');if(!b)return;const code=S.cloud&&S.cloud.code;
+ const st=CL.st==='on'?(CL.err?`<span class="clst ko">Erreur de synchronisation</span>`:`<span class="clst ok">Synchronisée ${CL.at?ago(CL.at):''}</span>`):CL.st==='loading'?'<span class="clst">Connexion…</span>':`<span class="clst ko">Hors ligne</span>`;
+ b.innerHTML=`<p>${st}</p>${CL.st==='on'&&code?`<div class="clcode"><small>Ton code de récupération</small><b id="clc">${code}</b><button data-clcopy="1">Copier</button></div>
+ <p class="muted small">Note ce code quelque part. Sur un autre téléphone, ou si ton navigateur est vidé, entre-le ci-dessous pour retrouver ta partie, ta guilde et ton classement.</p>`:CL.st==='off'?`<p class="muted small">${/saves|players|relation|schema/i.test(CL.err)?'Le serveur n’a pas encore les tables de sauvegarde.':'Impossible de joindre le serveur. Ta partie reste enregistrée sur cet appareil.'}</p><div class="row-btn"><button data-clretry="1">Réessayer</button></div>`:''}
+ ${CL.st==='on'?`<h3 class="clh">Récupérer une partie</h3><div class="clrest"><input id="clin" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" spellcheck="false"><button data-clrest="1">Restaurer</button></div><p id="clmsg" class="small muted">Ta partie actuelle sur cet appareil sera remplacée.</p>
+ <div class="row-btn"><button class="prim" data-clsync="1">Synchroniser maintenant</button></div>`:''}`}
+let clConf=null;
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='cloudb'){const sp=document.getElementById('setp');if(sp)sp.classList.add('hide');return clModal()}
+ if(d.clcopy){try{await navigator.clipboard.writeText(S.cloud.code);t.textContent='Copié'}catch(err){}return}
+ if(d.clretry){CL.st='idle';clDraw();return clStart()}
+ if(d.clsync){t.disabled=true;await clPush();return}
+ if(d.clrest){const i=document.getElementById('clin'),m=document.getElementById('clmsg'),c=(i.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){m.textContent='Le code a 12 caractères, par exemple K7QM-2PZX-9RTA.';return}
+  if(c===S.cloud.code){m.textContent='C’est déjà le code de cette partie.';return}
+  if(clConf!==c){clConf=c;m.innerHTML='<b style="color:#e06a5a">Ta partie actuelle sera remplacée. Clique encore sur Restaurer pour confirmer.</b>';return}
+  t.disabled=true;m.textContent='Récupération…';try{const data=await NET.restore(c);if(!data||!data.heroes){m.textContent='Aucune partie avec ce code.';t.disabled=false;clConf=null;return}
+   CL.st='idle';clearTimeout(CL.t);S=data;S.cloud={code:c};S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S));m.textContent='Partie récupérée. Rechargement…';setTimeout(()=>location.reload(),700)}catch(err){m.textContent='Erreur : '+(err.message||err);t.disabled=false}return}
+});
+
+/* ---------- classement ---------- */
+const RKC=[['pow','Puissance','puissance d’équipe'],['glory','Arène','gloire'],['tower','Tour','étage'],['camp','Campagne','étapes'],['crypt','Crypte','étages cumulés'],['clan_dmg','Boss de clan','dégâts cette semaine'],['leg','Collection','légendaires'],['guild','Guildes','points de la semaine']];
+let rkTab='pow';const RK={};
+async function rkLoad(k,force){const c=RK[k];if(c&&!force&&(c.loading||Date.now()-c.t<60000))return;RK[k]={...(c||{}),loading:true};
+ try{await NET.init();if(CL.st==='on')await clPush();let rows,me=null,pos=null;
+  if(k==='guild'){rows=(await NET.guildTop(wk())).map(g=>({nick:g.name,v:+g.pts,sub:`${g.n} membre${g.n>1?'s':''}`,gid:g.id}))}
+  else{const flt=k==='clan_dmg'?['clan_week',wk()]:null;rows=(await NET.top(k,flt)).map(r=>({...r,v:+r[k]}));const mine=pRow(),mv=k==='clan_dmg'?mine.clan_dmg:mine[k];me={nick:mine.nick,v:mv,av:mine.av};pos=await NET.rankOf(k,mv,flt)}
+  RK[k]={t:Date.now(),rows,me,pos}}catch(e){RK[k]={t:Date.now(),err:(e&&(e.message||e.code))||String(e),rows:[]}}if(view==='rank'&&rkTab===k)vRank()}
+function vRank(){setBg('img/bg5.jpg');const c=RK[rkTab],K=RKC.find(x=>x[0]===rkTab),uid=NET.uid&&NET.uid();if(!c||(!c.rows&&!c.err))rkLoad(rkTab);
+ const img=r=>r.av&&H[r.av]?H[r.av].look.img:'img/i_gem.webp',val=r=>fmt(r.v||0),isMe=r=>uid&&r.user_id===uid;
+ const rows=c&&c.rows||[],pod=rows.slice(0,3),rest=rows.slice(3);
+ const podH=[1,0,2].filter(i=>pod[i]).map(i=>{const r=pod[i];return `<div class="rkp p${i+1} ${isMe(r)?'me':''}"><div class="rkpi">${rkTab==='guild'?'<span class="rkgi">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkn">${i+1}</span></div><b>${esc(r.nick)}</b>${r.title?`<small class="rkt">${esc(r.title)}</small>`:''}<em>${val(r)}</em><small>${r.sub||K[2]}</small></div>`}).join('');
+ const list=rest.map((r,k)=>`<div class="rkr ${isMe(r)?'me':''}"><span class="rkk">${k+4}</span>${rkTab==='guild'?'<span class="rkgi sm">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkm"><b>${esc(r.nick)}</b>${r.title?`<small>${esc(r.title)}</small>`:r.sub?`<small>${r.sub}</small>`:''}</span><em>${val(r)}</em></div>`).join('');
+ const meBar=c&&c.me&&c.pos?`<div class="rkme"><span class="rkk">${c.pos}</span><img src="${img(c.me)}" alt=""><span class="rkm"><b>${esc(c.me.nick)}</b><small>Ta place</small></span><em>${fmt(c.me.v||0)}</em><button data-rkname="1" class="ghost">Changer de nom</button></div>`:'';
+ $('#view').innerHTML=`<section class="rkw"><div class="rkhead"><h2>Classement de Morvane</h2><p class="muted small">${rkTab==='clan_dmg'||rkTab==='guild'?'Remis à zéro chaque lundi.':'Mis à jour à chaque synchronisation.'}</p></div>
+ <div class="pills rktabs">${RKC.map(x=>`<button data-rktab="${x[0]}" class="${x[0]===rkTab?'on':''}">${x[1]}</button>`).join('')}</div>
+ ${!c||c.loading&&!c.rows?'<p class="lore">Les crieurs comptent les noms…</p>':c.err?`<section class="panel"><p>Le classement n’est pas joignable pour l’instant.</p><p class="muted small">${/players|guild_top|relation|schema|function/i.test(c.err)?'Le serveur n’a pas encore les tables du classement.':'Vérifie ta connexion internet.'}</p><div class="row-btn"><button data-rkre="1">Réessayer</button></div></section>`:!rows.length?'<p class="lore">Personne n’est encore inscrit ici. Sois le premier.</p>':`<div class="rkpod">${podH}</div><div class="rklist">${list}</div>`}
+ ${meBar}</section>`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.rktab){rkTab=d.rktab;vRank();return}
+ if(d.rkre){rkLoad(rkTab,true);return}
+ if(d.rkname){const n=prompt('Ton nom dans Morvane (18 caractères max.)',S.name||'');if(n&&n.trim()){S.name=n.trim().slice(0,18);save();Object.keys(RK).forEach(k=>delete RK[k]);clPush().then(()=>rkLoad(rkTab,true))}return}
+});
+
+/* ---------- arène : vrais joueurs ---------- */
+async function arReal(){if(window.__NET_MOCK)return;const mine=arenaOpp;try{await NET.init();const all=(await NET.opps(S.glory||0)).filter(o=>Array.isArray(o.team)&&o.team.length&&o.team.every(h=>H[h.id]));if(!all.length||arenaOpp!==mine)return;
+  const myP=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean).reduce((x,h)=>x+power(h),0)||1,used=new Set();
+  const pick=(lo,hi)=>{const c=all.filter(o=>!used.has(o.user_id)&&o.pow>=myP*lo&&o.pow<myP*hi);if(!c.length)return null;const o=c[Math.floor(Math.random()*c.length)];used.add(o.user_id);return o};
+  [[0,.55,.92],[1,.92,1.12],[2,1.12,1.6]].forEach(([k,lo,hi])=>{const o=pick(lo,hi);if(!o)return;const lvl=Math.round(o.team.reduce((x,h)=>x+h.lvl,0)/o.team.length);
+   mine[k]={n:o.nick,k,lvl,g:[12,20,30][k],om:[150,250,400][k],real:1,gl:o.glory,pow:o.pow,team:o.team.slice(0,4).map((h,j)=>({uid:-(k*10+j+1),id:h.id,lvl:h.lvl,xp:0,ev:h.ev||0,asc:h.asc||0,_its:(h.its||[]).filter(i=>i&&i.slot&&i.st)}))}});
+  if(view==='fosse'&&fosTab==='arena'&&!B)vFosse()}catch(e){console.warn('arène',e)}}
+
+try{if(sessionStorage.getItem('rotok'))document.body.classList.add('rotok')}catch(e){}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rotok]');if(!t)return;document.body.classList.add('rotok');try{sessionStorage.setItem('rotok','1')}catch(err){}});
 /* ---------- plein écran au premier clic ---------- */
-(function(){const de=document.documentElement;document.addEventListener('click',function f(e){if(e.target&&e.target.id==='fs')return;document.removeEventListener('click',f);if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}})})();
+(function(){const de=document.documentElement;document.addEventListener('click',function f(e){if(e.target&&e.target.id==='fs')return;document.removeEventListener('click',f);if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});r&&r.then&&r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}})})();
 go('hub');showHome();
 }
 </script></body></html>
