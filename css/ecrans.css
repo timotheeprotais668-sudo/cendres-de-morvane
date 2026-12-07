@@ -203,8 +203,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .tcard .minis{display:flex;gap:6px;margin:6px 0}
 @media(max-width:760px){.tower{grid-template-columns:1fr}.tcard{position:static;order:-1}.tfloors{grid-template-columns:repeat(5,1fr)}}
 .ucut{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;animation:fadein .15s}
-.ucut .us1,.ucut .us2{position:absolute;left:-10%;right:-10%;height:34%;top:33%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fc) 55%,#000) 20%,color-mix(in srgb,var(--fc) 35%,#000) 80%,transparent);transform:skewY(-6deg);animation:uslide .35s ease-out;box-shadow:0 0 40px color-mix(in srgb,var(--fc) 40%,transparent)}
-.ucut .us2{height:3px;top:31%;background:var(--rc);box-shadow:0 0 12px var(--rc);animation-delay:.05s}
+.ucut .us1,.ucut .us2{position:absolute;left:-10%;right:-10%;height:34%;top:33%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fc) 34%,#0b0508) 16%,color-mix(in srgb,var(--fc) 18%,#0b0508) 55%,color-mix(in srgb,var(--fc) 26%,#0b0508) 84%,transparent);border-top:1px solid color-mix(in srgb,var(--fc) 80%,#fff 12%);border-bottom:1px solid color-mix(in srgb,var(--fc) 50%,#000);transform:skewY(-6deg);animation:uslide .35s ease-out;box-shadow:0 0 44px color-mix(in srgb,var(--fc) 55%,transparent),inset 0 0 70px #000b,inset 0 18px 30px -18px color-mix(in srgb,var(--fc) 35%,transparent)}
+.ucut .us2{border:0;height:3px;top:31%;background:var(--rc);box-shadow:0 0 12px var(--rc);animation-delay:.05s}
 .ucut img{position:absolute;left:4%;top:6%;height:88%;aspect-ratio:3/4;object-fit:cover;object-position:top;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 45%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 45%,#000 50%,transparent 100%);animation:uimg .5s cubic-bezier(.2,.9,.3,1)}
 .ucut .ut{position:absolute;left:38%;top:40%;transform:skewY(-6deg);animation:utxt .45s ease-out}
 .ucut .ut small{display:block;color:var(--rc);font-family:Cinzel,serif;letter-spacing:.1em;font-size:14px}
