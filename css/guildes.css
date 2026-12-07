@@ -82,3 +82,18 @@
 }
 @media(max-width:700px){.glv2{grid-template-columns:auto minmax(0,1fr)}.gtl2{grid-column:1/-1}}
 .gtre .gqh b{color:var(--gold)}.gsic2 .rwi{border-radius:8px}.gqc img{border-radius:8px}
+
+/* ---------- étendards de guilde ---------- */
+.gbpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.gbp{padding:0!important;aspect-ratio:2/3;border-radius:10px!important;overflow:hidden;background:#0c080b!important;border:2px solid #3b2c34!important;transition:transform .15s,border-color .15s,box-shadow .15s}
+.gbp img{width:100%;height:100%;object-fit:cover;display:block}
+.gbp:hover{transform:translateY(-2px);border-color:#8a6a3a!important}
+.gbp.on{border-color:var(--gold)!important;box-shadow:0 0 14px #d6ae55aa;transform:translateY(-2px)}
+.mbox .gbpick{max-width:520px}
+.gban{height:180px;width:auto;flex:none;filter:drop-shadow(0 6px 14px #000c);-webkit-mask:radial-gradient(ellipse 62% 60% at 50% 48%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 60% at 50% 48%,#000 62%,transparent 100%);position:relative}
+.glv2{grid-template-columns:auto auto minmax(0,1.4fr) minmax(0,1fr)!important}
+.gjr{grid-template-columns:auto minmax(0,1fr) auto!important}
+.gbt{width:42px;height:63px;object-fit:cover;border-radius:6px;border:1px solid #6a4a2a;-webkit-mask:radial-gradient(ellipse 70% 68% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 70% 68% at 50% 50%,#000 60%,transparent 100%)}
+@media (orientation:landscape) and (max-height:520px){.gban{height:110px}.gbpick{gap:5px}.gbt{width:32px;height:48px}.glv2{grid-template-columns:auto auto minmax(0,1.3fr) minmax(0,1fr)!important}}
+@media(max-width:700px){.glv2{grid-template-columns:auto auto minmax(0,1fr)!important}.gban{height:120px}}
+.gbp.on{outline:2px solid #fff3d6aa;outline-offset:1px}.mbox:has(.gbpick){max-height:92vh;overflow-y:auto}

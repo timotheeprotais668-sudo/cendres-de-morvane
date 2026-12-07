@@ -7,6 +7,8 @@ alter table public.guilds  add column if not exists xp bigint not null default 0
 alter table public.guilds  add column if not exists open boolean not null default true;
 alter table public.guilds  add column if not exists min_lvl int not null default 1;
 alter table public.guilds  add column if not exists boss_lvl int not null default 1;
+alter table public.guilds  add column if not exists banner int not null default 1;
+do $$ begin alter table public.guilds add constraint guilds_banner_ck check (banner between 1 and 10); exception when duplicate_object then null; end $$;
 alter table public.guilds  add column if not exists boss_dmg bigint not null default 0;
 alter table public.members add column if not exists rank text not null default 'membre';
 alter table public.members add column if not exists don bigint not null default 0;
