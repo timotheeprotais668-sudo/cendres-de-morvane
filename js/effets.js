@@ -60,14 +60,14 @@ function ultFx(u,tg){const t=ultType(u.pas),col=FAMC[H[u.pas].fac],f=$('#field')
   if(t==='flames')for(let k=0;k<8;k++)setTimeout(()=>vfx('v-flame',p.x+(Math.random()-.5)*p.w*.8,p.y+p.h*.3,k%2?'#ff9a3c':'#ff4a2a',{'--dx':((Math.random()-.5)*40)+'px'},900),k*50);
   if(t==='void')vfx('v-void',p.x,p.y,'#8a2be2',{width:p.w*1.6+'px',height:p.w*1.6+'px'},900);
   if(t==='blades')[-35,10,55].forEach((r,k)=>setTimeout(()=>vfx('v-slash',p.x,p.y,k===1?'#ffffff':col,{'--r':r+'deg'}),k*80));
-  if(t==='chains')vfx('v-chain',p.x,p.y,'#c9c4b8',{width:p.w*1.3+'px'},900);
+  if(t==='chains'){fxImg(x,'slash');setTimeout(()=>fxImg(x,'fer'),150)}
   if(t==='roar')vfx('v-ring',p.x,p.y+p.h*.1,'#ff5a3c',{width:p.w*1.6+'px',height:p.h*1.4+'px'},900);
   if(t==='blood'){vfx('v-void',p.x,p.y,'#b0102a',{width:p.w*1.5+'px',height:p.w*1.5+'px'},900);sparks(x,'#ff3048',10)}
   if(t==='claws')[-14,0,14].forEach((dx,k)=>setTimeout(()=>vfx('v-slash',p.x+dx,p.y,k===1?'#ffffff':col,{'--r':'-58deg'}),k*60));
   if(t==='thorns')for(let k=0;k<7;k++)setTimeout(()=>vfx('v-flame',p.x+(Math.random()-.5)*p.w*.9,p.y+p.h*.35,k%2?'#7fae5a':'#3e6b2a',{'--dx':((Math.random()-.5)*20)+'px'},800),k*45);
   if(t==='souls'){vfx('v-pillar',p.x,0,'#c9b4f0',{height:f.clientHeight+'px'},900);sparks(x,'#e3d4ff',9)}
   if(t==='shadow'){vfx('v-void',p.x,p.y,'#1a1240',{width:p.w*1.4+'px',height:p.w*1.4+'px'},800);[-40,40].forEach((r,k)=>setTimeout(()=>vfx('v-slash',p.x,p.y,'#b4b8ff',{'--r':r+'deg'}),250+k*90))}
-  if(t==='gears'){vfx('v-ring',p.x,p.y+p.h*.1,'#c8955a',{width:p.w*1.5+'px',height:p.h*1.3+'px'},900);vfx('v-chain',p.x,p.y,'#d8b07a',{width:p.w*1.2+'px'},900)}});
+  if(t==='gears'){vfx('v-ring',p.x,p.y+p.h*.1,'#c8955a',{width:p.w*1.5+'px',height:p.h*1.3+'px'},900);fxImg(x,'fer')}});
  if(t==='wave')vfx('v-wavefx',0,0,'#7fe0d8',{width:f.clientWidth+'px',height:f.clientHeight+'px'},1000);
  if(t==='crows')for(let k=0;k<9;k++)setTimeout(()=>{const v=vfx('v-crow',-40,40+Math.random()*f.clientHeight*.5,'#120c10',{'--dx':(f.clientWidth+80)+'px','--dy':((Math.random()-.5)*120)+'px'},1100);if(v)v.innerHTML='<svg viewBox="0 0 40 20" width="34"><path d="M0 10 Q10 0 20 10 Q30 0 40 10 Q30 6 20 14 Q10 6 0 10Z" fill="#0c080a"/></svg>'},k*70);
  if(t==='roar'||t==='gears')shake(14);if(t==='void'||t==='blood'||t==='shadow')shake(6)}
