@@ -74,7 +74,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.tsec!==undefined){const s=+d.tsec,top=S.tower||0;towerSel=Math.min(s*10+10,Math.max(s*10+1,top+1));if(towerSel>top+1)towerSel=s*10+1;return vTower()}
  if(d.tf){towerSel=+d.tf;return vTower()}
  if(d.tower){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}return startTower(+d.tower)}
- if(d.clan){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}return startClan()}
+ if(d.clan){$('#modal').classList.add('hide');if(B){B.dead=1;B=null}return prepClan()}
  if(d.ctier!==undefined){const k=+d.ctier,t=CTI[k];if(S.clan.dmg>=t.d&&!S.clan.got.includes(k)){S.clan.got.push(k);give(t.r);play('reveal','e');save();renderRes()}return view==='guild'?vGuild():vDaily()}
  if(d.reroll){genArena();return vFosse()}
  if(d.buy){const c=GEMP[d.buy];if((S.gem||0)>=c){S.gem-=c;S[d.buy]++;save();renderRes();vInv()}return}

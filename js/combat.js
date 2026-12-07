@@ -29,6 +29,11 @@ function prepDun(fam,f){const done=S.dfloor[fam]||0;prepOpen({kicker:`Crypte des
 function startDungeon(fam,f){nrgTick();const ncost=dunCost(f);if(S.en<ncost){nrgModal(ncost);if(FARM)farmEnd('Plus assez de braises.');return false}
  if(!crOpen(fam)&&!FARM){toast('Cette aile est scellée aujourd’hui');return false}const foes=dunFoes(fam,f);
  if(startFight({kind:'dun',fam,f,title:`Crypte des reliques, étage ${f}`,bgx:`img/cb_${fam}.jpg`,sub:`Aile ${FAMS_N[fam]} · objets du set ${FAMS_N[fam]}${f%5===0?' · étage de garde':''}`,bg:3,foes})){nrgPay(ncost);const bu=B.units.find(u=>u.side==='e'&&u.boss);if(bu&&f>=10)bu.mech=CMECH[(f/5)%CMECH.length];if(FARM)B.cfg.sub=`Farm ${FARM.done+1}/${FARM.n} · `+B.cfg.sub,renderBattle();save();renderRes();return true}}
+function prepClan(){const id=clanId(),e=EN[id],team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),avg=team.length?team.reduce((a,h)=>a+h.lvl,0)/team.length:1,nm=e.n.split(',')[0]+' l’Ancien';gPlace='gouffre';
+ prepOpen({kicker:'Boss de clan · cette semaine',title:nm,sub:'Il ne peut pas mourir. Inflige le plus de dégâts possible en 15 de ses tours.',bg:`img/cb_gouffre_${id}.jpg`,
+  foes:[{img:e.look.img,n:nm,lvl:Math.round(avg+5),boss:true,tip:e.tip||''}],rule:`Dégâts cette semaine : <b>${fmt(S.clan.dmg)}</b> · meilleur combat ${fmt(S.clan.best||0)}`,
+  rw:[[ICO.om,'Ombres selon tes dégâts'],[ICO.ess,'Essences'],['<img class="rwi" src="img/r_coffre.webp" alt="">','Coffres de la semaine']],
+  btn:'Affronter',cost:`${S.ckeys||0}/3 essais`,lock:(S.ckeys||0)<1?'Plus d’essai aujourd’hui. Reviens demain.':'',go:()=>startClan(),back:'guild'})}
 function startClan(){if((S.ckeys||0)<1)return;const id=clanId(),e=EN[id],team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),avg=team.length?team.reduce((a,h)=>a+h.lvl,0)/team.length:1,lvl=Math.round(avg+5);
  const base={...e,n:e.n.split(',')[0]+' l’Ancien'};
  if(startFight({kind:'clan',bgx:`img/cb_gouffre_${id}.jpg`,title:`Boss de clan : ${base.n}`,sub:'15 tours du boss. Chaque point de dégât compte pour la semaine.',bg:3,foes:[{base,lvl,mod:{hp:1,atk:1.05,def:.85,spd:8,boss:1}}]})){
