@@ -84,14 +84,14 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 #awk.flash .awst>img.aw1{box-shadow:0 0 50px var(--fc),0 0 120px color-mix(in srgb,var(--fc) 45%,transparent)}
 /* fissures de lumière */
 @property --cr{syntax:'<percentage>';inherits:false;initial-value:0%}
-#awk .awcr{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:10px}
-#awk .awcr b{position:absolute;inset:0;background:url(../img/fx_fissure.webp) center/100% 100% no-repeat;-webkit-mask:radial-gradient(circle at 50% 41%,#000 var(--cr),transparent calc(var(--cr) + 4%));mask:radial-gradient(circle at 50% 41%,#000 var(--cr),transparent calc(var(--cr) + 4%));animation:awcr 1.6s cubic-bezier(.25,.7,.2,1) .8s forwards}
-#awk .awcr b.g{filter:sepia(1) saturate(5) hue-rotate(-8deg) blur(3px) drop-shadow(0 0 10px #f0b040);mix-blend-mode:screen;opacity:.8}
-#awk .awcr b.c{filter:sepia(.55) saturate(3) brightness(1.5) drop-shadow(0 0 2px #fff4c8) drop-shadow(0 0 7px #e8b04a)}
+#awk .awcr{position:absolute;inset:0;z-index:2;mix-blend-mode:screen;pointer-events:none;overflow:hidden;border-radius:10px}
+#awk .awcr b{position:absolute;inset:0;background:url(../img/fx_fissure_or.webp) center/100% 100% no-repeat;-webkit-mask:radial-gradient(circle at 51% 47%,#000 var(--cr),transparent calc(var(--cr) + 4%));mask:radial-gradient(circle at 51% 47%,#000 var(--cr),transparent calc(var(--cr) + 4%));animation:awcr 1.6s cubic-bezier(.25,.7,.2,1) .8s forwards}
+#awk .awcr b.g{filter:blur(6px) brightness(1.6) saturate(1.3);opacity:.85}
+#awk .awcr b.c{filter:brightness(1.25) contrast(1.1)}
 @keyframes awcr{0%{--cr:0%}100%{--cr:85%}}
-#awk .awcr u{position:absolute;left:50%;top:41%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #fff4c8,0 0 34px 12px #e8b04a;opacity:0;animation:awcu 1.7s ease-in .8s forwards}
+#awk .awcr u{position:absolute;left:51%;top:47%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #fff4c8,0 0 34px 12px #e8b04a;opacity:0;animation:awcu 1.7s ease-in .8s forwards}
 @keyframes awcu{0%{opacity:0;transform:scale(.3)}15%{opacity:1}100%{opacity:1;transform:scale(2.2)}}
-#awk .awcr s{position:absolute;left:50%;top:41%;width:var(--w);height:var(--w);background:linear-gradient(#fff8dc,#f0c060);clip-path:polygon(50% 0,100% 70%,10% 100%);box-shadow:0 0 6px #e8b04a;opacity:0;animation:awch .7s ease-out var(--d) forwards}
+#awk .awcr s{position:absolute;left:51%;top:47%;width:var(--w);height:var(--w);background:linear-gradient(#fff8dc,#f0c060);clip-path:polygon(50% 0,100% 70%,10% 100%);box-shadow:0 0 6px #e8b04a;opacity:0;animation:awch .7s ease-out var(--d) forwards}
 @keyframes awch{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 #awk.flash .awcr{display:none}
 #awk .awsd{position:absolute;inset:0;z-index:4;pointer-events:none;display:none}
