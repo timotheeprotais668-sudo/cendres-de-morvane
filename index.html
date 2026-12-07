@@ -1491,6 +1491,30 @@ body.v-camp main:has(.chtop){padding-top:16px;max-width:1240px}
 .fulc.nown img,.fulc.nown .tourf,.fulc.nown .tband,.fulc.nown .tmat{filter:grayscale(1) brightness(.55)}
 .fulc{position:relative}.fulock{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:3px 10px;border-radius:999px;background:#000c;border:1px solid #6b5a50;font-size:12px;color:#cdbfa8}
 .fupills+.pills button.nown,.pills button.nown{filter:grayscale(.8);opacity:.75}
+
+/* ---------- quête et éclat de la semaine ---------- */
+@media(min-width:900px){.dgrid .wfq{grid-column:span 2}}
+.wkc{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px}
+.wkk{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.wkc h3{font-size:clamp(20px,2.2vw,26px);margin:2px 0 6px}
+.wkc p{margin:0 0 12px;color:#d6c8b2;font-size:14.5px}
+.wkf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.wkt{font-size:13px;color:var(--mute)}
+.wsa{display:flex;gap:16px;align-items:center;border-color:#9e223599;background:radial-gradient(ellipse at 18% 50%,#5e122055,transparent 60%),linear-gradient(135deg,#1e0f14,#120b0e)}
+.wsav{position:relative;flex:none;width:clamp(96px,11vw,140px);aspect-ratio:1;display:grid;place-items:center}
+.wsav{height:clamp(96px,11vw,140px)}.wsav img{position:relative;width:100%;height:100%;max-height:150px;object-fit:contain;filter:drop-shadow(0 0 18px #e0284a);animation:wsaf 3.2s ease-in-out infinite}
+.wsag{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#ff3a5a88,#9e223533 50%,transparent 70%);animation:wsap 3.2s ease-in-out infinite}
+.wsa.got .wsav img{filter:grayscale(.6) brightness(.7);animation:none}.wsa.got .wsag{display:none}
+@keyframes wsaf{0%,100%{transform:translateY(4px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes wsap{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.wfq{border-color:color-mix(in srgb,var(--fc) 60%,transparent);background:linear-gradient(135deg,#120c10f2,#0d0a0cf2)}
+.wfbg{position:absolute;inset:0;background:center/cover;opacity:.22;filter:blur(2px) saturate(1.2);-webkit-mask-image:linear-gradient(90deg,#000,transparent 85%);mask-image:linear-gradient(90deg,#000,transparent 85%);pointer-events:none}
+.wfq>*{position:relative}
+.wfh{display:flex;align-items:center;gap:12px}.wfe{width:58px;height:58px;filter:drop-shadow(0 0 10px var(--fc))}.wfh h3{color:var(--fc)}
+.wfm{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.wfm img{width:40px;height:40px;border-radius:8px;object-fit:cover;object-position:top;border:2px solid #333;filter:grayscale(1) brightness(.5)}.wfm img.own{border-color:var(--rc);filter:none}
+.wfn{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-bottom:12px}.wfn i{height:10px;border-radius:2px;background:#ffffff14;transform:skewX(-18deg)}.wfn i.on{background:var(--fc);box-shadow:0 0 8px var(--fc)}
+.wfc{font-family:Cinzel,serif;color:#e6d6b4}.wfc b{font-size:22px;color:var(--fc)}
+@media (prefers-reduced-motion:reduce){.wsav img,.wsag{animation:none}}
+@media (orientation:landscape) and (max-height:520px){.wkc{padding:12px 14px}.wkc p{font-size:13px;margin-bottom:8px}.wfm img{width:32px;height:32px}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
@@ -2332,9 +2356,15 @@ function vInv(){if(sumTab==='fuse')return vFuse();setBg('img/bg2.jpg');$('#view'
  <div class="panel"><h3 style="font-size:20px">${ICO.sa.replace('<svg','<svg width="20" height="20"')} Éclat sanglant</h3><p class="muted small">Rare 70 %, épique 25 %, légendaire 5 %. ×10 : au moins un épique.</p>${pityBar('sa')}<div class="row-btn"><button class="prim" data-sum="sa" ${S.sa<1?'disabled':''}>Invoquer (${S.sa})</button><button class="prim" data-sum="sa" data-n="10" ${S.sa<10?'disabled':''} title="Au moins un épique garanti">×10</button><button data-buy="sa" ${(S.gem||0)<GEMP.sa?'disabled':''}>Acheter · ${GEMP.sa} gemmes</button></div></div>
  <div class="panel fwk" style="--fc:${FAMC[featF()]};border-color:var(--fc)"><button class="ibtn" data-finfo="1" aria-label="Infos">i</button><img class="fwlogo" src="img/fam_${featF()}.webp" alt=""><small>Famille de la semaine</small><h3 style="color:var(--fc)">${FAC[featF()]}</h3><p class="muted small fwinfo">Ses héros ont deux fois plus de chances de sortir, à rareté égale, jusqu’à lundi. Quête de la semaine dans Chaque jour.</p></div></div></section></div>`}
 const FWG=15,FWR={gem:25,om:800};
-function wsaPanel(){const ok=S.wsa!==wk();return `<section class="panel"><h3>Éclat sanglant de la semaine</h3><p class="muted small" style="margin:0 0 8px">Un éclat sanglant offert chaque semaine. Le prochain arrive lundi.</p><button class="prim" data-wsa="1" ${ok?'':'disabled'}>${ok?'Récupérer 1 éclat sanglant':'Déjà récupéré cette semaine'}</button></section>`}
-function fwPanel(){const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};const n=Math.min(S.fw.n,FWG);return `<section class="panel" style="--fc:${FAMC[f]};border-color:var(--fc)"><h3 style="color:var(--fc)">Quête de la semaine : ${FAC[f]}</h3><p class="muted small" style="margin:0">Gagne ${FWG} combats avec au moins 2 héros ${FAMS_N[f]} dans l’équipe. Ses héros sortent aussi deux fois plus souvent à l’invocation.</p><div class="qst"><div><b>${n} / ${FWG} victoires</b> <span class="muted small">${rwTxt(FWR)}</span></div><div class="xp"><i style="width:${n/FWG*100}%;background:var(--fc)"></i></div><button data-fwc="1" ${n<FWG||S.fw.got?'disabled':''}>${S.fw.got?'Récupéré':'Récupérer'}</button></div></section>`}
-
+const wkLeft=()=>{const n=new Date(),d=(8-(n.getDay()||7))%7||7,e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+d),h=Math.max(1,Math.round((e-n)/36e5));return h>=48?Math.floor(h/24)+' jours':h+' h'};
+function wsaPanel(){const ok=S.wsa!==wk();return `<section class="panel wkc wsa ${ok?'ok':'got'}"><div class="wsav"><i class="wsag"></i><img src="img/eclat_sa_k3.webp" alt=""></div><div class="wkb"><small class="wkk">Chaque semaine</small><h3>Éclat sanglant</h3><p>Un éclat sanglant offert par Morvane. Jeté dans le Puits aux âmes, il appelle un héros épique ou légendaire.</p>
+ <div class="wkf"><button class="prim" data-wsa="1" ${ok?'':'disabled'}>${ok?'Récupérer l’éclat':'Déjà récupéré'}</button><span class="wkt">${ok?'Disponible':'Prochain dans '+wkLeft()}</span></div></div></section>`}
+function fwPanel(){const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};const n=Math.min(S.fw.n,FWG),own=new Set(S.heroes.map(h=>h.id)),fh=Object.keys(H).filter(id=>H[id].fac===f&&!H[id].hidden).sort((x,y)=>RAR[H[y].rar].i-RAR[H[x].rar].i).slice(0,10);
+ return `<section class="panel wkc wfq" style="--fc:${FAMC[f]}"><i class="wfbg" style="background-image:url(img/f_${f}.jpg)"></i><div class="wfh"><img class="wfe" src="img/fam_${f}.webp" alt=""><div><small class="wkk">Quête de la semaine · fin dans ${wkLeft()}</small><h3>${FAC[f]}</h3></div></div>
+ <p>Gagne <b>${FWG} combats</b> avec au moins <b>2 héros ${FAMS_N[f]}</b> dans l’équipe. Cette semaine, ses héros sortent deux fois plus souvent à l’invocation.</p>
+ <div class="wfm">${fh.map(id=>`<img src="${H[id].look.img}" class="${own.has(id)?'own':''}" title="${H[id].n}${own.has(id)?'':' (pas encore obtenu)'}" style="--rc:${RAR[H[id].rar].c}" alt="">`).join('')}</div>
+ <div class="wfn">${Array.from({length:FWG},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>
+ <div class="wkf"><span class="wfc"><b>${n}</b>/${FWG} victoires</span><span class="prrw" style="margin:0">${[[ICO.gem,FWR.gem+' gemmes'],[ICO.om,fmt(FWR.om)+' ombres']].map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</span><button class="${n>=FWG&&!S.fw.got?'prim':''}" data-fwc="1" ${n<FWG||S.fw.got?'disabled':''}>${S.fw.got?'Récupéré':'Récupérer'}</button></div></section>`}
 /* ---------- marchand ambulant ---------- */
 const srng=seed=>{let x=Math.abs(Math.floor(seed))%2147483647||1;return()=>(x=x*16807%2147483647)/2147483647};
 const MPOOL=[{n:'1 éclat terne',ic:'te',g:{te:1},c:{om:3000}},{n:'1 éclat sanglant',ic:'sa',g:{sa:1},c:{gem:300}},{n:'6 essences',ic:'ess',g:{ess:6},c:{om:2200}},{n:'15 essences',ic:'ess',g:{ess:15},c:{gem:20}},{n:'30 braises',ic:'en',g:{en:30},c:{om:900}},{n:'2 tickets d’arène',ic:'tix',g:{tix:2},c:{om:900}},{n:'1 clé du Gouffre',ic:'ckey',g:{ckeys:1},c:{gem:15}},{n:'6 000 ombres',ic:'om',g:{om:6000},c:{gem:25}},{n:'Objet épique ou mieux',ic:'item',it:1,c:{om:4500}},{n:'Objet légendaire',ic:'item',it:2,c:{gem:90}}];
