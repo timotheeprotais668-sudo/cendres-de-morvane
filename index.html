@@ -22,15 +22,9 @@ button:focus-visible{outline:2px solid var(--verd);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .prim{background:linear-gradient(#b32d41,#6a1222);border-color:#d6a35a;color:#fff4e2;font-weight:700;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #ffffff33,0 0 18px #9e223555,0 2px 0 #0009}
 .prim:hover:not(:disabled){background:linear-gradient(#c43449,#7c1829);box-shadow:inset 0 1px 0 #ffffff40,0 0 24px #d0455888,0 2px 0 #0009}
-header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px max(4vw,14px);border-bottom:1px solid var(--line);background:#100c12e6;position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
-header h1{font-size:clamp(20px,3vw,28px);color:var(--ink)}
-header h1 span{color:var(--blood);filter:brightness(1.4)}
 .res{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
 .res span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .res svg{width:24px;height:24px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
-nav{display:flex;gap:6px;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{background:transparent;border-color:transparent;font-family:Cinzel,serif;font-weight:600;flex:none}
-nav button.on{border-color:var(--blood);background:#2a1219;color:#fff}
 main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .scene{display:block;width:100%;height:clamp(160px,26vw,280px);border-radius:10px;border:1px solid var(--line)}
 .fog{animation:drift 26s linear infinite alternate}
@@ -254,7 +248,6 @@ img.scene{object-fit:cover;object-position:50% 60%}.field>img.bgimg{position:abs
 body.v-combat #bgv{background:linear-gradient(180deg,#0d0b0f88,#0d0b0f33 40%,#0d0b0faa)}
 body.v-heros #bgl{filter:blur(18px) brightness(.55) saturate(1.1);transform:scale(1.1)}
 body{background:transparent}
-header{background:#0d0b0fb3}nav{background:#0d0b0f66;backdrop-filter:blur(6px)}
 .bleed{margin-inline:calc(50% - 50vw);width:100vw;border-radius:0}
 .banner.bleed{margin-top:-18px}
 .banner.bleed .scene{border:0;border-radius:0;height:clamp(240px,38vw,440px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -298,7 +291,6 @@ header{background:#0d0b0fb3}nav{background:#0d0b0f66;backdrop-filter:blur(6px)}
 .cxhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .cxfam{margin-top:30px}.cxfam h3{font-size:24px}.cxfam>p{margin:4px 0 12px;color:var(--mute);max-width:70ch}
 .tmb{border-color:#d04558!important}.tmb b{color:#ff8a96}
-nav{overflow:visible!important;position:relative;z-index:40}
 .setw{position:relative}#setb{font-size:13px;min-height:36px;padding:4px 12px}
 .setp{position:absolute;right:0;top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;gap:6px;padding:10px;min-width:230px;background:#140e12f5;border:1px solid #5a4030;border-radius:10px;box-shadow:0 12px 30px #000c}
 .setp.hide{display:none}.setp button{width:100%;text-align:left;font-size:14px!important;opacity:1!important;min-height:38px!important}
@@ -1159,18 +1151,6 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 
 /* ---------- téléphone en paysage ---------- */
 @media (orientation:landscape) and (max-height:520px){
- #topbar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:6;background:#0d0b0fe6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(10px,env(safe-area-inset-left)) 0 max(10px,env(safe-area-inset-left));height:44px}
- #topbar header{position:static;flex:1;min-width:0;flex-wrap:nowrap;padding:0!important;border:0;background:none;backdrop-filter:none;gap:8px}
- #topbar header h1{font-size:14px;white-space:nowrap;letter-spacing:.02em}
- #topbar header h1 small{display:none}
- #menu{margin:0 4px!important;padding:3px 8px;min-height:0;font-size:11px}
- #topbar .res{flex-wrap:nowrap;gap:8px;font-size:11.5px;margin-left:auto;overflow:hidden}
- #topbar .res img,#topbar .res svg{width:15px;height:15px}
- #nav{display:flex;align-items:center;gap:4px;padding:0;border:0;background:none;margin:0;flex:none}
- #nav button{min-height:0;padding:5px 9px;font-size:11.5px;letter-spacing:.02em}
- #nav #where,#nav .navsp{display:none}
- #nav .navhub{font-size:0;padding:5px 9px}#nav .navhub .navsig{font-size:14px}#nav .navhub .dot{font-size:0}
- #setb{font-size:0!important;padding:5px 9px!important}#setb::first-letter{font-size:14px}
  main{padding-top:8px;padding-bottom:16px}
  h2{font-size:20px}
  /* combat */
@@ -1193,7 +1173,6 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
  .hnext{display:none!important}
  .mbox.vic{zoom:.58}
  #modal{overflow-y:auto}
- #nav .navhub{display:flex;align-items:center;gap:0}
 }
 .rotq{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 40%,#2a1a0c,#050305 75%)}
 .rotq .rph{width:64px;height:104px;border:3px solid #e2c27a;border-radius:12px;position:relative;animation:rotq 2.2s ease-in-out infinite}
@@ -1319,28 +1298,7 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
  .pills>*{flex:none}
  .pills input{min-width:170px;flex:1 0 170px}
 }
-@media (max-width:600px){
- #nav{flex-wrap:wrap;gap:6px;padding:8px 12px}
- #nav .navl2{display:none}
- #nav button{padding:8px 10px;font-size:12.5px}
- #nav #setb{font-size:0;min-width:44px;padding:8px 10px}#nav #setb::first-letter{font-size:18px}
-}
 @media (orientation:landscape) and (max-height:520px){
- #topbar{height:48px;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));gap:8px}
- #topbar header h1{display:none}
- #topbar header,#topbar #nav{display:contents}
- #nav .navhub{order:1}#topbar .res{order:2}#nav .navg{order:3}#nav .navr{order:4}#nav .setw{order:5;position:relative}#topbar #menu{order:6}
- #nav button,#menu,#setb{min-height:38px!important;padding:6px 12px!important;font-size:12.5px!important;border-radius:9px}
- #menu{margin:0!important}
- #nav .navhub{font-size:13px!important;gap:6px;padding:6px 14px!important}
- #nav .navhub .navsig{font-size:15px}
- #nav .navhub .navl{font-size:13px}
- #nav .navhub .navl2{display:none}
- #nav .navhub.on{display:none}
- #nav #setb{min-width:44px;font-size:0!important;padding:6px 10px!important}#nav #setb::first-letter{font-size:18px}
- #topbar .res{min-width:0;overflow:hidden}#topbar .res>*{flex:none}
- #topbar .res{font-size:12.5px;gap:10px;margin-left:0;flex:1;justify-content:center}
- #topbar .res img,#topbar .res svg{width:17px;height:17px}
  .setp{max-height:calc(100dvh - 60px);overflow-y:auto}
  .setp button{min-height:42px!important}
  /* titres et intros compacts */
@@ -1381,15 +1339,60 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
  .mbox.vic h2{font-size:clamp(28px,4.4vw,52px)}
  .mbox.vic .vic-main button,.mbox.vic button{min-height:66px;font-size:21px;padding:10px 26px}
 }
-@media (orientation:landscape) and (max-height:520px) and (max-width:760px){
- #nav .navg,#nav .navr{font-size:0!important;min-width:44px;padding:6px 10px!important}
- #nav .navg::first-letter,#nav .navr::first-letter{font-size:17px}
- #topbar .res{font-size:11.5px;gap:8px}
+
+/* ---------- barre du haut unique (v3) ---------- */
+#topbar{--tbh:62px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);height:calc(var(--tbh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
+ background:linear-gradient(180deg,#1d1418f7 0%,#120d10f2 60%,#0b080af0 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px #0009,inset 0 -1px 0 #3a2a22}
+#topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#8a6a3a 18%,#e2c27a 50%,#8a6a3a 82%,transparent);opacity:.85;pointer-events:none}
+#topbar::before{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:#e2c27a;box-shadow:0 0 8px #e2c27a;pointer-events:none}
+.tb-t{display:flex;flex-direction:column;justify-content:center;flex:none;margin:0;cursor:pointer;font-size:clamp(17px,1.7vw,23px);color:var(--ink);white-space:nowrap;letter-spacing:.03em;text-shadow:0 2px 6px #000;position:relative;padding-right:clamp(8px,1.2vw,18px)}
+.tb-t::after{content:"";position:absolute;right:0;top:15%;bottom:15%;width:1px;background:linear-gradient(transparent,#6b4c2e,transparent)}
+.tb-t .tb-tt>span{color:var(--blood);filter:brightness(1.45)}
+.tb-t #ptitle{margin-top:1px;font-size:11px;line-height:1.1}
+.tb-logo{display:none;width:clamp(130px,13vw,190px);height:calc(var(--tbh) - 14px);background:url(img/ui_title.webp) left center/contain no-repeat}
+html.has-ui_title .tb-logo{display:block}html.has-ui_title .tb-tt{display:none}
+#nav{display:flex;align-items:center;gap:6px;flex:none;padding:0;margin:0;border:0;background:none;overflow:visible}
+#nav button,#topbar .tb-ic{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #4a3530;background:linear-gradient(#271c22,#160f13);color:#e9dcc4;font-family:Cinzel,serif;font-weight:600;font-size:14px;letter-spacing:.03em;box-shadow:inset 0 1px 0 #ffffff12,0 2px 0 #0008;flex:none}
+#nav button:hover,#topbar .tb-ic:hover{border-color:#b08a58;color:#fff2d8}
+#nav button.on{border-color:#d1a84e;background:linear-gradient(#3a2216,#1c100c);color:#ffe9b8;box-shadow:inset 0 1px 0 #ffffff22,0 0 14px #d1a84e44}
+#nav .navhub{background:linear-gradient(#3a2418,#1c120d);border-color:#7a5530}
+#nav .dot{margin-left:-2px}
+.tbi{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;color:#e2c27a;background-position:center;background-size:contain;background-repeat:no-repeat}
+.tbi svg{width:100%;height:100%;filter:drop-shadow(0 1px 2px #000)}
+html.has-ui_map .tbi-ui_map{background-image:url(img/ui_map.webp);width:26px;height:26px}html.has-ui_guild .tbi-ui_guild{background-image:url(img/ui_guild.webp);width:26px;height:26px}html.has-ui_rank .tbi-ui_rank{background-image:url(img/ui_rank.webp);width:26px;height:26px}html.has-ui_set .tbi-ui_set{background-image:url(img/ui_set.webp);width:26px;height:26px}
+html.has-ui_map .tbi-ui_map svg,html.has-ui_guild .tbi-ui_guild svg,html.has-ui_rank .tbi-ui_rank svg,html.has-ui_set .tbi-ui_set svg{display:none}
+#topbar .tb-ic{padding:0;width:42px;justify-content:center}
+#where{font-family:Cinzel,serif;color:#cdbfa8;font-size:14px;letter-spacing:.04em;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
+#topbar .res{flex:1;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;margin:0;font-size:13.5px}
+#topbar .res::-webkit-scrollbar{display:none}
+#topbar .res>span{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 6px;border-radius:999px;background:linear-gradient(#0a0709,#17111a);border:1px solid #3d2c2a;box-shadow:inset 0 2px 4px #000c,0 1px 0 #ffffff0d;font-variant-numeric:tabular-nums;color:#f1e4c9}
+#topbar .res>span small{color:#9d8c7b;font-weight:500}
+#topbar .res svg,#topbar .res img{width:22px;height:22px}
+#topbar .res .nrg{cursor:pointer;border-color:#6a3a1c}
+.setw{position:relative;flex:none}
+#topbar .setp{top:calc(100% + 10px)}
+@media (max-width:1180px){#nav .navl{display:none}#nav button{padding:6px 10px}#where{display:none}}
+@media (max-width:980px){.tb-t{display:none}}
+@media (max-width:600px){#topbar{--tbh:54px;gap:6px}#topbar .res>span{height:30px;padding:0 9px 0 5px;font-size:12.5px}#topbar .res svg,#topbar .res img{width:19px;height:19px}#nav button,#topbar .tb-ic{min-height:38px}#topbar .tb-ic{width:38px}}
+@media (orientation:landscape) and (max-height:520px){
+ #topbar{--tbh:48px;gap:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ #nav{gap:4px}
+ #nav button,#topbar .tb-ic{min-height:36px;height:36px;padding:0 10px;font-size:12.5px}
+ #topbar .tb-ic{width:38px;padding:0}
+ .tbi{width:20px;height:20px}
+ #topbar .res{gap:4px;font-size:12px;justify-content:center}
+ #topbar .res>span{height:28px;padding:0 8px 0 4px;gap:4px}
+ #topbar .res svg,#topbar .res img{width:18px;height:18px}
+ #nav .navhub.on{display:none}
+ body.v-hub .hub{width:min(100%,calc((100dvh - 48px)*16/9))}
 }
+@media (orientation:landscape) and (max-height:520px) and (min-width:1000px){.tb-t{display:flex;font-size:15px}.tb-t #ptitle{display:none}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
-<div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> <span class="navl">Carte<span class="navl2"> de Morvane</span></span><span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="instb" class="hide">Installer le jeu</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
+<div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
+<nav id="nav"><button data-v="hub" class="navhub" title="Carte de Morvane"><span class="tbi tbi-ui_map"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.5 4v13.5M15.5 6.5V20"/></svg></span><span class="navl">Carte</span><span class="dot" id="hdot"></span></button><button data-v="guild" class="navg" title="Guilde"><span class="tbi tbi-ui_guild"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 21V3"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 4h11l-2.5 4L17 12H6"/><circle cx="6" cy="3" r="1.2" fill="currentColor"/></svg></span><span class="navl">Guilde</span></button><button data-v="rank" class="navr" title="Classement"><span class="tbi tbi-ui_rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 21h14"/><circle cx="12" cy="5" r="1" fill="currentColor"/></svg></span><span class="navl">Classement</span></button><span id="where"></span></nav>
+<div class="res" id="res"></div>
+<span class="setw"><button id="setb" class="tb-ic" title="Réglages" aria-label="Réglages"><span class="tbi tbi-ui_set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3.2"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5v3M12 18.5v3M4.2 6l2.6 1.5M17.2 16.5l2.6 1.5M4.2 18l2.6-1.5M17.2 7.5L19.8 6"/><circle fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="7"/></svg></span></button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="instb" class="hide">Installer le jeu</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span><button id="menu" class="tb-ic" title="Menu principal" aria-label="Menu principal"><span class="tbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg></span></button></div>
 <main id="view"></main>
 <div class="rotq" id="rotq"><div class="rph"></div><b>Tourne ton téléphone</b><p>Morvane se joue à l’horizontale. Les combats et la carte y sont bien plus lisibles.</p><button class="ghost" data-rotok="1">Continuer quand même</button></div>
 
@@ -1854,6 +1857,7 @@ const SCENE=()=>`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice
 <g class="fog" fill="#c9a6a6"><ellipse cx="260" cy="250" rx="260" ry="16" opacity=".07"/><ellipse cx="760" cy="244" rx="320" ry="18" opacity=".07"/><ellipse cx="1180" cy="256" rx="240" ry="14" opacity=".06"/></g></svg>`;
 const GEMP={te:60,sa:400};
 const ICO={en:'<svg viewBox="0 0 20 20"><defs><linearGradient id="nrgg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff0a8"/></linearGradient></defs><path fill="url(#nrgg)" d="M10 1c1 3.2 4.8 5.2 4.8 10.2A4.8 4.8 0 0 1 10 19a4.8 4.8 0 0 1-4.8-4.8c0-2.4 1.3-3.6 2.2-4.8.3 1.6 1 2.4 2 2.6C8.6 9.3 9.6 5 10 1z"/><path fill="#fff3c0" opacity=".85" d="M10 11.5c.8 1.4 2.1 2.2 2.1 3.9a2.1 2.1 0 0 1-4.2 0c0-1.3.9-2 2.1-3.9z"/></svg>',gem:'<svg viewBox="0 0 20 20"><image href="img/i_gem.webp" width="20" height="20"/></svg>',ess:'<svg viewBox="0 0 20 20"><image href="img/i_ess.webp" width="20" height="20"/></svg>',om:'<svg viewBox="0 0 20 20"><image href="img/i_om.webp" width="20" height="20"/></svg>',te:'<svg viewBox="0 0 20 20"><image href="img/i_te.webp" width="20" height="20"/></svg>',sa:'<svg viewBox="0 0 20 20"><image href="img/i_sa.webp" width="20" height="20"/></svg>'};
+['ui_title','ui_map','ui_guild','ui_rank','ui_set','i_en'].forEach(k=>{const im=new Image();im.onload=()=>{document.documentElement.classList.add('has-'+k);if(k==='i_en'){ICO.en='<svg viewBox="0 0 20 20"><image href="img/i_en.webp" width="20" height="20"/></svg>';try{renderRes()}catch(e){}}};im.src='img/'+k+'.webp'});
 ['key','ckey','tix','item'].forEach(k=>ICO[k]=`<svg viewBox="0 0 20 20"><image href="img/i_${k}.webp" width="20" height="20"/></svg>`);
 
 /* ---------- interface ---------- */
