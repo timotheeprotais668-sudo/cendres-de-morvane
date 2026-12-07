@@ -207,7 +207,6 @@ begin
     update public.guilds set boss_dmg = boss_dmg + d, xp = xp + least(100, d / 20000) where id = g;
   end if;
   perform set_config('morvane.priv', '', true);
-  perform public.guild_say(g, n || ' inflige ' || regexp_replace(d::text, '(\d)(?=(\d{3})+$)', '\1 ', 'g') || ' dégâts au boss de niveau ' || gl.boss_lvl || '.');
   if killed then perform public.guild_say(g, 'Le boss de niveau ' || gl.boss_lvl || ' est tombé ! Chaque participant peut récupérer son coffre au Gouffre.'); end if;
   select * into gl from public.guilds where id = g;
   return json_build_object('lvl', gl.boss_lvl, 'dmg', gl.boss_dmg, 'killed', killed, 'hit', d);
@@ -240,8 +239,6 @@ begin
   update public.guilds set xp = xp + x where id = g;
   update public.members set don = don + x where user_id = auth.uid() returning nick into n;
   perform set_config('morvane.priv', '', true);
-  perform public.guild_say(g, n || ' verse ' || case when o > 0 then o || ' ombres' else '' end
-    || case when o > 0 and e > 0 then ' et ' else '' end || case when e > 0 then e || ' gemmes' else '' end || ' au trésor.');
   return json_build_object('xp', x, 'om', r.om + o, 'gem', r.gem + e);
 end $$;
 
@@ -293,3 +290,6 @@ grant execute on function public.guild_lvl(bigint), public.guild_cap(uuid), publ
 -- ---------- temps reel (le boss et les demandes se mettent a jour en direct) ----------
 do $$ begin alter publication supabase_realtime add table public.guilds; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.guild_reqs; exception when duplicate_object then null; end $$;
+
+-- ---------- menage : plus de messages automatiques pour les dons et les coups au boss ----------
+delete from public.chat where kind = 'sys' and (body like '% verse %' or body like '% inflige %');
