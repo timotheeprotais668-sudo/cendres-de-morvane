@@ -110,9 +110,17 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 #awk .awfl{position:absolute;inset:0;z-index:6;background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--fc) 60%,#fff) 40%,var(--fc) 100%);opacity:0;pointer-events:none}
 #awk.flash .awfl{animation:awfl 1s ease-out forwards}
 @keyframes awfl{0%{opacity:.8}25%{opacity:.25}100%{opacity:0}}
-#awk .awsh{position:absolute;left:50%;top:45%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 30px var(--fc),inset 0 0 20px var(--fc);z-index:5;opacity:0}
-#awk.flash .awsh{animation:awsh 1s ease-out forwards}
-@keyframes awsh{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(70)}}
+/* sceau arcanique (charge) et onde de choc (révélation) */
+#awk .awsg,#awk .awon{position:absolute;left:50%;top:var(--cy,45%);aspect-ratio:1;translate:-50% -50%;background:center/contain no-repeat;mix-blend-mode:screen;pointer-events:none;opacity:0}
+#awk .awsg{width:min(96vh,150vw);background-image:url(../img/awk_sceau.webp);z-index:2;animation:awsg 2.5s cubic-bezier(.3,.6,.4,1) forwards,awsgr 14s linear infinite}
+@keyframes awsg{0%{opacity:0;scale:.3;filter:brightness(.6)}55%{opacity:.8}85%{filter:brightness(1)}100%{opacity:1;scale:.78;filter:brightness(1.5)}}
+@keyframes awsgr{to{rotate:360deg}}
+#awk.flash .awsg{animation:awsg2 1.4s ease-out forwards,awsgr 14s linear infinite}
+@keyframes awsg2{from{opacity:1;scale:.78;filter:brightness(2)}to{opacity:.22;scale:1.15;filter:brightness(1)}}
+#awk .awon{width:min(80vh,120vw);background-image:url(../img/awk_onde.webp);z-index:6}
+#awk.flash .awon{animation:awon .95s cubic-bezier(.1,.7,.3,1) forwards}
+#awk.flash .awon.b{animation-delay:.14s;animation-duration:1.2s}
+@keyframes awon{0%{opacity:1;scale:.12}60%{opacity:.9}100%{opacity:0;scale:2.6}}
 /* braises */
 #awk .awem{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff,var(--fc) 45%,transparent 70%);z-index:4;opacity:0;animation:awem var(--t) linear var(--d) infinite}
 @keyframes awem{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x),-105vh)}}
@@ -126,7 +134,10 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 #awk .awtx{position:relative;z-index:7;text-align:center;margin-top:18px;opacity:0;font-family:Cinzel,serif;pointer-events:none}
 #awk.title .awtx{animation:awtx 1s ease-out forwards}
 @keyframes awtx{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#awk .awtx small{display:block;letter-spacing:.5em;font-size:13px;color:var(--fc);text-shadow:0 0 12px var(--fc)}
+#awk .awbn{width:min(380px,78vw,40vh);aspect-ratio:3;margin:0 auto;background:url(../img/awk_banniere.webp) center/contain no-repeat;display:flex;align-items:center;justify-content:center;container-type:inline-size;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--fc) 55%,transparent))}
+#awk .awbn span{font-weight:700;font-size:7.4cqw;letter-spacing:.22em;padding-left:.22em;line-height:1.35;background:linear-gradient(#fff8dc,#f0c060 55%,#a8641c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--fc) 80%,#000))}
+#awk.title .awbn{animation:awbn .8s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes awbn{from{opacity:0;scale:1.7;filter:brightness(3)}}
 #awk .awtx b{display:block;font-size:clamp(22px,3.4vw,34px);color:#f4e6c8;text-shadow:0 0 18px var(--fc),0 2px 4px #000;margin:4px 0}
 #awk .awtx em{display:block;font-style:normal;font-family:'Cormorant Garamond',serif;font-size:16px;color:#c9b8a8}
 #awk.title .awtx b{animation:awls 1.4s ease-out}
@@ -136,5 +147,7 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 @keyframes awgo{from{opacity:.25}to{opacity:.9}}
 #awk.flash{animation:awsk .5s ease-out}
 @keyframes awsk{0%,100%{transform:none}20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-4px,3px)}80%{transform:translate(2px,-2px)}}
-@media (prefers-reduced-motion:reduce){#awk .aw0,#awk .awem,#awk.flash,#awk .awvx{animation:none!important}#awk .awem{display:none}}
+/* éveil sur téléphone en paysage : titre posé sur le bas de la carte */
+@media (orientation:landscape) and (max-height:520px){#awk .awst{width:min(48vh,40vw)}#awk .awsc{margin-bottom:6px}#awk .awtx{position:absolute;left:0;right:0;bottom:calc(3vh + 14px);margin:0}#awk .awbn{width:min(300px,62vh)}#awk .awsg{width:min(150vh,90vw)}#awk .awtx b{font-size:20px;margin:0}#awk .awgo{bottom:1.5vh;font-size:10px}}
+@media (prefers-reduced-motion:reduce){#awk .aw0,#awk .awem,#awk.flash,#awk .awvx,#awk .awsg{animation:none!important}#awk .awsg{opacity:.3}#awk .awem{display:none}}
 
