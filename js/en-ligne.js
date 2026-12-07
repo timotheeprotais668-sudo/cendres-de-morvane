@@ -49,7 +49,7 @@ function vRank(){setBg('img/bg5.jpg');const c=RK[rkTab],K=RKC.find(x=>x[0]===rkT
  const rows=c&&c.rows||[],pod=rows.slice(0,3),rest=rows.slice(3);
  const podH=[1,0,2].filter(i=>pod[i]).map(i=>{const r=pod[i];return `<div class="rkp p${i+1} ${isMe(r)?'me':''}"><div class="rkpi">${rkTab==='guild'?'<span class="rkgi">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkn">${i+1}</span></div><b>${esc(r.nick)}</b>${r.title?`<small class="rkt">${esc(r.title)}</small>`:''}<em>${val(r)}</em><small>${r.sub||K[2]}</small></div>`}).join('');
  const list=rest.map((r,k)=>`<div class="rkr ${isMe(r)?'me':''}"><span class="rkk">${k+4}</span>${rkTab==='guild'?'<span class="rkgi sm">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkm"><b>${esc(r.nick)}</b>${r.title?`<small>${esc(r.title)}</small>`:r.sub?`<small>${r.sub}</small>`:''}</span><em>${val(r)}</em></div>`).join('');
- const meBar=c&&c.me&&c.pos?`<div class="rkme"><span class="rkk">${c.pos}</span><img src="${img(c.me)}" alt=""><span class="rkm"><b>${esc(c.me.nick)}</b><small>Ta place</small></span><em>${fmt(c.me.v||0)}</em><button data-rkname="1" class="ghost">Changer de nom</button></div>`:'';
+ const meBar=c&&c.me&&c.pos?`<div class="rkme"><span class="rkk">${c.pos}</span><img src="${img(c.me)}" alt=""><span class="rkm"><b>${esc(c.me.nick)}</b><small>Ta place</small></span><em>${fmt(c.me.v||0)}</em><button data-prof="1" class="ghost">Modifier mon profil</button></div>`:'';
  $('#view').innerHTML=`<section class="rkw"><div class="rkhead"><h2>Classement de Morvane</h2><p class="muted small">${rkTab==='clan_dmg'||rkTab==='guild'?'Remis à zéro chaque lundi.':'Mis à jour à chaque synchronisation.'}</p></div>
  <div class="pills rktabs">${RKC.map(x=>`<button data-rktab="${x[0]}" class="${x[0]===rkTab?'on':''}">${x[1]}</button>`).join('')}</div>
  ${!c||c.loading&&!c.rows?'<p class="lore">Les crieurs comptent les noms…</p>':c.err?`<section class="panel"><p>Le classement n’est pas joignable pour l’instant.</p><p class="muted small">${/players|guild_top|relation|schema|function/i.test(c.err)?'Le serveur n’a pas encore les tables du classement.':'Vérifie ta connexion internet.'}</p><div class="row-btn"><button data-rkre="1">Réessayer</button></div></section>`:!rows.length?'<p class="lore">Personne n’est encore inscrit ici. Sois le premier.</p>':`<div class="rkpod">${podH}</div><div class="rklist">${list}</div>`}
@@ -57,7 +57,6 @@ function vRank(){setBg('img/bg5.jpg');const c=RK[rkTab],K=RKC.find(x=>x[0]===rkT
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.rktab){rkTab=d.rktab;vRank();return}
  if(d.rkre){rkLoad(rkTab,true);return}
- if(d.rkname){const n=prompt('Ton nom dans Morvane (18 caractères max.)',S.name||'');if(n&&n.trim()){S.name=n.trim().slice(0,18);save();Object.keys(RK).forEach(k=>delete RK[k]);clPush().then(()=>rkLoad(rkTab,true))}return}
 });
 
 /* ---------- arène : vrais joueurs ---------- */
