@@ -114,7 +114,7 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const gear=k=>S.inv.find(i=>i.on===h.uid&&i.slot===k);
  const free=slotPick?S.inv.filter(i=>i.slot===slotPick).sort((a,b)=>RAR[b.rar].i-RAR[a.rar].i||b.lv-a.lv):[];
  const all=S.heroes.map(h=>stats(h)),mx=k=>Math.max(...all.map(x=>x[k]));
- const SB=[['PV','hp','linear-gradient(90deg,#06402b,#11704b)'],['ATQ','atk','linear-gradient(90deg,#06402b,#1b8a5e)'],['DÉF','def','linear-gradient(90deg,#06402b,#3e9c78)'],['VIT','spd','linear-gradient(90deg,#06402b,#78b89a)']];
+ const SB=[['PV','hp','linear-gradient(90deg,hsl(352,83%,13%),hsl(352,67%,34%))'],['ATQ','atk','linear-gradient(90deg,hsl(26,83%,13%),hsl(26,80%,36%))'],['DÉF','def','linear-gradient(90deg,hsl(208,83%,13%),hsl(208,62%,38%))'],['VIT','spd','linear-gradient(90deg,hsl(156,83%,13%),hsl(156,67%,32%))']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
  const cards=shown.map(x=>`<button class="rc tf ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c};--rc:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${hImg(x)}" alt="" loading="lazy">${tourF(H[x.id].rar,hImg(x))}${topB(x)}${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
