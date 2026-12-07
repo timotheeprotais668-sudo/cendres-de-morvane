@@ -1,0 +1,8 @@
+:root{color-scheme:dark}
+body{margin:0;background:#120d0b url(../img/bg1.jpg) center/cover fixed;color:#e8dcc8;font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:28px 22px 60px;background:rgba(16,11,9,.92);min-height:100vh;box-sizing:border-box}
+h1{color:#d9b25f;font-size:28px;margin:0 0 4px}h2{color:#d9b25f;font-size:19px;margin:28px 0 6px}
+a{color:#e6c36f}small,.muted{color:#a89a85}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px;font-size:14px}
+nav a.on{color:#fff;text-decoration:none;font-weight:bold}
+ul{padding-left:20px}
