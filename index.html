@@ -43,7 +43,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .stg{text-align:left;display:grid;gap:2px;padding:12px 14px;min-height:84px;background:var(--p)}
 .stg b{font-family:Cinzel,serif}.stg.boss{border-color:#7a2b38;background:linear-gradient(135deg,#2a1219,var(--p))}
-.stg.done{border-color:#3f5f59}.stg .st{font-size:13px;color:var(--mute)}
+.stg.done{border-color:#0d6b48;background:linear-gradient(135deg,#06402b55,var(--p) 70%)}.stg .st{font-size:13px;color:var(--mute)}
 .split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
@@ -800,7 +800,7 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .cnode b{font-family:Cinzel,serif;font-size:clamp(14px,3.4vw,19px);color:#f0dcc0;text-shadow:0 0 6px #000,0 0 3px #000}
 .cnode>span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Cinzel,serif;font-size:clamp(10px,2.6vw,12.5px);color:#f3e6c8;background:#000b;border:1px solid #ffffff1c;border-radius:8px;padding:1px 7px;margin-top:2px}
 .cnode.cb{width:23%;background:none;height:auto}.cnode.cb img{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:cover;object-position:50% 18%;border-radius:50%;border:3px solid #b0303f;box-shadow:0 0 0 3px #000a,0 0 24px #d04558aa}
-.cnode.done{filter:sepia(.35) hue-rotate(60deg) saturate(1.15)}.cnode.done b{color:#b6f0bf}
+.cnode.done{filter:none}.cnode.done b{color:#9fd8bb;background:radial-gradient(circle,#06402b,#032016)!important;border-color:#0f7a50!important}
 .cnode.on{transform:translate(-50%,-50%) scale(1.12);animation:tnp 1.4s ease-in-out infinite alternate}
 .cnode:disabled{filter:grayscale(1) brightness(.5);opacity:1}.cnode.cb:disabled{filter:grayscale(.8) brightness(.55)}
 .cnode:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.1)}
@@ -829,7 +829,7 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .wnode i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:center/cover;border:3px solid #8a6a3a;box-shadow:0 0 0 3px #000a,0 8px 20px #000c}
 .wnode b{font-family:Cinzel,serif;font-size:clamp(10px,1.3vw,14px);line-height:1.15;color:#f3e6c8;background:#000b;padding:2px 8px;border-radius:8px;text-shadow:0 1px 2px #000}
 .wnode small{font-size:clamp(9px,1vw,11px);color:var(--mute)}
-.wnode.done i{border-color:#5f9a7a}.wnode.on i{border-color:var(--gold);box-shadow:0 0 0 3px #000a,0 0 26px #c9a45aaa;animation:tnp 1.4s ease-in-out infinite alternate}
+.wnode.done i{border-color:#0f7a50}.wnode.on i{border-color:var(--gold);box-shadow:0 0 0 3px #000a,0 0 26px #c9a45aaa;animation:tnp 1.4s ease-in-out infinite alternate}
 .wnode.lk i{filter:grayscale(1) brightness(.4)}.wnode.lk{opacity:.85}
 .wnode:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.07)}
 @media(max-width:720px){.wmap{aspect-ratio:3/4}.wnode{width:24%}}
@@ -1215,7 +1215,7 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 #res>span{display:inline-flex;align-items:center;gap:4px;transform-origin:center}
 .wnode small{display:flex!important;flex-direction:column;align-items:center;gap:3px;font-size:clamp(10px,1.05vw,12px)!important;font-weight:700;color:#f3dfb0!important;background:#000d;border:1px solid #c9a45a66;padding:2px 9px 3px;border-radius:8px;text-shadow:0 1px 2px #000;white-space:nowrap}
 .wnode small em{display:block;width:100%;min-width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff22 var(--p))}
-.wnode.done small{color:#a8e0a0!important;border-color:#6ab06a80}.wnode.done small em{background:#6ab06a}
+.wnode.done small{color:#9fd8bb!important;border-color:#0f7a50;background:linear-gradient(#06402bee,#032016ee)!important}.wnode.done small em{background:#1a9a68}
 .wnode.lk small{color:#a8988c!important;border-color:#ffffff22}
 /* Cinématique d'éveil complet */
 #awk{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--fc) 22%,#000) 0%,#07050a 60%,#000 100%);animation:awkin .5s ease-out both;--fc:#e48a4c}
@@ -1363,15 +1363,16 @@ html.has-ui_map .tbi-ui_map{background-image:url(img/ui_map.webp);width:26px;hei
 html.has-ui_map .tbi-ui_map svg,html.has-ui_guild .tbi-ui_guild svg,html.has-ui_rank .tbi-ui_rank svg,html.has-ui_set .tbi-ui_set svg{display:none}
 #topbar .tb-ic{padding:0;width:42px;justify-content:center}
 #where{font-family:Cinzel,serif;color:#cdbfa8;font-size:14px;letter-spacing:.04em;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
-#topbar .res{flex:1;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;margin:0;font-size:13.5px}
+#topbar .res{flex:1;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;margin:0;font-size:13.5px}
 #topbar .res::-webkit-scrollbar{display:none}
+#topbar .res>span:first-child{margin-left:auto}#topbar .res>span:last-child{margin-right:auto}
 #topbar .res>span{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 6px;border-radius:999px;background:linear-gradient(#0a0709,#17111a);border:1px solid #3d2c2a;box-shadow:inset 0 2px 4px #000c,0 1px 0 #ffffff0d;font-variant-numeric:tabular-nums;color:#f1e4c9}
 #topbar .res>span small{color:#9d8c7b;font-weight:500}
 #topbar .res svg,#topbar .res img{width:22px;height:22px}
 #topbar .res .nrg{cursor:pointer;border-color:#6a3a1c}
 .setw{position:relative;flex:none}
 #topbar .setp{top:calc(100% + 10px)}
-@media (max-width:1180px){#nav .navl{display:none}#nav button{padding:6px 10px}#where{display:none}}
+@media (max-width:1460px){#nav .navl{display:none}#nav button{padding:6px 10px}}@media (max-width:1240px){#where{display:none}}
 @media (max-width:980px){.tb-t{display:none}}
 @media (max-width:600px){#topbar{--tbh:54px;gap:6px}#topbar .res>span{height:30px;padding:0 9px 0 5px;font-size:12.5px}#topbar .res svg,#topbar .res img{width:19px;height:19px}#nav button,#topbar .tb-ic{min-height:38px}#topbar .tb-ic{width:38px}}
 @media (orientation:landscape) and (max-height:520px){
@@ -1387,6 +1388,68 @@ html.has-ui_map .tbi-ui_map svg,html.has-ui_guild .tbi-ui_guild svg,html.has-ui_
  body.v-hub .hub{width:min(100%,calc((100dvh - 48px)*16/9))}
 }
 @media (orientation:landscape) and (max-height:520px) and (min-width:1000px){.tb-t{display:flex;font-size:15px}.tb-t #ptitle{display:none}}
+
+/* ---------- campagne v3 : carte plein écran, récompenses, préparation ---------- */
+.wfull{width:100vw;margin:0 0 0 calc(50% - 50vw);display:flex;justify-content:center;position:relative}
+.wfull .wmap{width:min(100vw,calc((100dvh - var(--tbh,62px)) * 16 / 9));aspect-ratio:16/9;margin:0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.wfull .wmap::after{background:radial-gradient(ellipse at 50% 50%,transparent 60%,#0008 100%)}
+body.v-camp main{padding-top:0;padding-bottom:0;max-width:none}
+body.v-camp main:has(.chtop){padding-top:16px;max-width:1240px}
+.whud{position:absolute;z-index:4;left:5%;top:4%;max-width:42%;display:flex;flex-direction:column;gap:6px;padding:12px 16px 12px 14px;border-radius:12px;background:linear-gradient(135deg,#0d0a0cdd,#0d0a0c88 70%,transparent);text-shadow:0 2px 6px #000}
+.whud h2{font-size:clamp(18px,2.6vw,36px)!important;margin:0;color:#f3e6c8}
+.wprog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:Cinzel,serif;color:#cdbfa8;font-size:clamp(12px,1.2vw,15px)}.wprog>b{color:var(--gold);font-size:1.5em}
+.cstar{display:inline-flex;align-items:center;gap:5px;font-family:Cinzel,serif;color:#f3dfb0;font-weight:700}.cstar img{width:18px;height:18px;filter:drop-shadow(0 1px 2px #000)}.cstar small{font-family:"Alegreya Sans",sans-serif;font-weight:500;color:var(--mute);font-size:12px;margin-left:4px}
+.whud .diffs{margin:2px 0 0;flex-wrap:wrap}.whud .diffs button{min-height:32px;padding:4px 10px;font-size:12.5px;background:#0d0a0ccc}
+.wmap .affb{position:absolute;z-index:4;right:4.5%;bottom:5%;margin:0;max-width:30%;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:10px;border-radius:14px;background:radial-gradient(ellipse,#0d0a0ccc,#0d0a0c66 70%,transparent)}
+.affb img{width:clamp(110px,14vw,190px)!important;height:auto!important;aspect-ratio:1}
+.affb p{font-size:clamp(10.5px,1vw,13px);line-height:1.35;color:#d6c8b2;text-shadow:0 1px 3px #000}
+.chtop{flex-wrap:wrap;align-items:center}.chtop>div:nth-child(2){flex:1;min-width:240px}
+.chst{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.chst .diffs{margin:0}
+.srw{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px}
+.rws{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#e6d6b4;white-space:nowrap}.rws svg,.rws img{width:16px;height:16px;flex:none}
+.stg.done .rws{color:#b9ad9c}
+/* préparation */
+.prep{max-width:1180px;margin:0 auto}
+.prh{display:flex;align-items:center;gap:16px;margin-bottom:14px}.prh>button{flex:none}.prh>div{flex:1;min-width:0}
+.prk{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.prh h2{font-size:clamp(22px,3.2vw,38px)!important;margin:2px 0 0}
+.prst{position:static!important;display:flex;gap:2px}.prst img{width:30px;height:30px}
+.prg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.prg .panel{margin:0;background:linear-gradient(180deg,#1b1418f0,#110c0ff0)}
+.prg h3{font-size:16px;letter-spacing:.06em;margin:0 0 10px;color:#f0dfba}
+.prtt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.prtt span{color:var(--mute);font-size:14px}.prtt b{color:var(--gold);font-size:18px}
+.prslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.prs{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;aspect-ratio:3/4;border:2px solid var(--rc,#4a3742);border-radius:12px;background:#0c090b;min-height:0}
+.prs img{width:100%;height:100%;object-fit:cover;object-position:top;position:absolute;inset:0}
+.prs::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,#000e)}
+.prs b,.prs small{position:relative;z-index:1;margin-top:auto;text-align:center;font-family:Cinzel,serif;font-size:13px;color:#fff3dc;text-shadow:0 1px 3px #000}.prs small{margin:0 0 6px;font-family:inherit;font-size:11.5px;color:#cdbfa8}
+.prs b{margin-top:auto}
+.prs u{position:absolute;z-index:1;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac),0 0 0 2px #000a}
+.prs.vide{border-style:dashed;border-color:#5a4540;justify-content:center;align-items:center;color:#8a7868}.prs.vide span{font-size:34px;line-height:1}.prs.vide small{margin:0}.prs.vide::after{display:none}
+.prsyn{margin:10px 0 8px}
+.prpre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.prp{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border-radius:10px;font-size:13px}.prp i{display:flex}.prp img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top;margin-left:-6px;border:1px solid #000;box-shadow:0 0 0 1px #6b4c2e}.prp img:first-child{margin-left:0}
+.prp.on{border-color:var(--gold);box-shadow:0 0 12px #c9a45a44}
+.lnk{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline}
+.prfoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.prfo{width:78px;text-align:center;font-size:11.5px;line-height:1.2}.prfo img{width:78px;height:78px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #5a3a3a;display:block;margin-bottom:4px}
+.prfo b{display:block;font-weight:600;color:#e6d6b4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prfo small{color:var(--mute)}
+.prfo.boss img{border-color:#c0283c;box-shadow:0 0 14px #c0283c88}.prfo.boss small{color:#ff8a8a}
+.prrule{margin:-2px 0 12px;padding:8px 12px;border-left:3px solid var(--gold);background:#c9a45a14;border-radius:0 8px 8px 0;font-size:13.5px}
+.prrw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.prrw span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#0a0709;border:1px solid #3d2c2a;font-size:13px;font-weight:600}.prrw svg,.prrw img{width:20px;height:20px}
+.prgo{width:100%;min-height:56px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:6px}.prgo svg{width:22px;height:22px;flex:none}
+@media (max-width:760px){.prg{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:520px){
+ .whud{padding:4px 8px;gap:3px;left:2%;top:2%;max-width:46%;background:linear-gradient(135deg,#0d0a0cee,#0d0a0c99)}.whud h2{display:none}.whud .diffs{flex-wrap:nowrap;gap:3px}.wprog{font-size:11.5px}.cstar img{width:14px;height:14px}.cstar small{display:none}.whud .diffs button{min-height:28px!important;padding:2px 8px!important;font-size:11px}
+ .wmap .affb{padding:4px}.affb img{width:96px!important}.wmap .affb p{display:none}
+ .prh{margin-bottom:8px;gap:10px}.prh h2{font-size:20px!important}.prst img{width:22px;height:22px}
+ .prg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.prg .panel{padding:10px 12px}
+ .prslots{gap:6px}.prs{aspect-ratio:4/5}.prs b{font-size:11px}.prs small{font-size:10px;margin-bottom:4px}
+ .prsyn{margin:6px 0}.prpre{gap:6px;margin-bottom:6px}.prp{min-height:34px;padding:2px 8px}
+ .prfo{width:58px;font-size:10.5px}.prfo img{width:58px;height:58px}
+ .prrw{gap:5px;margin-bottom:8px}.prrw span{padding:3px 8px;font-size:11.5px}
+ .prgo{min-height:46px;font-size:16px}
+}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
@@ -1739,10 +1802,14 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const need=l=>40*l;
 const RMUL={c:.82,r:1,e:1.22,l:1.5},RSPD={c:0,r:2,e:4,l:7};
 const maxL=h=>40+(h.asc||0)*4;
-const DIF=[{n:'Normal',l:0,m:1,r:1,b:0,c:'#c9b48a'},{n:'Cauchemar',l:12,m:1.15,r:1.5,b:.08,c:'#b06cff'},{n:'Enfer',l:24,m:1.35,r:2.2,b:.16,c:'#ff5a3c'}];
+const DIF=[{n:'Normal',l:0,m:1,r:1,b:0,c:'#c9b48a'},{n:'Cauchemar',l:50,m:1.25,r:2.5,b:.12,c:'#b06cff'},{n:'Enfer',l:70,m:1.45,r:4,b:.22,c:'#ff5a3c'}];
 const pg=d=>d?(S.pd[d]||0):S.prog;
 const spg=(d,v)=>{if(d)S.pd[d]=v;else S.prog=v};
-const dOpen=d=>d===0||pg(d-1)>=24;
+const starN=d=>{let n=0;for(let i=0;i<STG.length;i++)n+=((S.stars||{})[d+'|'+i])||0;return n};const starMax=()=>STG.length*3;
+const dOpen=d=>d===0||pg(d)>0||starN(d-1)>=starMax();
+const dlvl=(i,d)=>!d?elvl(i):d===1?50+Math.round(elvl(i)*.5):70+Math.round(elvl(i)*.6);
+const campRw=(si,dd)=>{const D=DIF[dd],st=STG[si],first=si>=pg(dd),r=[[ICO.om,fmt(Math.round((120+35*si)*D.r))+' ombres'],[`<img class="rwi" src="img/r_xp.webp" alt="">`,fmt(Math.round((70+23*si)*D.r))+' XP par héros'],[`<img class="rwi" src="img/r_objet.webp" alt="">`,'Objet '+Math.round(Math.min(1,.75+dd*.1)*100)+' %']];if(dd)r.push([ICO.ess,(1+dd)+' essences (50 %)']);if(first&&st.boss)r.push([ICO.te,'1 éclat terne (1re victoire)']);return r};
+const rwShort=r=>r.map(x=>`<span class="rws">${x[0]}${x[1]}</span>`).join('');
 const ascCost=h=>({ess:10*((h.asc||0)+1)*(RAR[H[h.id].rar].i+1),om:1000*((h.asc||0)+1)});
 const relV=h=>({ess:[3,6,12,25][RAR[H[h.id].rar].i]+(h.ev+(h.dup||0))*2+Math.floor(h.lvl/5)+(h.asc||0)*5,om:100+h.lvl*20});
 
@@ -1977,23 +2044,24 @@ function vHub(){const av=S.avatar&&H[S.avatar]?H[S.avatar]:H[(S.heroes[0]||{}).i
  $('#view').innerHTML=`<div class="hub ${hubImg?'img':''}" style="${hubImg?`background-image:url('${hubImg}')`:''}"><div class="hubfog"></div>
   ${HUB.map(([v,n,sub,x,y,img])=>`<button class="hspot ${pulse===v?'pulse':''}" data-v="${v}" style="left:${x}%;top:${y}%"><span class="hmed" style="background-image:url('${img||(av?av.look.img:'')}')"></span>${dot[v]?'<i class="hdot"></i>':''}<span class="hlab"><b>${n}</b><small>${sub}</small></span></button>`).join('')}<button class="hnext" data-v="guild"><small>Vers le</small><b>Quartier des guildes</b><i>›</i></button></div>`}
 (function(){const im=new Image();im.onload=()=>{hubImg='img/hub.jpg';if(view==='hub')vHub()};im.src='img/hub.jpg'})();
-function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v+(document.body.classList.contains('rotok')?' rotok':'');{const w=document.getElementById('where');if(w)w.textContent=v==='hub'?'':(HUBN[v]||'')}musicMood(v);({hub:vHub,shop:vShop,camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild,fosse:vFosse,event:vEvent,rank:vRank}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
+function go(v){if(B&&v!=='combat'){B.dead=1;B=null}view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRes();if(S.tut===2&&v==='inv')S.tut=3;document.body.className='v-'+v+(document.body.classList.contains('rotok')?' rotok':'');{const w=document.getElementById('where');if(w)w.textContent=v==='hub'?'':(HUBN[v]||'')}musicMood(v);({hub:vHub,shop:vShop,camp:vCamp,heros:vHeros,inv:vInv,daily:vDaily,codex:vCodex,invent:vInvent,tower:vTower,ach:vAch,guild:vGuild,fosse:vFosse,event:vEvent,rank:vRank,prep:vPrep}[v]||(()=>{}))();window.scrollTo(0,0);dotUpd();showTut()}
 const hc=(h,extra='')=>{const b=H[h.id];return `<button class="hc ${extra}" data-uid="${h.uid}" style="border-color:${RAR[b.rar].c}">${S.team.includes(h.uid)?'<span class="tag">Équipe</span>':''}<span class="pw">${portrait(b.look,b.aff)}</span><div class="hn">${b.n}</div><div class="hm"><span class="aff" style="color:${AFF[b.aff].c}">${AFF[b.aff].n}</span> · Niv. ${h.lvl}${h.ev?` · Éveil ${h.ev}`:''}</div></button>`};
 let campCh=null;
 const WMAP={img:'img/monde.jpg',pos:[[11,74],[23.5,51],[52,53],[39,27],[69,27],[88,15]]};
 function vCamp(){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);const cur=STG[Math.min(S.prog,STG.length-1)];if(!dOpen(S.diff))S.diff=0;const D=DIF[S.diff],P=pg(S.diff);
  const chIdx=ci=>STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),chOpen=ci=>P>=chIdx(ci)[0];if(campCh!==null&&!chOpen(campCh))campCh=null;
- const teamBar=`<div class="team"><strong>Équipe</strong>${[0,1,2,3].map(k=>{const h=team[k];return h?`<button class="mini tmini" data-tmopen="1" style="border-color:${RAR[H[h.id].rar].c}" title="${H[h.id].n}">${portrait(hLook(h),H[h.id].aff)}</button>`:`<button class="mini tmini tme" data-tmopen="1" title="Ajouter un héros">+</button>`}).join('')}<span class="muted">Puissance ${fmt(team.reduce((a,h)=>a+power(h),0))}</span><button class="prim" data-tmopen="1">Composer l’équipe</button><span class="pre">${[0,1,2].map(k=>{const p=(S.presets||[])[k];const hs=(p||[]).map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),on=hs.length&&hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]);return `<span class="pset ${on?'on':''}"><button data-pl="${k}" title="${hs.length?'Charger : '+hs.map(x=>H[x.id].n).join(', '):'Emplacement vide : clique pour y enregistrer ton équipe actuelle'}"><b>Équipe ${k+1}</b>${hs.length?`<i>${hs.map(x=>`<img src="${hImg(x)}" alt="">`).join('')}</i>`:'<small>vide</small>'}</button><button data-ps="${k}" title="Enregistrer l’équipe actuelle dans l’équipe ${k+1}">Sauver</button></span>`}).join('')}</span></div>${synTxt(team.map(h=>h.id))?`<p class="syn" style="margin:-6px 0 10px">Synergies : ${synTxt(team.map(h=>h.id))}</p>`:`<p class="muted small" style="margin:-6px 0 10px">Astuce : 2 héros ou plus d’une même famille donnent une synergie.</p>`}
- <div class="pills diffs">${DIF.map((x,k)=>`<button data-diff="${k}" class="${S.diff===k?'on':''}" style="color:${x.c}" ${dOpen(k)?'':'disabled'}>${dOpen(k)?'':'🔒 '}${x.n}${k?` · niv. +${x.l}`:''}</button>`).join('')}<span class="muted small">${S.diff?`Ennemis plus forts (+${Math.round((D.m-1)*100)} %), récompenses ×${D.r}, meilleurs objets.`:dOpen(1)?'Le Cauchemar est ouvert.':'Termine la campagne pour ouvrir le Cauchemar.'}</span></div>`;
- const aff=`<div class="affb"><img src="img/affinites.webp" alt="Cycle des affinités"><p class="muted small">Affinités : le Sang domine le Givre, le Givre domine le Fer, le Fer domine le Sang (+30 % de dégâts, −20 % dans l’autre sens).</p></div>`;
+ const nx=S.diff<2?S.diff+1:null,sn=starN(S.diff),sm=starMax();
+ const diffs=`<div class="pills diffs">${DIF.map((x,k)=>`<button data-diff="${k}" class="${S.diff===k?'on':''}" style="color:${x.c}" ${dOpen(k)?'':'disabled'} title="${dOpen(k)?'':`3 étoiles sur toutes les batailles en ${DIF[k-1].n} pour l’ouvrir`}">${dOpen(k)?'':'🔒 '}${x.n}${k?` · niv. ${x.l}+`:''}</button>`).join('')}</div>`;
+ const stars=`<span class="cstar"><img src="img/vic_etoile.webp" alt="">${sn}/${sm}${nx!==null&&!dOpen(nx)?`<small>${sm-sn} étoile${sm-sn>1?'s':''} avant le ${DIF[nx].n}</small>`:''}</span>`;
+ const aff=`<div class="affb"><img src="img/affinites.webp" alt="Cycle des affinités"><p>Le <b style="color:#e05666">Sang</b> domine le <b style="color:#7cc4ff">Givre</b>, le Givre domine le <b style="color:#c9b48a">Fer</b>, le Fer domine le Sang. +30 % de dégâts, −20 % dans l’autre sens.</p></div>`;
  if(campCh===null){setBg(`img/bg${cur.ch+1}.jpg`);
-  $('#view').innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Les terres de Morvane</h2><p class="lore" style="margin:6px 0 0">Six terres maudites, du cimetière d’Ourle à la cité d’Airain. Choisis où porter le fer.</p></div><div class="tprog"><b>${Math.min(P,STG.length)}</b>/${STG.length}<small>batailles</small></div></div>${teamBar}
-  <div class="wmap ${WMAP.img?'wimg':''}" ${WMAP.img?`style="background-image:url(${WMAP.img})"`:''}>${WMAP.img?'':`<svg class="wpath" viewBox="0 0 100 56.25" preserveAspectRatio="none"><path d="M${WMAP.pos.map(([x,y])=>x+' '+(y*.5625)).join(' L')}"/></svg>`}
-  ${CH.map((c,ci)=>{const ix=chIdx(ci),done=Math.max(0,Math.min(ix.length,P-ix[0])),op=chOpen(ci),[x,y]=WMAP.pos[ci];return `<button class="wnode ${op?'':'lk'} ${done===ix.length?'done':''} ${op&&done<ix.length?'on':''}" data-chap="${ci}" style="left:${x}%;top:${y}%" ${op?'':'disabled'}><i style="background-image:url(img/bg${ci+1}.jpg)"></i><b>${['I','II','III','IV','V','VI'][ci]}. ${c.n}</b><small>${op?`<em style="--p:${done/ix.length*100}%"></em>${done}/${ix.length} batailles`:'🔒 Verrouillé'}</small></button>`}).join('')}</div>${aff}`;return}
+  $('#view').innerHTML=`<div class="wfull"><div class="wmap ${WMAP.img?'wimg':''}" ${WMAP.img?`style="background-image:url(${WMAP.img})"`:''}>${WMAP.img?'':`<svg class="wpath" viewBox="0 0 100 56.25" preserveAspectRatio="none"><path d="M${WMAP.pos.map(([x,y])=>x+' '+(y*.5625)).join(' L')}"/></svg>`}
+  <div class="whud"><h2>Les terres de Morvane</h2><div class="wprog"><b>${Math.min(P,STG.length)}</b>/${STG.length} batailles ${stars}</div>${diffs}</div>
+  ${CH.map((c,ci)=>{const ix=chIdx(ci),done=Math.max(0,Math.min(ix.length,P-ix[0])),op=chOpen(ci),[x,y]=WMAP.pos[ci];return `<button class="wnode ${op?'':'lk'} ${done===ix.length?'done':''} ${op&&done<ix.length?'on':''}" data-chap="${ci}" style="left:${x}%;top:${y}%" ${op?'':'disabled'}><i style="background-image:url(img/bg${ci+1}.jpg)"></i><b>${['I','II','III','IV','V','VI'][ci]}. ${c.n}</b><small>${op?`<em style="--p:${done/ix.length*100}%"></em>${done}/${ix.length} batailles`:'🔒 Verrouillé'}</small></button>`}).join('')}${aff}</div></div>`;return}
  const ci=campCh,c=CH[ci],ix=chIdx(ci);setBg(`img/bg${ci+1}.jpg`);
- const list=`<div class="stages ${CMAP[ci]?'slim':''}">${ix.map(i=>{const s=STG[i];return `<button class="stg ${s.boss?'boss':''} ${i<P?'done':''} ${i===P?'cur':''}" data-stage="${i}" ${i>P||!team.length?'disabled':''}><b>${ci+1}-${s.k+1} ${s.n}${i<P?stStars(i):''}</b><span class="st">Ennemis niv. ${elvl(i)+D.l} · ${s.e.length} adversaires</span><span class="st">${i<P&&sto(i)?`<span class="replay" data-story="${i}">Revoir l’histoire</span> · `:''}${i<P?'Terminé, rejouable':i===P?(s.boss?'Boss, à vaincre':'À vaincre'):'Verrouillé'}</span></button>`}).join('')}</div>`;
- $('#view').innerHTML=`<div class="chtop"><button data-chap="-1">‹ Carte du monde</button><div><h2 style="font-size:clamp(24px,3.4vw,38px);margin:0">Chapitre ${ci+1}. ${c.n}</h2><p class="lore" style="margin:4px 0 0">${c.d}</p></div></div>${teamBar}
- <section class="chap ${CMAP[ci]?'chm':''}">${CMAP[ci]?chMap(ci,P,team):''}${list}</section>${aff}`}
+ const list=`<div class="stages ${CMAP[ci]?'slim':''}">${ix.map(i=>{const s=STG[i];return `<button class="stg ${s.boss?'boss':''} ${i<P?'done':''} ${i===P?'cur':''}" data-prep="camp|${i}" ${i>P?'disabled':''}><b>${ci+1}-${s.k+1} ${s.n}${i<P?stStars(i):''}</b><span class="st">Ennemis niv. ${dlvl(i,S.diff)} · ${s.e.length} adversaires${i<P&&sto(i)?` · <span class="replay" data-story="${i}">Revoir l’histoire</span>`:''}</span><span class="st srw">${rwShort(campRw(i,S.diff))}</span></button>`}).join('')}</div>`;
+ $('#view').innerHTML=`<div class="chtop"><button data-chap="-1">‹ Carte du monde</button><div><h2 style="font-size:clamp(24px,3.4vw,38px);margin:0">Chapitre ${ci+1}. ${c.n}</h2><p class="lore" style="margin:4px 0 0">${c.d}</p></div><div class="chst">${diffs}${stars}</div></div>
+ <section class="chap ${CMAP[ci]?'chm':''}">${CMAP[ci]?chMap(ci,P,team):''}${list}</section>`}
 const elvl=i=>{const s=STG[i],x=s?s.ch*4+Math.min(3,s.k*3/7):i/2;return x<12?1+Math.round(x*3.5):40+Math.round((x-12)*1.5)};const ENM=1.25;
 const LORE={
 tibalt:['Il a creusé dix mille tombes à Ourle et n’en a jamais refermé une sans prier. Le soir où les morts se sont relevés, il a simplement retourné sa pelle.','« Chacun sa place. La tienne est sous terre. »'],
@@ -2390,18 +2458,19 @@ const skI=(s,c='skico')=>`<img class="${c}" src="img/sk_${skIco(s)}.webp" alt=""
 const topB=h=>{const e=h.ev||0,a=h.asc||0;return e||a?`<div class="topb">${a?`<span class="tba">${'<i></i>'.repeat(a)}</span>`:''}${e?`<span class="tbe">${'<i></i>'.repeat(e)}</span>`:''}</div>`:''};
 
 const tmBtn=()=>{const t=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);return `<button class="tmb" data-tmopen="1" title="Composer l’équipe"><span>${t.map(h=>`<img src="${H[h.id].look.img}" alt="" style="border-color:${RAR[H[h.id].rar].c}">`).join('')}</span>Équipe</button>`};
-let tmSel=[],tmFam='all';
-function openTeam(){tmSel=S.team.filter(u=>S.heroes.some(h=>h.uid===u));tmFam='all';rTeam();$('#modal').classList.remove('hide')}
+let tmSel=[],tmFam='all',tmTarget=null;
+const NPRE=5,preN=k=>((S.presetN||[])[k])||('Équipe '+(k+1)),preH=k=>((S.presets||[])[k]||[]).map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean);
+function openTeam(target){tmTarget=Number.isInteger(target)?target:null;const src=tmTarget===null?S.team:((S.presets||[])[tmTarget]||[]);tmSel=src.filter(u=>S.heroes.some(h=>h.uid===u));tmFam='all';rTeam();$('#modal').classList.remove('hide')}
 function rTeam(){const sel=tmSel.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),fams=[...new Set(S.heroes.map(h=>H[h.id]&&H[h.id].fac).filter(Boolean))];
  const hs=S.heroes.filter(h=>H[h.id]&&(tmFam==='all'||H[h.id].fac===tmFam)).sort((a,b)=>power(b)-power(a)),syn=synTxt(sel.map(h=>h.id));
  const sc=$('#mbox').querySelector('.tmgrid'),st=sc?sc.scrollTop:0;
  $('#mbox').className='mbox tmm';
- $('#mbox').innerHTML=`<button class="xclose" data-closem="1" aria-label="Fermer">×</button><h2>Composer l’équipe</h2><p class="muted small" style="margin:0 0 10px">Touche un héros pour l’ajouter ou le retirer. 4 au maximum, l’ordre compte peu.</p>
+ $('#mbox').innerHTML=`<button class="xclose" data-closem="1" aria-label="Fermer">×</button><h2>${tmTarget===null?'Composer l’équipe':'Modifier : '+esc(preN(tmTarget))}</h2><p class="muted small" style="margin:0 0 10px">Touche un héros pour l’ajouter ou le retirer. 4 au maximum, l’ordre compte peu.</p>
  <div class="tmslots">${[0,1,2,3].map(k=>{const h=sel[k];if(!h)return `<div class="tms vide"><span>+</span></div>`;const b=H[h.id];return `<button class="tms" data-tmx="${h.uid}" style="--rc:${RAR[b.rar].c}" title="Retirer ${b.n}"><img src="${hImg(h)}" alt=""><b>${b.n.split(/[ ,]/)[0]}</b><i>×</i></button>`}).join('')}</div>
  <div class="tminfo"><span>Puissance <b>${fmt(sel.reduce((a,h)=>a+power(h),0))}</b></span><span class="${syn?'syn':'muted'}">${syn?'Synergies : '+syn:'Aucune synergie (2 héros d’une même famille)'}</span></div>
  <div class="pills tmf"><button data-tmf="all" class="${tmFam==='all'?'on':''}">Tous</button>${fams.map(f=>`<button data-tmf="${f}" class="${tmFam===f?'on':''}" title="${FAC[f]}">${famI(f)}</button>`).join('')}</div>
  <div class="tmgrid">${hs.map(h=>{const b=H[h.id],k=tmSel.indexOf(h.uid);return `<button class="tmh ${k>=0?'on':''}" data-tmh="${h.uid}" style="--rc:${RAR[b.rar].c};--ac:${AFF[b.aff].c}"><img src="${hImg(h)}" alt="" loading="lazy">${k>=0?`<em>${k+1}</em>`:''}<u title="${AFF[b.aff].n}"></u><b>${b.n}</b><small>Niv. ${h.lvl} · ${fmt(power(h))}</small></button>`}).join('')}</div>
- <div class="row-btn tmok"><button class="prim" data-tmok="1" ${sel.length?'':'disabled'}>Valider l’équipe (${sel.length}/4)</button><button data-closem="1">Annuler</button></div>`;
+ <div class="row-btn tmok"><button class="prim" data-tmok="1" ${sel.length?'':'disabled'}>${tmTarget===null?'Valider l’équipe':'Enregistrer'} (${sel.length}/4)</button><button data-closem="1">Annuler</button></div>`;
  const g=$('#mbox').querySelector('.tmgrid');if(g)g.scrollTop=st}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.tmopen!==undefined){e.stopImmediatePropagation();return openTeam()}
@@ -2409,14 +2478,42 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(d.tmx){tmSel=tmSel.filter(u=>u!==+d.tmx);return rTeam()}
  if(d.tmf){tmFam=d.tmf;return rTeam()}
  if(d.finfo){const f=t.closest('.fwk');if(f)f.classList.toggle('open');return}
- if(d.tmok){if(!tmSel.length)return;S.team=[...tmSel];save();$('#modal').classList.add('hide');play('heal');toast('Équipe prête');return go(view)}
+ if(d.tmok){if(!tmSel.length)return;if(tmTarget!==null){S.presets=S.presets||[];S.presets[tmTarget]=[...tmSel];toast(preN(tmTarget)+' enregistrée')}else{S.team=[...tmSel];toast('Équipe prête')}save();$('#modal').classList.add('hide');play('heal');return go(view)}
 },true);
 
+/* ---------- page de préparation (choix de l’équipe avant combat) ---------- */
+let PREP=null;
+function prepOpen(cfg){PREP=cfg;go('prep')}
+function prepCamp(si){const st=STG[si],dd=S.diff||0,D=DIF[dd];prepOpen({kicker:`Campagne · ${CH[st.ch].n} · <span style="color:${D.c}">${D.n}</span>`,title:`${st.ch+1}-${st.k+1} ${st.n}`,bg:`img/bg${st.ch+1}.jpg`,
+ foes:st.e.map((id,k)=>({img:EN[id].look.img,n:EN[id].n,lvl:dlvl(si,dd)+(st.boss&&!k?2:0),boss:st.boss&&!k,tip:st.boss&&!k?EN[id].tip:''})),rw:campRw(si,dd),cost:`${campCost(si,dd)} ${ICO.en}`,
+ stars:((S.stars||{})[dd+'|'+si])||0,go:()=>startBattle(si),back:'camp'})}
+function vPrep(){const c=PREP;if(!c)return go('hub');setBg(c.bg||'img/bg1.jpg');
+ const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),pw=team.reduce((a,h)=>a+power(h),0),syn=synTxt(team.map(h=>h.id));
+ const slots=[0,1,2,3].map(k=>{const h=team[k];if(!h)return `<button class="prs vide" data-tmopen="1"><span>+</span><small>Ajouter</small></button>`;const b=H[h.id];return `<button class="prs" data-tmopen="1" style="--rc:${RAR[b.rar].c};--ac:${AFF[b.aff].c}"><img src="${hImg(h)}" alt=""><u title="${AFF[b.aff].n}"></u><b>${b.n.split(/[ ,]/)[0]}</b><small>Niv. ${h.lvl}</small></button>`}).join('');
+ const pres=[...Array(NPRE).keys()].map(k=>{const hs=preH(k);if(!hs.length)return '';const on=hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]);return `<button class="prp ${on?'on':''}" data-prl="${k}"><b>${esc(preN(k))}</b><i>${hs.map(x=>`<img src="${hImg(x)}" alt="">`).join('')}</i></button>`}).join('');
+ $('#view').innerHTML=`<div class="prep"><div class="prh"><button data-prepback="1">‹ Retour</button><div><small class="prk">${c.kicker||''}</small><h2>${c.title}</h2>${c.sub?`<p class="lore">${c.sub}</p>`:''}</div>${c.stars!==undefined?`<i class="vst prst">${[0,1,2].map(k=>`<img src="img/${k<c.stars?'vic_etoile':'vic_etoile_vide'}.webp" alt="">`).join('')}</i>`:''}</div>
+ <div class="prg"><section class="panel prt"><div class="prtt"><h3>Ton équipe</h3><span>Puissance <b>${fmt(pw)}</b></span></div><div class="prslots">${slots}</div>
+  <p class="${syn?'syn':'muted'} small prsyn">${syn?'Synergies : '+syn:'Astuce : 2 héros ou plus d’une même famille donnent une synergie.'}</p>
+  <div class="prpre">${pres||`<span class="muted small">Aucune équipe enregistrée. Crée tes équipes par défaut dans <button class="lnk" data-go="heros">Héros</button>.</span>`}</div>
+  <div class="row-btn"><button data-tmopen="1">Composer l’équipe</button>${pres?`<button class="ghost" data-go="heros">Gérer mes équipes</button>`:''}</div></section>
+ <section class="panel prf"><h3>Adversaires</h3><div class="prfoes">${c.foes.map(f=>`<div class="prfo ${f.boss?'boss':''}" title="${esc(f.n)}${f.tip?' · '+esc(f.tip):''}"><img src="${f.img}" alt=""><b>${f.n}</b><small>${f.boss?'Boss · ':''}Niv. ${f.lvl}</small></div>`).join('')}</div>${c.rule?`<p class="prrule">${c.rule}</p>`:''}
+  <h3>Récompenses</h3><div class="prrw">${c.rw.map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</div>
+  <button class="prim prgo" data-prepgo="1" ${team.length&&!c.lock?'':'disabled'}>${c.btn||'Combattre'}${c.cost?` · ${c.cost}`:''}</button>${c.lock?`<p class="muted small">${c.lock}</p>`:''}</section></div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.prep){if(e.target.closest('[data-story]'))return;e.stopImmediatePropagation();const [k,a]=d.prep.split('|');if(k==='camp')return prepCamp(+a);if(k==='tower')return prepTower(+a);if(k==='dun'){const [f,fl]=a.split(',');return prepDun(f,+fl)}if(k==='arena')return prepArena(+a);return}
+ if(d.prepgo!==undefined){e.stopImmediatePropagation();if(PREP&&PREP.go)PREP.go();return}
+ if(d.prepback!==undefined){e.stopImmediatePropagation();const b=PREP&&PREP.back;if(PREP&&PREP.ft)fosTab=PREP.ft;return go(b||'hub')}
+ if(d.prl!==undefined){e.stopImmediatePropagation();const hs=preH(+d.prl);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.prl)+' chargée')}return go(view)}
+ if(d.pedit!==undefined){e.stopImmediatePropagation();return openTeam(+d.pedit)}
+ if(d.pren!==undefined){e.stopImmediatePropagation();const k=+d.pren,n=prompt('Nom de l’équipe',preN(k));if(n&&n.trim()){S.presetN=S.presetN||[];S.presetN[k]=n.trim().slice(0,20);save()}return go(view)}
+ if(d.pclr!==undefined){e.stopImmediatePropagation();const k=+d.pclr;if(confirm('Vider '+preN(k)+' ?')){S.presets[k]=null;save()}return go(view)}
+ if(d.puse!==undefined){e.stopImmediatePropagation();const hs=preH(+d.puse);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.puse)+' devient ton équipe active')}return go(view)}
+},true);
 const CMAP={0:{img:'img/camp_1.jpg',pos:[[50,80],[35,67.5],[52,59.5],[65,52.5],[28.5,42],[66,32],[46,24.5],[67,12]]},1:{img:'img/camp_2.jpg',pos:[[65,82],[24.5,68],[77.5,57],[23.5,50],[77.5,40.7],[33,32.7],[79.5,23.7],[65,13]]},2:{img:'img/camp_3.jpg',pos:[[72,83],[21,73],[77,59.8],[24,50],[74.5,41.3],[40,32.5],[74.5,23],[66,13]]},3:{img:'img/camp_4.jpg',pos:[[26,86],[25,70],[76,62],[22,54],[76,42],[26,35],[76,24],[52,13]]},4:{img:'img/camp_5.jpg',pos:[[38,90],[37,74],[70,63],[32,56],[74,45],[32,37],[69,28],[63,14]]},5:{img:'img/camp_6.jpg',pos:[[38,92],[77,81],[42,69],[76,60],[32,51],[77,42],[42,33],[70,16]]}};
 function chMap(ci,P,team){const m=CMAP[ci],idx=STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),cur=idx.indexOf(P),lead=team[0];
  const fog=cur<0?(P>idx[idx.length-1]?0:100):Math.max(0,m.pos[cur][1]-9);
  return `<div class="cmap" style="background-image:url(${m.img});--fog:${fog}%"><i class="cfog"></i>${idx.map((i,k)=>{const s=STG[i],[x,y]=m.pos[k],e=EN[s.e[0]];
-  return `<button data-stage="${i}" class="cnode ${s.boss?'cb':''} ${i<P?'done':''} ${i===P?'on':''}" style="left:${x}%;top:${y}%" ${i>P||!team.length?'disabled':''} title="${s.n}">${s.boss&&e?`<img src="${e.look.img}" alt="">`:`<b>${k+1}</b>`}<span>${s.n}${i<P?' ✓':''}</span>${i===P&&lead?`<em><img src="${H[lead.id].look.img}" alt=""></em>`:''}</button>${i<P?stStars(i).replace('class="vst"',`class="vst vst2" style="left:${x}%;top:${y}%"`):''}`}).join('')}</div>`}
+  return `<button data-prep="camp|${i}" class="cnode ${s.boss?'cb':''} ${i<P?'done':''} ${i===P?'on':''}" style="left:${x}%;top:${y}%" ${i>P?'disabled':''} title="${s.n}">${s.boss&&e?`<img src="${e.look.img}" alt="">`:`<b>${k+1}</b>`}<span>${s.n}${i<P?' ✓':''}</span>${i===P&&lead?`<em><img src="${H[lead.id].look.img}" alt=""></em>`:''}</button>${i<P?stStars(i).replace('class="vst"',`class="vst vst2" style="left:${x}%;top:${y}%"`):''}`}).join('')}</div>`}
 const stStars=i=>{const n=((S.stars||{})[(S.diff||0)+'|'+i])||0;return `<i class="vst">${[0,1,2].map(k=>`<img src="img/${k<n?'vic_etoile':'vic_etoile_vide'}.webp" alt="">`).join('')}</i>`};
 let cineT=[];const tourF=(r,im)=>`${im?`<i class="tmat" style="--mc:${RAR[r].c}"></i>`:''}<i class="tband" style="--mc:${RAR[r].c}"></i><i class="tourf t-${r}" style="--tf:url(img/tour_${r}.webp?v=3)"></i>`;
 function crackSvg(){const R=Math.random,cx=112+R()*16-8,cy=300+R()*40-20,P=[];
@@ -2491,7 +2588,7 @@ function startFight(cfg){const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).f
 function startBattle(si,noStory){const st=STG[si],dd=S.diff||0,D=DIF[dd];S.seen=S.seen||{};nrgTick();const ncost=campCost(si,dd);if(S.en<ncost){nrgModal(ncost);return false}
  if(!noStory&&dd===0&&sto(si)&&sto(si).i&&!S.seen['i'+stk(si)]){S.seen['i'+stk(si)]=1;save();showStory(sto(si).i,`img/bg${st.ch+1}.jpg`,()=>startBattle(si,1));return true}
  const ok=startFight({kind:'camp',si,diff:dd,title:`${st.ch+1}-${st.k+1} ${st.n}${dd?` · ${D.n}`:''}`,sub:`${CH[st.ch].n}${st.boss?` · boss : ${EN[st.e[0]].tip||''}`:''}`,bg:st.ch+1,
-  foes:st.e.map((id,k)=>{const boss=st.boss&&k===0;return {base:EN[id],lvl:elvl(si)+(boss?2:0)+D.l,mod:boss?{hp:2.8*D.m*ENM,atk:1.15*D.m*ENM,def:1.05*D.m,spd:5+dd*3,boss:1}:{hp:D.m*ENM,atk:D.m*ENM,def:D.m,spd:2+dd*2}}})});if(ok){nrgPay(ncost);renderRes();if(dd&&st.boss){const bu=B.units.find(u=>u.side==='e'&&u.boss);if(bu&&!bu.mech)bu.mech=['reflect','curse','timer'][st.ch%3]}}return ok}
+  foes:st.e.map((id,k)=>{const boss=st.boss&&k===0;return {base:EN[id],lvl:dlvl(si,dd)+(boss?2:0),mod:boss?{hp:2.8*D.m*ENM,atk:1.15*D.m*ENM,def:1.05*D.m,spd:5+dd*3,boss:1}:{hp:D.m*ENM,atk:D.m*ENM,def:D.m,spd:2+dd*2}}})});if(ok){nrgPay(ncost);renderRes();if(dd&&st.boss){const bu=B.units.find(u=>u.side==='e'&&u.boss);if(bu&&!bu.mech)bu.mech=['reflect','curse','timer'][st.ch%3]}}return ok}
 const REG=['goule','acolyte','creux','noye','molosse'],BOSSES=['prevot','nebreuse','azhrak'];
 let dunFam='suaire',dunFloor=1,arenaOpp=null;
 const flvl=f=>1+f*2;
@@ -2740,10 +2837,10 @@ function finish(b,r){if(B!==b)return;B.cur=null;upd();const c=b.cfg;let html,lin
  if(r==='win'){track('win');{const f=featF();if(!S.fw||S.fw.week!==wk())S.fw={week:wk(),n:0,got:0};if(S.team.map(u=>S.heroes.find(x=>x.uid===u)).filter(x=>x&&H[x.id].fac===f).length>=2)S.fw.n++}if(S.tut<2&&c.kind==='camp')S.tut=2;
   if(c.kind==='camp'){const dd=c.diff||0,D=DIF[dd],st=STG[c.si],first=c.si>=pg(dd),om=Math.round((120+35*c.si)*D.r),xp=Math.round((70+23*c.si)*D.r);S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);
    if(st.boss)track('boss');
-   if(Math.random()<.75+dd*.1){const it=genItem(Math.round(c.si/2)+dd*5,null,D.b);S.inv.push(it);lines.push(itWin(it))}
+   if(Math.random()<.75+dd*.1){const it=genItem(Math.round(c.si/2)+dd*10,null,D.b);S.inv.push(it);lines.push(itWin(it))}
    if(dd&&Math.random()<.5){const e=1+dd;S.ess+=e;lines.push(`${e} essences d’ascension`)}
    if(first){spg(dd,c.si+1);if(st.boss){S.te++;lines.push('1 éclat terne (boss final vaincu)')}}
-   S.stars=S.stars||{};{const sk=dd+'|'+c.si;if((S.stars[sk]||0)<stars)S.stars[sk]=stars}const fin=first&&c.si===STG.length-1;if(first&&c.si===23&&!dd)extra='<p>Azhrak est tombé. Trois nouveaux chapitres s’ouvrent, et le Cauchemar aussi.</p>';if(fin){head=dd===2?'L’Enfer est vaincu':'Morvane respire';extra=dd<2?`<p>Le Colosse est tombé, la campagne est terminée. La difficulté <b style="color:${DIF[dd+1].c}">${DIF[dd+1].n}</b> est maintenant ouverte dans la Campagne : mêmes lieux, ennemis bien plus forts, meilleures récompenses.</p>`:'<p>Vous avez terminé la campagne dans sa difficulté la plus dure. Respect.</p>'}
+   S.stars=S.stars||{};{const sk=dd+'|'+c.si,wasOpen=dd<2&&dOpen(dd+1);if((S.stars[sk]||0)<stars)S.stars[sk]=stars;if(dd<2&&!wasOpen&&dOpen(dd+1))extra+=`<p>Toutes les batailles à 3 étoiles. La difficulté <b style="color:${DIF[dd+1].c}">${DIF[dd+1].n}</b> est ouverte.</p>`}const fin=first&&c.si===STG.length-1;if(first&&c.si===23&&!dd)extra='<p>Azhrak est tombé. Trois nouveaux chapitres s’ouvrent.</p>';if(fin){head=dd===2?'L’Enfer est vaincu':'Morvane respire';extra=dd<2?`<p>Le Colosse est tombé, la campagne est terminée. Obtiens 3 étoiles sur chaque bataille pour ouvrir la difficulté <b style="color:${DIF[dd+1].c}">${DIF[dd+1].n}</b> : mêmes lieux, ennemis bien plus forts, meilleures récompenses.</p>`:'<p>Vous avez terminé la campagne dans sa difficulté la plus dure. Respect.</p>'}
    btns=`${c.si+1<STG.length&&c.si+1<=pg(dd)?`<button class="prim" data-stage="${c.si+1}">Niveau suivant · ${campCost(c.si+1,dd)} ${ICO.en}</button>`:''}<button data-stage="${c.si}">Rejouer · ${campCost(c.si,dd)} ${ICO.en}</button><button data-go="camp">Campagne</button>`}
   else if(c.kind==='dun'){if(FARM){FARM.done++;FARM.left--}const om=80+30*c.f,xp=50+30*c.f;if(FARM)FARM.om+=om;S.om+=om;lines.push(`${fmt(om)} ombres`,`${xp} XP pour chaque héros`);giveXp(xp,lines);track('dun');
    const n=Math.random()<.35?2:1;for(let k=0;k<n;k++){const it=genItem(c.f<=20?c.f*.75:15+(c.f-20)*.3,c.fam,Math.min(.1,c.f*.003));S.inv.push(it);lines.push(itWin(it));if(FARM)FARM.its.push(it)}if(FARM)extra=`<p class="farmst">Farm ${FARM.done}/${FARM.n}${FARM.left>0?' · combat suivant dans un instant…':' · terminé'}</p>`;
