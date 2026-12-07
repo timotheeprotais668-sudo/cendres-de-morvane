@@ -50,7 +50,7 @@ function sumCine(k,n,res,best){
  const em=`url(img/eclat_${k}.webp)`;
  o.innerHTML=`<div class="cst"><i class="cbg"></i><i class="cwg"></i><i class="cond"></i><i class="cpil"><i></i></i>
   <div class="csh"><i class="csg"></i><div class="csb"><img src="img/eclat_${k}.webp" alt=""><img class="ek1" src="img/eclat_${k}_k1.webp" alt=""><img class="ek2" src="img/eclat_${k}_k2.webp" alt=""><img class="ek3" src="img/eclat_${k}_k3.webp" alt=""><i class="ccr" style="-webkit-mask-image:${em};mask-image:${em}">${crackSvg()}</i></div></div>
-  <i class="cfr"></i><div class="cbits" style="--em:${em}">${bits}</div></div>
+  <i class="cfr"></i><div class="cbits" style="--em:url(${absU('img/eclat_'+k+'.webp')})">${bits}</div></div>
   <i class="cfl"></i><p class="ctx">${k==='te'?'L’éclat terne':'L’éclat sanglant'} frémit…</p><div class="crev"></div><small class="cskip">Toucher pour passer</small>`;
  document.body.appendChild(o);
  const ctx=o.querySelector('.ctx'),say=(s,c)=>{ctx.textContent=s;ctx.style.color=c||'';ctx.classList.remove('pop');void ctx.offsetWidth;ctx.classList.add('pop')};
