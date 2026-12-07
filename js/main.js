@@ -3,6 +3,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rotok]');i
 /* ---------- plein écran au premier clic ---------- */
 (function(){const de=document.documentElement;document.addEventListener('click',function f(e){if(e.target&&e.target.id==='fs')return;document.removeEventListener('click',f);if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});r&&r.then&&r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}})})();
 go('hub');showHome();
+/* Pages légales */
+document.getElementById('legalb')?.addEventListener('click',()=>window.open('legal/mentions.html','_blank','noopener'));
 /* Version installable : service worker + bouton « Installer le jeu » */
 (()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const b=document.getElementById('instb');if(!b)return;let ev=null;const solo=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
