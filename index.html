@@ -1515,6 +1515,8 @@ body.v-camp main:has(.chtop){padding-top:16px;max-width:1240px}
 .wfc{font-family:Cinzel,serif;color:#e6d6b4}.wfc b{font-size:22px;color:var(--fc)}
 @media (prefers-reduced-motion:reduce){.wsav img,.wsag{animation:none}}
 @media (orientation:landscape) and (max-height:520px){.wkc{padding:12px 14px}.wkc p{font-size:13px;margin-bottom:8px}.wfm img{width:32px;height:32px}}
+
+.odds{margin-top:22px}.oddg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.oddg>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:#0a0709;border:1px solid #3d2c2a}.oddg b{font-family:Cinzel,serif;margin-bottom:4px}.oddg span{font-size:14px;font-weight:600}.oddg small{color:var(--mute);margin-top:4px}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
@@ -2087,15 +2089,21 @@ function vShop(){setBg('img/hub.jpg');S.buys=S.buys||{};const hs=shopHeroes(),po
  <h3 class="sect">Gemmes</h3><div class="shgrid">${SHOP.gems.map(x=>card(x)).join('')}</div>
  <h3 class="sect">Éclats</h3><div class="shgrid">${SHOP.shards.map(x=>card(x)).join('')}</div>
  <h3 class="sect">Ombres et essences</h3><div class="shgrid">${SHOP.res.map(x=>card(x)).join('')}</div>
- <p class="small muted" style="margin-top:22px">Prototype : le paiement n’est pas encore branché. Un achat confirmé ici est simulé, aucun argent n’est prélevé.</p>`}
+ <section class="panel odds"><h3>Taux d’obtention</h3><div class="oddg"><div><b>Éclat terne</b><span style="color:${RAR.l.c}">Légendaire 0,2 %</span><span style="color:${RAR.e.c}">Épique 2,8 %</span><span style="color:${RAR.r.c}">Rare 27 %</span><span>Commun 70 %</span><small>Épique garanti au plus tard au ${PITY.te.n}e tirage sans épique.</small></div><div><b>Éclat sanglant</b><span style="color:${RAR.l.c}">Légendaire 5 %</span><span style="color:${RAR.e.c}">Épique 25 %</span><span style="color:${RAR.r.c}">Rare 70 %</span><small>Légendaire garanti au plus tard au ${PITY.sa.n}e tirage sans légendaire.</small></div></div><p class="small muted" style="margin:10px 0 0">La famille de la semaine sort deux fois plus souvent. Paiements traités par Stripe, prix TTC en CHF. Les offrandes sont des biens numériques livrés immédiatement.</p></section>`}
 function buyAsk(id){const it=shopItem(id);if(!it)return;const what=id==='pass'?'Pacte de 30 jours : 150 gemmes maintenant, puis 30 gemmes et 1 éclat terne par jour.':it.hero?H[it.hero].n:(it.n?it.n+' : ':'')+rwTxt(it.r);
- $('#mbox').className='mbox';$('#mbox').innerHTML=`<h3>Confirmer l’offrande</h3><p>${what}</p><p style="font-size:22px;color:var(--gold);margin:6px 0">${chf(it.p)}</p><p class="small muted">Prototype : aucun paiement réel. L’achat est simulé.</p><div class="row-btn"><button class="prim" data-buyok="${id}">Confirmer</button><button data-closem="1">Annuler</button></div>`;$('#modal').classList.remove('hide')}
+ $('#mbox').className='mbox';$('#mbox').innerHTML=`<h3>Confirmer l’offrande</h3><p>${what}</p><p style="font-size:22px;color:var(--gold);margin:6px 0">${chf(it.p)}</p><p class="small muted">Paiement sécurisé par Stripe (carte, TWINT, Apple Pay, Google Pay). Prix TTC en francs suisses. L’offrande est créditée dès le paiement confirmé.</p><p class="small muted" id="paymsg"></p><div class="row-btn"><button class="prim" data-pay="${id}">Payer ${chf(it.p)}</button><button data-closem="1">Annuler</button></div>`;$('#modal').classList.remove('hide')}
 function buyOk(id){const it=shopItem(id);if(!it)return;S.buys=S.buys||{};if(it.once&&S.buys[id])return;S.buys[id]=(S.buys[id]||0)+1;let msg='';
  if(id==='pass'){const base=passOn()?new Date(S.pass.until):new Date(today());base.setDate(base.getDate()+(passOn()?30:29));S.pass={until:base.toISOString().slice(0,10),last:(S.pass&&S.pass.last)||''};give({gem:150});msg='Pacte scellé : 150 gemmes'}
  else if(it.hero){msg=H[it.hero].n+' : '+giveHero(it.hero)}else{give(it.r);msg=rwTxt(it.r)}
  $('#modal').classList.add('hide');play('reveal','l');toast('Offrande reçue · '+msg);save();renderRes();dotUpd();vShop()}
+async function payGo(id,btn){const m=document.getElementById('paymsg');btn.disabled=true;const old=btn.textContent;btn.textContent='Ouverture du paiement…';
+ try{if(window.__NET_MOCK)throw new Error('hors ligne');await NET.init();const r=await NET.checkout(id);if(!r||!r.url)throw new Error('');S.payPending=Date.now();save();location.href=r.url}
+ catch(e){btn.disabled=false;btn.textContent=old;if(m)m.textContent=e&&(e.status===503||e.status===404)?'Le paiement en ligne arrive très bientôt. Rien n’a été débité.':'Paiement impossible pour l’instant'+(e&&e.message?' ('+e.message+')':'')+'. Rien n’a été débité.'}}
+let payBusy=false;
+async function payClaim(){if(payBusy||window.__NET_MOCK)return;payBusy=true;try{await NET.init();const list=await NET.purchases();for(const p of list||[]){const item=await NET.claim(p.id);if(item&&shopItem(item))buyOk(item)}if(list&&list.length===0&&S.payPending&&Date.now()-S.payPending>36e5){S.payPending=0;save()}}catch(e){console.warn('achats',e)}payBusy=false}
+{const q=new URLSearchParams(location.search),pd=q.get('paid');if(pd!==null){history.replaceState(null,'',location.pathname);if(pd==='0')setTimeout(()=>toast('Paiement annulé, rien n’a été débité'),800);else{setTimeout(()=>toast('Paiement reçu, l’offrande arrive…'),800);[1500,5000,12000,30000].forEach(t=>setTimeout(payClaim,t))}}else if(S.payPending)setTimeout(payClaim,4000)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.buy){e.stopPropagation();return buyAsk(d.buy)}if(d.buyok){e.stopPropagation();return buyOk(d.buyok)}
+ if(d.buy){e.stopPropagation();return buyAsk(d.buy)}if(d.pay){e.stopPropagation();return payGo(d.pay,t)}
  if(d.passc&&passClaim()){S.pass.last=today();give({gem:30,te:1});play('heal');toast('Pacte : 30 gemmes, 1 éclat terne');save();renderRes();dotUpd();vShop()}});
 
 /* ---------- carte de Morvane ---------- */
@@ -3164,6 +3172,9 @@ function sbImpl(){let sb=null,uid=null,subs=[];
   async playerPut(row){return chk(await sb.from('players').upsert({user_id:uid,...row,updated_at:new Date().toISOString()},{onConflict:'user_id'}))},
   async top(col,flt){let q=sb.from('players').select('user_id,nick,title,av,pow,glory,tower,camp,crypt,clan_dmg,clan_week,heroes,leg');if(flt)q=q.eq(flt[0],flt[1]);return chk(await q.order(col,{ascending:false}).limit(100))},
   async rankOf(col,v,flt){let q=sb.from('players').select('user_id',{count:'exact',head:true}).gt(col,v);if(flt)q=q.eq(flt[0],flt[1]);const r=await q;if(r.error)throw r.error;return (r.count||0)+1},
+  async checkout(item){const {data,error}=await sb.functions.invoke('checkout',{body:{item}});if(error){let m='';try{m=(await error.context.json()).error}catch(e){}const er=new Error(m||error.message);er.status=error.context&&error.context.status;throw er}return data},
+  async purchases(){return chk(await sb.from('purchases').select('id,item').eq('user_id',uid).eq('claimed',false))},
+  async claim(id){return chk(await sb.rpc('claim_purchase',{p_id:id}))},
   async opps(g){return chk(await sb.from('players').select('user_id,nick,title,av,glory,pow,team').neq('user_id',uid).not('team','is',null).gte('glory',Math.max(0,g-250)).lte('glory',g+350).order('updated_at',{ascending:false}).limit(40))},
   async guildTop(w){return chk(await sb.rpc('guild_top',{w}))},
   async me(){return chk(await sb.from('members').select('*').eq('user_id',uid).maybeSingle())},
