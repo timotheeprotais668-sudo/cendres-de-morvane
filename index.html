@@ -1309,10 +1309,87 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 #awk.flash{animation:awsk .5s ease-out}
 @keyframes awsk{0%,100%{transform:none}20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-4px,3px)}80%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:reduce){#awk .aw0,#awk .awem,#awk.flash,#awk .awvx{animation:none!important}#awk .awem{display:none}}
+
+/* ---------- ergonomie téléphone (v2) ---------- */
+#toast{top:max(14px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px))}
+#toast.on{transform:translate(-50%,0)}
+@media (pointer:coarse){
+ .pills{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ .pills::-webkit-scrollbar{display:none}
+ .pills>*{flex:none}
+ .pills input{min-width:170px;flex:1 0 170px}
+}
+@media (max-width:600px){
+ #nav{flex-wrap:wrap;gap:6px;padding:8px 12px}
+ #nav .navl2{display:none}
+ #nav button{padding:8px 10px;font-size:12.5px}
+ #nav #setb{font-size:0;min-width:44px;padding:8px 10px}#nav #setb::first-letter{font-size:18px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #topbar{height:48px;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));gap:8px}
+ #topbar header h1{display:none}
+ #topbar header,#topbar #nav{display:contents}
+ #nav .navhub{order:1}#topbar .res{order:2}#nav .navg{order:3}#nav .navr{order:4}#nav .setw{order:5;position:relative}#topbar #menu{order:6}
+ #nav button,#menu,#setb{min-height:38px!important;padding:6px 12px!important;font-size:12.5px!important;border-radius:9px}
+ #menu{margin:0!important}
+ #nav .navhub{font-size:13px!important;gap:6px;padding:6px 14px!important}
+ #nav .navhub .navsig{font-size:15px}
+ #nav .navhub .navl{font-size:13px}
+ #nav .navhub .navl2{display:none}
+ #nav .navhub.on{display:none}
+ #nav #setb{min-width:44px;font-size:0!important;padding:6px 10px!important}#nav #setb::first-letter{font-size:18px}
+ #topbar .res{min-width:0;overflow:hidden}#topbar .res>*{flex:none}
+ #topbar .res{font-size:12.5px;gap:10px;margin-left:0;flex:1;justify-content:center}
+ #topbar .res img,#topbar .res svg{width:17px;height:17px}
+ .setp{max-height:calc(100dvh - 60px);overflow-y:auto}
+ .setp button{min-height:42px!important}
+ /* titres et intros compacts */
+ #view h2{font-size:clamp(19px,3.2vw,24px)!important;line-height:1.1}
+ #view h3{font-size:16px}
+ #view .lore{font-size:14px;line-height:1.45}
+ #view h2+p,#view h2+.muted,#view .cxhead p{font-size:13px;line-height:1.4;margin-top:4px}
+ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .pills button{min-height:38px;padding:6px 12px}
+ /* carte */
+ .hlab{padding:3px 10px 4px}.hlab b{font-size:12.5px}.hlab small{font-size:9px}
+ .hspot{padding:6px}
+ /* combat plein écran : pas de barre de navigation */
+ body.v-combat #topbar{display:none}
+ body.v-combat main{height:100dvh;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ body.v-combat .bt-top{margin-bottom:6px}
+ body.v-combat .bt-top .ctrl{display:flex;gap:6px}
+ body.v-combat .bt-top .ctrl button{min-height:36px;min-width:48px;padding:6px 12px;font-size:13px}
+ body.v-combat .uc{flex-basis:clamp(58px,calc((100dvh - 128px)*.31),124px)!important}
+ body.v-combat .uc .un{font-size:11px}
+ body.v-combat .uc .bar{height:6px}
+ body.v-combat .skills .sk{min-height:64px}
+ /* fiche héros : liste en bandeau, carte à gauche, infos à droite */
+ .hlay{grid-template-columns:minmax(0,1fr);gap:12px}
+ .hside{position:static;max-height:none}
+ .rgrid.side{flex-direction:row;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ .rgrid.side::-webkit-scrollbar{display:none}
+ .rgrid.side .rc{flex:0 0 64px;display:block;height:auto;aspect-ratio:5/6}
+ .rgrid.side .rc img{width:100%;height:100%}
+ .rgrid.side .rc span{display:none}
+ .show{grid-template-columns:minmax(0,clamp(150px,24vw,210px)) minmax(0,1fr);gap:46px;padding-left:22px}
+ .show .artw{max-width:100%;margin:22px 0 0}
+ .hbar{gap:8px}.hbar .hback{width:auto}
+ /* fenêtres */
+ #modal{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ .mbox{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+ .mbox h2{font-size:22px}
+ .mbox.vic h2{font-size:clamp(28px,4.4vw,52px)}
+ .mbox.vic .vic-main button,.mbox.vic button{min-height:66px;font-size:21px;padding:10px 26px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:760px){
+ #nav .navg,#nav .navr{font-size:0!important;min-width:44px;padding:6px 10px!important}
+ #nav .navg::first-letter,#nav .navr::first-letter{font-size:17px}
+ #topbar .res{font-size:11.5px;gap:8px}
+}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> Carte de Morvane<span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="instb" class="hide">Installer le jeu</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
+<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> <span class="navl">Carte<span class="navl2"> de Morvane</span></span><span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="instb" class="hide">Installer le jeu</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
 <main id="view"></main>
 <div class="rotq" id="rotq"><div class="rph"></div><b>Tourne ton téléphone</b><p>Morvane se joue à l’horizontale. Les combats et la carte y sont bien plus lisibles.</p><button class="ghost" data-rotok="1">Continuer quand même</button></div>
 
