@@ -41,14 +41,14 @@ const RKC=[['pow','Puissance','puissance d’équipe'],['glory','Arène','gloire
 let rkTab='pow';const RK={};
 async function rkLoad(k,force){const c=RK[k];if(c&&!force&&(c.loading||Date.now()-c.t<60000))return;RK[k]={...(c||{}),loading:true};
  try{await NET.init();if(CL.st==='on')await clPush();let rows,me=null,pos=null;
-  if(k==='guild'){rows=(await NET.guildTop(wk())).map(g=>({nick:g.name,v:+g.pts,sub:`${g.n} membre${g.n>1?'s':''}`,gid:g.id}))}
+  if(k==='guild'){rows=(await NET.guildTop(wk())).map(g=>({nick:g.name,v:+g.pts,sub:`${g.n} membre${g.n>1?'s':''}${g.lvl?' · niv. '+g.lvl:''}`,gid:g.id,banner:g.banner}))}
   else{const flt=k==='clan_dmg'?['clan_week',wk()]:null;rows=(await NET.top(k,flt)).map(r=>({...r,v:+r[k]}));const mine=pRow(),mv=k==='clan_dmg'?mine.clan_dmg:mine[k];me={nick:mine.nick,v:mv,av:mine.av};pos=await NET.rankOf(k,mv,flt)}
   RK[k]={t:Date.now(),rows,me,pos}}catch(e){RK[k]={t:Date.now(),err:(e&&(e.message||e.code))||String(e),rows:[]}}if(view==='rank'&&rkTab===k)vRank()}
 function vRank(){setBg('img/bg5.jpg');const c=RK[rkTab],K=RKC.find(x=>x[0]===rkTab),uid=NET.uid&&NET.uid();if(!c||(!c.rows&&!c.err))rkLoad(rkTab);
  const img=r=>r.av&&H[r.av]?H[r.av].look.img:'img/i_gem.webp',val=r=>fmt(r.v||0),isMe=r=>uid&&r.user_id===uid;
  const rows=c&&c.rows||[],pod=rows.slice(0,3),rest=rows.slice(3);
- const podH=[1,0,2].filter(i=>pod[i]).map(i=>{const r=pod[i];return `<div class="rkp p${i+1} ${isMe(r)?'me':''}"><div class="rkpi">${rkTab==='guild'?'<span class="rkgi">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkn">${i+1}</span></div><b>${esc(r.nick)}</b>${r.title?`<small class="rkt">${esc(r.title)}</small>`:''}<em>${val(r)}</em><small>${r.sub||K[2]}</small></div>`}).join('');
- const list=rest.map((r,k)=>`<div class="rkr ${isMe(r)?'me':''}"><span class="rkk">${k+4}</span>${rkTab==='guild'?'<span class="rkgi sm">⚑</span>':`<img src="${img(r)}" alt="">`}<span class="rkm"><b>${esc(r.nick)}</b>${r.title?`<small>${esc(r.title)}</small>`:r.sub?`<small>${r.sub}</small>`:''}</span><em>${val(r)}</em></div>`).join('');
+ const podH=[1,0,2].filter(i=>pod[i]).map(i=>{const r=pod[i];return `<div class="rkp p${i+1} ${isMe(r)?'me':''}"><div class="rkpi">${rkTab==='guild'?`<img class="rkgb" src="${gbi(r.banner)}" alt="">`:`<img src="${img(r)}" alt="">`}<span class="rkn">${i+1}</span></div><b>${esc(r.nick)}</b>${r.title?`<small class="rkt">${esc(r.title)}</small>`:''}<em>${val(r)}</em><small>${r.sub||K[2]}</small></div>`}).join('');
+ const list=rest.map((r,k)=>`<div class="rkr ${isMe(r)?'me':''}"><span class="rkk">${k+4}</span>${rkTab==='guild'?`<img class="rkgb sm" src="${gbi(r.banner)}" alt="">`:`<img src="${img(r)}" alt="">`}<span class="rkm"><b>${esc(r.nick)}</b>${r.title?`<small>${esc(r.title)}</small>`:r.sub?`<small>${r.sub}</small>`:''}</span><em>${val(r)}</em></div>`).join('');
  const meBar=c&&c.me&&c.pos?`<div class="rkme"><span class="rkk">${c.pos}</span><img src="${img(c.me)}" alt=""><span class="rkm"><b>${esc(c.me.nick)}</b><small>Ta place</small></span><em>${fmt(c.me.v||0)}</em><button data-prof="1" class="ghost">Modifier mon profil</button></div>`:'';
  $('#view').innerHTML=`<section class="rkw"><div class="rkhead"><h2>Classement de Morvane</h2><p class="muted small">${rkTab==='clan_dmg'||rkTab==='guild'?'Remis à zéro chaque lundi.':'Mis à jour à chaque synchronisation.'}</p></div>
  <div class="pills rktabs">${RKC.map(x=>`<button data-rktab="${x[0]}" class="${x[0]===rkTab?'on':''}">${x[1]}</button>`).join('')}</div>
