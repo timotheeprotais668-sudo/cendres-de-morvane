@@ -272,10 +272,10 @@ insert into public.guild_week (user_id, week, guild_id, pts)
   select user_id, week, guild_id, pts from public.members where week <> '' on conflict do nothing;
 
 drop function if exists public.guild_top(text);
-create or replace function public.guild_top(w text) returns table (id uuid, name text, pts bigint, n int, lvl int)
+create or replace function public.guild_top(w text) returns table (id uuid, name text, pts bigint, n int, lvl int, banner int)
 language sql stable security definer set search_path = public as $$
   select g.id, g.name, coalesce((select sum(k.pts) from public.guild_week k where k.guild_id = g.id and k.week = w), 0)::bigint as pts,
-         public.guild_size(g.id) as n, public.guild_lvl(g.xp) as lvl
+         public.guild_size(g.id) as n, public.guild_lvl(g.xp) as lvl, g.banner
   from public.guilds g
   order by pts desc, n desc
   limit 50
