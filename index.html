@@ -943,7 +943,7 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 /* cadeau de connexion: autel aux cierges */
 .shlog .alt{position:relative;max-width:620px;margin:10px auto 6px}
 .shlog .altc,.shlog .altl{display:grid;grid-template-columns:repeat(6,1fr) 1.45fr;gap:2px;padding:0 11% 0 9%}
-.shlog .altc{position:relative;z-index:1;align-items:end;margin-bottom:-10.5%}
+.shlog .altc{position:relative;z-index:1;align-items:end;margin-bottom:-14%}
 .shlog .cd{display:flex;justify-content:center}
 .shlog .cd img{height:clamp(60px,15vw,96px);width:auto;filter:brightness(.75) saturate(.6) drop-shadow(0 4px 6px #000a)}
 .shlog .cd.cdx img{height:clamp(56px,14vw,92px);margin-bottom:-2%}
@@ -973,8 +973,8 @@ button:is([data-evc],[data-claimlogin],[data-claimq],[data-claimall],[data-ctier
 .merch .ml.sold{opacity:.5}
 @media(max-width:700px){.merch .mwrap{grid-template-columns:1fr}.merch .mpers{max-width:220px;margin:0 auto}.merch .mgoods,.merch .mlab{grid-template-columns:repeat(3,1fr)}.merch .mgoods{margin-bottom:0}.merch .metal{display:none}.merch .mlab{margin-top:8px}}
 .merch .mstal{max-width:780px}.merch .mst{position:relative}
-.merch .mgoods{position:absolute!important;left:0;right:0;bottom:33%;margin:0!important;padding:0 13% 0 12%!important}
-.merch .mlab{padding:0 13% 0 12%!important}
+.merch .mgoods{position:absolute!important;left:0;right:0;bottom:31%;margin:0!important;padding:0 19% 0 18%!important}
+.merch .mlab{padding:0 19% 0 18%!important}
 .merch .mli{display:none}
 @media(max-width:700px){.merch .mst{display:none}.merch .mlab{padding:0!important}.merch .mli{display:block}.merch .mli svg,.merch .mli .mglyph{width:48px;height:48px}.merch .mq{margin-top:-8px}}
 .merch .mpers img{-webkit-mask:none!important;mask:none!important;max-height:330px;width:auto!important;margin:0 auto;filter:drop-shadow(0 8px 14px #000c)}
@@ -1487,6 +1487,10 @@ body.v-camp main:has(.chtop){padding-top:16px;max-width:1240px}
 .ardh{flex:1;min-width:180px}.ardh b{display:block;font-family:Cinzel,serif;color:#f0dfba}.ardh small{color:var(--mute)}
 .ardm{display:flex;gap:4px;padding:4px;min-height:0;background:#0a0709}.ardm img,.ardm i{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;border:1px solid #333;display:grid;place-items:center;font-style:normal;color:#6b5a50;background:#151013}
 .ardp{font-family:Cinzel,serif;color:var(--gold);font-size:18px;text-align:center;line-height:1}.ardp small{display:block;font-family:inherit;font-size:11px;color:var(--mute)}
+
+.fulc.nown img,.fulc.nown .tourf,.fulc.nown .tband,.fulc.nown .tmat{filter:grayscale(1) brightness(.55)}
+.fulc{position:relative}.fulock{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:3px 10px;border-radius:999px;background:#000c;border:1px solid #6b5a50;font-size:12px;color:#cdbfa8}
+.fupills+.pills button.nown,.pills button.nown{filter:grayscale(.8);opacity:.75}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
@@ -2385,8 +2389,8 @@ function vFuse(){setBg('img/bg2.jpg');const fams=FAMS.filter(f=>famLeg(f).length
  const [f,L]=fuseF.split('|'),st=fuseState(f,L),lb=H[L],owned=S.heroes.find(h=>h.id===L);
  $('#view').innerHTML=sumTabs('fuse')+`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Le Rite du clan</h2><p class="lore" style="margin:6px 0 0">Un clan entier jeté dans le puits rappelle son ancêtre. Tous ses membres, du plus humble au plus grand, doivent s’y offrir.</p></div></div>
  <div class="pills fupills">${fams.map(x=>{const s2=fuseState(x);return `<button data-ff="${x}|${famLeg(x)[0]}" class="${f===x?'on':''}" title="${FAC[x]}">${famI(x)}<small>${s2.have}/${s2.req.length}</small></button>`}).join('')}</div>
- ${famLeg(f).length>1?`<div class="pills">${famLeg(f).map(id=>`<button data-ff="${f}|${id}" class="${id===L?'on':''}" style="color:${RAR.l.c}">${H[id].n}</button>`).join('')}</div>`:''}
- <section class="panel furite" style="--fc:${FAMC[f]}"><div class="fuleg"><div class="fulc"><img src="${lb.look.img}" alt="">${tourF('l',lb.look.img)}</div><div><h3 style="margin:0">${famI(f)} ${lb.n}</h3><p class="muted small" style="margin:4px 0 8px">${FAC[f]} · légendaire${owned?' · déjà possédé : le rite donne un écho d’éveil':''}</p>
+ ${famLeg(f).length>1?`<div class="pills">${famLeg(f).map(id=>`<button data-ff="${f}|${id}" class="${id===L?'on':''} ${S.heroes.some(h=>h.id===id)?'':'nown'}" style="color:${RAR.l.c}">${H[id].n}</button>`).join('')}</div>`:''}
+ <section class="panel furite" style="--fc:${FAMC[f]}"><div class="fuleg"><div class="fulc ${owned?'':'nown'}" title="${owned?'Déjà obtenu':'Pas encore obtenu'}"><img src="${lb.look.img}" alt="">${tourF('l',lb.look.img)}${owned?'':'<span class="fulock">Pas encore obtenu</span>'}</div><div><h3 style="margin:0">${famI(f)} ${lb.n}</h3><p class="muted small" style="margin:4px 0 8px">${FAC[f]} · légendaire${owned?' · déjà possédé : le rite donne un écho d’éveil':''}</p>
  <div class="fubar"><i style="width:${st.have/st.req.length*100}%"></i></div><p class="small" style="margin:6px 0 10px"><b>${st.have}/${st.req.length}</b> membres du clan réunis${st.miss.length?` · il manque ${st.miss.length} héros`:''}</p>
  <button class="prim" data-fuse="1" ${st.ok?'':'disabled'}>Accomplir le rite · ${fmt(FUSEC)} ombres</button>${fuseLast?`<p class="fres">${fuseLast}</p>`:''}</div></div>
  <div class="fureq">${st.req.map((id,k)=>{const h=st.own[k],b=H[id];return `<div class="fur ${h?'ok':''}" style="--rc:${RAR[b.rar].c}" title="${b.n}${h?'':' (manquant)'}"><img src="${h?hImg(h):b.look.img}" alt="" loading="lazy"><b>${b.n}</b><small>${RAR[b.rar].n}${h?` · niv. ${h.lvl}`:' · manquant'}</small></div>`}).join('')}</div>
