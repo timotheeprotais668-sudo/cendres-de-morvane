@@ -1312,7 +1312,7 @@ button.lnk{background:none;border:0;padding:0;min-height:0;color:var(--gold);tex
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><header><h1>Les Cendres de <span>Morvane</span><small id="ptitle"></small></h1><button id="menu" class="mini-b" style="margin:0 auto 0 14px">Menu</button><div class="res" id="res"></div></header>
-<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> Carte de Morvane<span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
+<nav id="nav"><button data-v="hub" class="navhub"><span class="navsig">◈</span> Carte de Morvane<span class="dot" id="hdot"></span></button><button data-v="guild" class="navg">⚑ Guilde</button><button data-v="rank" class="navr">♛ Classement</button><span id="where"></span><span class="navsp"></span><span class="setw"><button id="setb">⚙ Réglages</button><div class="setp hide" id="setp"><button id="music">Musique</button><button id="mute">Son : activé</button><button id="fs">Plein écran</button><button id="instb" class="hide">Installer le jeu</button><button id="cloudb">Sauvegarde en ligne</button><button id="reset" class="ghost">Recommencer la partie</button></div></span></nav></div>
 <main id="view"></main>
 <div class="rotq" id="rotq"><div class="rph"></div><b>Tourne ton téléphone</b><p>Morvane se joue à l’horizontale. Les combats et la carte y sont bien plus lisibles.</p><button class="ghost" data-rotok="1">Continuer quand même</button></div>
 
@@ -3079,4 +3079,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rotok]');i
 (function(){const de=document.documentElement;document.addEventListener('click',function f(e){if(e.target&&e.target.id==='fs')return;document.removeEventListener('click',f);if(document.fullscreenElement||document.webkitFullscreenElement)return;try{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});r&&r.then&&r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}})})();
 go('hub');showHome();
 }
+/* Version installable : service worker + bouton « Installer le jeu » */
+(()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const b=document.getElementById('instb');if(!b)return;let ev=null;const solo=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!solo&&ios)b.classList.remove('hide');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.classList.remove('hide')});
+addEventListener('appinstalled',()=>{ev=null;b.classList.add('hide');try{toast('<b style="color:var(--gold)">Jeu installé</b> · retrouve-le sur ton écran d’accueil')}catch(e){}});
+b.addEventListener('click',async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;return}if(ios)try{toast('Sur iPhone : touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>')}catch(e){}})})();
 </script></body></html>
