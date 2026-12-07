@@ -53,6 +53,7 @@ Deno.serve(async (req) => {
   f.set("line_items[0][price_data][currency]", "chf");
   f.set("line_items[0][price_data][unit_amount]", String(p.cents));
   f.set("line_items[0][price_data][product_data][name]", `Les Cendres de Morvane · ${p.name}`);
+  f.set("line_items[0][price_data][product_data][tax_code]", "txcd_10201000"); // jeu vidéo, droits permanents (exigé par Managed Payments)
   f.set("locale", "fr");
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
