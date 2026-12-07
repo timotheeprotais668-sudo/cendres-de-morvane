@@ -1450,6 +1450,27 @@ body.v-camp main:has(.chtop){padding-top:16px;max-width:1240px}
  .prrw{gap:5px;margin-bottom:8px}.prrw span{padding:3px 8px;font-size:11.5px}
  .prgo{min-height:46px;font-size:16px}
 }
+
+/* ---------- héros v3 : palette verte, infobulles, équipes par défaut ---------- */
+.itip{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #c9a45a;color:#e2c27a;font:italic 700 13px/1 Georgia,serif;cursor:help;vertical-align:1px;margin-left:4px;background:#1a1210}
+.itipb{position:absolute;z-index:30;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:min(300px,70vw);padding:10px 12px;border-radius:10px;background:#140e12f8;border:1px solid #6b4c2e;box-shadow:0 10px 30px #000c;font:400 13px/1.45 "Alegreya Sans",sans-serif;font-style:normal;color:#e6dccb;text-align:left;opacity:0;pointer-events:none;transition:opacity .15s}
+.itipb b{color:var(--gold)}
+.itip:hover .itipb,.itip:focus .itipb,.itip:focus-within .itipb{opacity:1;pointer-events:auto}
+.evasc .asc .itip .itipb{left:0;transform:none}
+.evfull{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 12px 8px 8px;border-radius:12px;background:linear-gradient(90deg,#3a1a0a,#1a0e0a 70%);border:1px solid #ff9a3c66;box-shadow:0 0 18px #ff7a2a33}
+.evfull img{width:64px;height:64px;border-radius:10px;object-fit:cover;object-position:top;border:2px solid #ffb35a;box-shadow:0 0 14px #ff8a3c99}
+.evfull small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#ffb35a}.evfull b{display:block;font-family:Cinzel,serif;color:#fff0d0}.evfull em{font-style:normal;font-size:13px;color:#e6c8a8}
+.evmax .evg{filter:drop-shadow(0 0 8px #ff8a3c)}
+.sbar .tr i{box-shadow:inset 0 1px 0 #ffffff22}
+.presec{margin:6px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid #3b2c34;background:linear-gradient(180deg,#1b1418e6,#110c0fe6)}
+.presh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}.presh h3{font-size:17px;margin:0;color:#f0dfba}
+.pregrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.prec{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #4a3530;background:#0e0a0d}.prec.on{border-color:#d1a84e;box-shadow:0 0 12px #d1a84e33}.prec.vide{border-style:dashed}
+.prect{display:flex;align-items:center;gap:6px}.prect b{font-family:Cinzel,serif;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prect .mini-b{min-height:28px;padding:0 8px}
+.precm{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;min-height:0;background:#0a0709;border-color:#2a1e22}
+.precm img,.precm i{width:100%;aspect-ratio:1;border-radius:8px;object-fit:cover;object-position:top;border:1px solid #333;display:grid;place-items:center;font-style:normal;color:#6b5a50;background:#151013}
+.precb{display:flex;align-items:center;gap:6px}.precb small{flex:1;color:var(--mute)}.precb .mini-b{min-height:30px;padding:0 10px}
+@media (orientation:landscape) and (max-height:520px){.pregrid{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}.presec{padding:8px 10px}.presh span{display:none}}
 </style></head><body>
 <div id="bgl" aria-hidden="true"></div><div id="bgv" aria-hidden="true"></div>
 <div id="topbar"><h1 class="tb-t" data-v="hub" title="Carte de Morvane"><span class="tb-logo" aria-hidden="true"></span><span class="tb-tt">Les Cendres de <span>Morvane</span></span><small id="ptitle"></small></h1>
@@ -2179,11 +2200,11 @@ function vHeros(){const pw={};S.heroes.forEach(h=>pw[h.uid]=power(h));const hs=[
  const gear=k=>S.inv.find(i=>i.on===h.uid&&i.slot===k);
  const free=slotPick?S.inv.filter(i=>i.slot===slotPick).sort((a,b)=>RAR[b.rar].i-RAR[a.rar].i||b.lv-a.lv):[];
  const all=S.heroes.map(h=>stats(h)),mx=k=>Math.max(...all.map(x=>x[k]));
- const SB=[['PV','hp','#5fae6e'],['ATQ','atk','#d04558'],['DÉF','def','#b8b2a4'],['VIT','spd','#86c3cf']];
+ const SB=[['PV','hp','linear-gradient(90deg,#06402b,#11704b)'],['ATQ','atk','linear-gradient(90deg,#06402b,#1b8a5e)'],['DÉF','def','linear-gradient(90deg,#06402b,#3e9c78)'],['VIT','spd','linear-gradient(90deg,#06402b,#78b89a)']];
  const nq=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const shown=hs.filter(x=>(rosterFam==='all'||H[x.id].fac===rosterFam)&&(!rosterQ||nq(H[x.id].n+' '+H[x.id].role).includes(nq(rosterQ))));
  const syn=synTxt(S.heroes.filter(x=>S.team.includes(x.uid)).map(x=>x.id));
  const cards=shown.map(x=>`<button class="rc tf ${x.uid===selHero&&heroOpen?'sel':''}" data-uid="${x.uid}" style="border-color:${RAR[H[x.id].rar].c};--rc:${RAR[H[x.id].rar].c}" title="${H[x.id].n}"><img src="${hImg(x)}" alt="" loading="lazy">${tourF(H[x.id].rar,hImg(x))}${topB(x)}${S.team.includes(x.uid)?'<i></i>':''}${(x.dup||0)&&(x.ev||0)<5?'<b class="evdot" title="Éveil possible"></b>':''}<span><em>${H[x.id].n}</em><small>Niv. ${x.lvl} · ${fmt(pw[x.uid])}</small></span></button>`).join('');
- if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${famI(f,'fpi')}${FAMS_N[f]}</button>`).join('')}<button data-tmopen="1" class="tmb2">Composer l’équipe (${S.team.length}/4)</button></div>
+ if(!heroOpen){$('#view').innerHTML=`<div class="roster"><div class="pills"><button data-rfam="all" class="${rosterFam==='all'?'on':''}">Tous (${S.heroes.length})</button>${FAMS.map(f=>`<button data-rfam="${f}" class="${rosterFam===f?'on':''}" style="color:${FAMC[f]}">${famI(f,'fpi')}${FAMS_N[f]}</button>`).join('')}<button data-tmopen="1" class="tmb2">Composer l’équipe (${S.team.length}/4)</button></div>${preSect()}
   <div class="pills"><input id="rq" type="search" placeholder="Chercher un héros ou un rôle" value="${rosterQ.replace(/"/g,'&quot;')}" style="background:#0c080b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;min-width:200px">${[['rar','Rareté'],['lvl','Niveau'],['pow','Puissance'],['name','Nom']].map(([k,t])=>`<button data-rsort="${k}" class="${rosterSort===k?'on':''}">${t}</button>`).join('')}<span class="small muted" style="align-self:center">${shown.length} affiché${shown.length>1?'s':''}</span></div>
   <div class="rgrid big tf">${cards}</div></div>
 `;return}
@@ -2218,14 +2239,18 @@ tone(70,420,2.4,'sawtooth',.035,.3);for(let k=0;k<6;k++)tone(2400-k*180,300,.09,
 at(2500,()=>{o.classList.add('flash');tone(160,38,1.1,'sine',.22);tone(900,1800,.6,'triangle',.06,.05);try{play('reveal','l')}catch(e){}});
 at(3300,()=>o.classList.add('title'));at(4300,()=>o.classList.add('done'));
 const t0=Date.now();o.addEventListener('click',()=>{if(Date.now()-t0<900)return;if(!o.classList.contains('flash')){T.forEach(clearTimeout);o.classList.add('flash','title','done');return}if(o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.remove(),450)})}
+function preSect(){return `<section class="presec"><div class="presh"><h3>Mes équipes</h3><span class="muted small">Tes équipes par défaut, à charger en un geste avant chaque combat (campagne, tour, cryptes, arène).</span></div><div class="pregrid">${[...Array(NPRE).keys()].map(k=>{const hs=preH(k),on=hs.length&&hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]),pw=hs.reduce((a,h)=>a+power(h),0);
+ return `<div class="prec ${on?'on':''} ${hs.length?'':'vide'}"><div class="prect"><b>${esc(preN(k))}</b><button class="mini-b" data-pren="${k}" title="Renommer">✎</button>${on?'<span class="tl">Active</span>':''}</div><button class="precm" data-pedit="${k}" title="Modifier">${[0,1,2,3].map(j=>hs[j]?`<img src="${hImg(hs[j])}" alt="" style="border-color:${RAR[H[hs[j].id].rar].c}">`:'<i>+</i>').join('')}</button><div class="precb">${hs.length?`<small>${fmt(pw)} puissance</small><button class="mini-b" data-puse="${k}" ${on?'disabled':''}>Utiliser</button><button class="mini-b ghost" data-pclr="${k}" title="Vider">×</button>`:`<button class="mini-b" data-pedit="${k}">Créer</button>`}</div></div>`}).join('')}</div></section>`}
+const itip=t=>`<span class="itip" tabindex="0" role="button" aria-label="Explication">i<span class="itipb">${t}</span></span>`;
 function evBox(h){const e=h.ev||0,d=h.dup||0,can=e<5&&d>0,s0=stats(h);let s1=null;if(e<5){h.ev=e+1;s1=stats(h);h.ev=e}
  const fl=[0,1,2,3,4].map(k=>`<i class="${k<e?'on':k<e+d?'av':''}"></i>`).join(''),R=Math.round,row=(n,a,b)=>`<span>${n} ${fmt(R(a))} → <b class="up">${fmt(R(b))}</b></span>`;
- return `<div class="asc evb ${can?'can':''}"><div class="evg" title="Éveil ${e}/5">${fl}</div><div><b>Éveil ${e}/5</b> <span class="muted small">${e<5?'Chaque doublon invoqué donne un écho. Un écho éveille le héros.':'Éveil complet : +40 % PV, ATQ, DÉF et +10 VIT.'}</span>
+ return `<div class="asc evb ${can?'can':''} ${e>=5?'evmax':''}"><div class="evg" title="Éveil ${e}/5">${fl}</div><div><b>Éveil ${e}/5</b> ${itip('<b>L’éveil</b> renforce un héros grâce à ses doublons. Chaque doublon invoqué donne un écho, et un écho fait monter l’éveil d’un cran (5 au maximum). Chaque cran augmente PV, ATQ, DÉF et VIT. À l’éveil 5 : +40 % PV, ATQ, DÉF, +10 VIT, et certains légendaires changent d’apparence.')}
+  ${e>=5?`<div class="evfull"><img src="${hImg(h)}" alt=""><span><small>Éveil complet</small><b>+40 % PV · ATQ · DÉF</b><em>+10 VIT</em></span></div>`:''}
   ${e<5?`<br><span class="small">Échos disponibles : <b style="color:${d?'var(--gold)':'inherit'}">${d}</b></span><div class="evst small">${row('PV',s0.hp,s1.hp)}${row('ATQ',s0.atk,s1.atk)}${row('DÉF',s0.def,s1.def)}${row('VIT',s0.spd,s1.spd)}</div>`:''}</div>
   ${e<5?`<div class="row-btn" style="margin:0"><button class="prim" data-evup="1" ${can?'':'disabled'}>${d?'Éveiller · 1 écho':'Aucun écho'}</button></div>`:''}</div>`}
 function ascBox(h){const a=h.asc||0,c=ascCost(h),atMax=h.lvl>=maxL(h),can=a<5&&atMax&&S.ess>=c.ess&&S.om>=c.om,rv=relV(h);
  const gems=[0,1,2,3,4].map(k=>`<i class="${k<a?'on':''}"></i>`).join('');
- return `<div class="asc"><div class="ascg" title="Ascension ${a}/5">${gems}</div><div><b>Ascension ${a}/5</b> <span class="muted small">${a<5?`Niveau max ${maxL(h)} → ${maxL(h)+4}, +10 % à toutes les stats.`:'Ascension complète.'}</span>
+ return `<div class="asc"><div class="ascg" title="Ascension ${a}/5">${gems}</div><div><b>Ascension ${a}/5</b> ${itip('<b>L’ascension</b> repousse la limite de niveau d’un héros. Chaque palier (5 au maximum) ajoute 4 niveaux possibles et +10 % à toutes ses stats. Il faut d’abord atteindre le niveau maximum actuel, puis payer des essences d’ascension et des ombres. « Libérer » renvoie le héros contre une partie de ces ressources.')}${a<5?`<span class="small muted"> · niv. max ${maxL(h)} → ${maxL(h)+4}</span>`:''}
   ${a<5?`<br><span class="small">${atMax?'':`Atteins le niveau ${maxL(h)} d’abord. `}Coût : ${ICO.ess.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${c.ess} essences, ${fmt(c.om)} ombres.</span>`:''}</div>
   <div class="row-btn" style="margin:0">${a<5?`<button class="prim" data-asc="1" ${can?'':'disabled'}>Élever</button>`:''}<button data-rel="1" class="ghost" title="Rend ${rv.ess} essences et ${rv.om} ombres">Libérer</button></div></div>`}
 function setBg(src){const l=document.getElementById('bgl');if(!l)return;if(!src){l.style.backgroundImage='none';return}l.style.backgroundImage=`url("${src}")`;const m=src.match(/img\/([a-z]+)\.jpg/);if(m&&H[m[1]]){const im=new Image();im.onerror=()=>{l.style.backgroundImage=`url("img/f_${H[m[1]].fac}.jpg")`};im.src=src}}
