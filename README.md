@@ -1,6 +1,6 @@
 # Les Cendres de Morvane
 
-RPG au tour par tour dark fantasy, avec invocation de héros. Tout le jeu tient dans `index.html`, les images sont dans `img/`.
+RPG au tour par tour dark fantasy, avec invocation de héros. La page est `index.html`, le style dans `css/`, le code dans `js/` (scripts classiques, sans build), les images dans `img/`. Voir `CLAUDE.md` pour savoir quel fichier contient quoi.
 
 ## Lancer
 
