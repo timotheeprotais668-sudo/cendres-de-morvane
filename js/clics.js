@@ -42,7 +42,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.uc');if(
  if(d.equip){const it=S.inv.find(i=>i.uid===+d.equip);S.inv.forEach(i=>{if(i.on===selHero&&i.slot===it.slot)i.on=null});it.on=selHero;save();return vHeros()}
  if(d.unequip){S.inv.find(i=>i.uid===+d.unequip).on=null;save();return vHeros()}
  if(d.sell){const it=S.inv.find(i=>i.uid===+d.sell);S.om+=sellV(it);S.inv=S.inv.filter(i=>i!==it);save();renderRes();return view==='invent'?vInvent():vHeros()}
- if(d.sclose){const o=document.getElementById('sumo');if(o)o.remove();if(view==='inv')vInv();return showTut()}
+ if(d.sclose){const o=document.getElementById('sumo');if(o)o.remove();if(firstSum){firstSum=false;return go('hub')}if(view==='inv')vInv();return showTut()}
  if(d.sum){const o=document.getElementById('sumo');if(o)o.remove();return summon(d.sum,+(d.n||1))}
  if(d.closem){$('#modal').classList.add('hide');$('#modal').classList.remove('over');return}
  if(d.cx)return openCodex(d.cx);if(d.en)return openEnemy(d.en);
