@@ -1,0 +1,35 @@
+/* ---------- guildes v2 : boss commun, niveau, trésor, boutique ---------- */
+.gdg{margin-top:12px}
+.v-guild .tl{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid #8a6a3a;color:var(--gold);letter-spacing:.04em;vertical-align:1px}
+.v-guild .tl.goff{border-color:#7a3a4a;color:#e08a9a}
+.gboss{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.gbimg{width:170px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid var(--blood);box-shadow:0 0 30px #a0182c66;filter:saturate(1.25) contrast(1.1)}
+.gbbody{flex:1;min-width:240px}.gbbody h3{margin:2px 0 4px;color:#f0c8c8}.gbbody h4{margin:14px 0 6px;font-family:Cinzel,serif;color:var(--gold);font-size:15px}
+.gbhp{position:relative;height:26px;border-radius:13px;background:#1a0f12;border:1px solid #6a2a34;overflow:hidden;margin:10px 0}
+.gbhp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#5a0f1c,#b0283c,#e0545e);transition:width .6s}
+.gbhp b{position:relative;display:block;text-align:center;line-height:24px;font-size:13px;text-shadow:0 1px 3px #000}
+.gbch button{display:inline-flex;align-items:center;gap:6px;animation:hpulse2 1.6s ease-in-out infinite}.gbch .rwi{width:22px;height:22px}
+.gbtop{list-style:none;counter-reset:gb;margin:0;padding:0;display:grid;gap:4px}
+.gbtop li{counter-increment:gb;display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffff08}
+.gbtop li::before{content:counter(gb);color:var(--gold);font-family:Cinzel,serif;text-align:center}
+.gbtop li.me{background:#d6ae5522;outline:1px solid #d6ae5566}.gbtop span{color:#f0c8c8;font-weight:600}.gbtop small{color:var(--mute);font-size:11px}
+.gperk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gperk span{font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);color:var(--mute);opacity:.7}
+.gperk span b{color:var(--ink);margin-right:5px}.gperk span.on{opacity:1;border-color:#8a6a3a;color:var(--ink);background:#d6ae5514}.gperk span.on b{color:var(--gold)}
+.gwr{border-color:var(--gold)!important}
+.gwait{color:var(--gold);margin:0 0 8px}
+.gset{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}.gset label{display:flex;align-items:center;gap:6px;font-size:14px}.gset .ginp{width:72px;margin:0}
+.gdon{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.gdon button,.gsi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;text-transform:none;letter-spacing:0}
+.gdon b{display:flex;align-items:center;gap:5px;font-size:16px}.gdon svg{width:20px;height:20px}.gdon small,.gsi small{font-size:11px;color:var(--mute)}
+.gshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.gsic svg,.gsic .rwi{width:34px;height:34px}.gsi b{font-size:13px;text-align:center}
+.gmsg.sys{align-self:center;max-width:94%;background:#d6ae5512;border:1px solid #d6ae5533;text-align:center;font-style:italic;color:#e8d5a8;font-size:13px}
+.gmsg.sys small{text-align:center}
+@media (orientation:landscape) and (max-height:520px){
+ .gdg{gap:10px;margin-top:8px}.gbimg{width:110px}.gboss{gap:12px}.gbbody .lore{font-size:12px;margin:2px 0}.gbhp{height:22px;margin:6px 0}.gbhp b{line-height:20px;font-size:12px}
+ .gchat{height:150px}.gshop{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.gsic svg,.gsic .rwi{width:26px;height:26px}.gperk span{font-size:11px;padding:3px 7px}
+}
+@media(max-width:600px){.gbimg{width:110px}}
+.gdg .opp .row-btn{flex-wrap:nowrap;gap:6px;margin:0}.gdg .opp .row-btn button{white-space:nowrap}
+.gdg .opp .row-btn button{width:auto!important;min-width:0!important;max-width:none!important;padding:7px 12px;font-size:12.5px;overflow:visible}
