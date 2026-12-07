@@ -1,0 +1,70 @@
+/* VOICE: sombre, solennel, gothique. Un jeu : un poster vivant, riche en atmosphère.
+IDEA: un reliquaire de chapelle en ruine, les héros sont des icônes peintes sous la lune de sang.
+PICTURE: la cathédrale brisée sous la lune, les portraits SVG des héros, le champ de bataille.
+COLOUR: charbon violacé, sang de bœuf, os, vert-de-gris en accent, or terni pour le légendaire.
+TYPE: Cinzel pour les titres, Alegreya Sans pour le texte. LAYOUT: barre de ressources, onglets, une scène par écran. */
+:root{color-scheme:dark;--bg:#0d0b0f;--p:#17121a;--p2:#221a25;--line:#3b2c34;--ink:#e6dccb;--mute:#a19388;--blood:#9e2235;--blood2:#5e1220;--verd:#74a99f;--gold:#c9a45a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(ellipse at 50% -10%,#2a0f17 0,transparent 60%)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:1px solid #4a3742;background:linear-gradient(#2b2131,#1a141d);border-radius:8px;min-height:44px;padding:8px 16px;box-shadow:inset 0 1px 0 #ffffff14,0 2px 0 #0009;transition:border-color .15s,box-shadow .15s,transform .1s}
+button:hover:not(:disabled){border-color:#b08a58;box-shadow:inset 0 1px 0 #ffffff1c,0 0 14px #c9a45a33,0 2px 0 #0009}
+button:active:not(:disabled){translate:0 1px}.hspot:active{translate:none!important}
+button:focus-visible{outline:2px solid var(--verd);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.prim{background:linear-gradient(#b32d41,#6a1222);border-color:#d6a35a;color:#fff4e2;font-weight:700;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #ffffff33,0 0 18px #9e223555,0 2px 0 #0009}
+.prim:hover:not(:disabled){background:linear-gradient(#c43449,#7c1829);box-shadow:inset 0 1px 0 #ffffff40,0 0 24px #d0455888,0 2px 0 #0009}
+.res{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.res span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.res svg{width:24px;height:24px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px}
+.scene{display:block;width:100%;height:clamp(160px,26vw,280px);border-radius:10px;border:1px solid var(--line)}
+.fog{animation:drift 26s linear infinite alternate}
+@keyframes drift{to{transform:translateX(-120px)}}
+@media (prefers-reduced-motion:reduce){.fog,.spin{animation:none!important}}
+.banner{position:relative}
+.banner .cap{position:absolute;left:clamp(14px,3vw,32px);bottom:clamp(12px,2.5vw,26px);max-width:60%}
+.banner .cap h2{font-size:clamp(24px,4vw,44px);text-shadow:0 2px 12px #000}
+.banner .cap p{margin:6px 0 0;color:#d8c9bb;text-shadow:0 1px 6px #000}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:16px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.team{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pimg{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;background:#08060a}
+.mini{width:58px;height:70px;border-radius:6px;overflow:hidden;border:2px solid var(--line)}
+.chap{margin-top:18px}.chap h3{font-size:20px;margin-bottom:10px}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.stg{text-align:left;display:grid;gap:2px;padding:12px 14px;min-height:84px;background:var(--p)}
+.stg b{font-family:Cinzel,serif}.stg.boss{border-color:#7a2b38;background:linear-gradient(135deg,#2a1219,var(--p))}
+.stg.done{border-color:#0d6b48;background:linear-gradient(135deg,#06402b55,var(--p) 70%)}.stg .st{font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.hc{position:relative;padding:0;overflow:hidden;text-align:left;display:block;background:var(--p);border-width:2px}
+.hc .pw{aspect-ratio:5/6;display:block}.hc .pw svg{width:100%;height:100%;display:block}
+.hc .hn{padding:6px 8px 0;font-weight:700;font-size:15px;line-height:1.15}
+.hc .hm{padding:0 8px 8px;font-size:13px;color:var(--mute)}
+.hc.sel{outline:2px solid var(--ink);outline-offset:2px}
+.tag{position:absolute;top:6px;right:6px;background:#000b;border:1px solid var(--verd);color:var(--verd);font-size:13px;padding:1px 6px;border-radius:4px}
+.aff{font-weight:700}
+.det .top{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px}
+.det .top .pw{border-radius:8px;overflow:hidden;border:2px solid var(--line)}
+.det h2{font-size:clamp(22px,3vw,30px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.stats div{background:var(--p2);border-radius:6px;padding:6px 8px;text-align:center}
+.stats b{display:block;font-size:18px}.stats small{color:var(--mute);font-size:13px}
+.xp{height:8px;background:#000;border-radius:4px;overflow:hidden;margin:4px 0 10px}.xp i{display:block;height:100%;background:var(--verd)}
+.skl{border-top:1px solid var(--line);padding:8px 0}.skl b{font-family:Cinzel,serif}.skl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.slot{text-align:left;font-size:14px;min-height:64px;line-height:1.25}
+.slot small{display:block;color:var(--mute);font-size:13px}
+.inv{display:grid;gap:6px;margin-top:8px}
+.item{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--p2);border-radius:6px;padding:6px 10px;border-left:3px solid var(--line);flex-wrap:wrap}
+.item div{line-height:1.25}.item button{min-height:36px;padding:4px 10px;font-size:14px}
+.row-btn{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.portal{display:grid;place-items:center;padding:10px 0}
+.portal svg{width:min(320px,80vw);height:auto}
+.spin{animation:spin 1.2s linear infinite;transform-origin:150px 150px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.reveal{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:60px;margin-top:10px}
+.reveal .hc{width:150px}

@@ -1,0 +1,100 @@
+/* ---------- guildes (Supabase) ---------- */
+const SB_URL='https://fhntvgyavcegatblmddi.supabase.co',SB_KEY='sb_publishable_crq_7tI1Hm00zCtW5Zy6PQ_G9RuHrQY';// à remplir : Project URL et clé publishable (anon) de Supabase
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GP={win:1,boss:3,dun:2,arena:2,clan:3,tower:2},GQT=[{p:60,r:{om:600}},{p:180,r:{gem:10}},{p:400,r:{gem:25}}],GIFT=150;
+const G={st:'idle',err:'',list:null,me:null,guild:null,members:[],chat:[],gifts:[],sentToday:0,tab:'chat',busy:false};
+function sbImpl(){let sb=null,uid=null,subs=[];
+ const load=()=>new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>ko(new Error('script'));document.head.appendChild(s)});
+ const chk=r=>{if(r.error)throw r.error;return r.data};
+ return {
+  init(){return this._ip||(this._ip=this._init().catch(e=>{this._ip=null;throw e}))},
+  async _init(){if(!SB_URL||!SB_KEY)throw new Error('config');await load();sb=window.supabase.createClient(SB_URL,SB_KEY);let {data}=await sb.auth.getSession();if(!data.session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;data=r.data}uid=(data.session||data).user.id;return uid},
+  uid:()=>uid,
+  async saveGet(){return chk(await sb.from('saves').select('code,data,updated_at').eq('user_id',uid).maybeSingle())},
+  async savePut(code,data){return chk(await sb.from('saves').upsert({user_id:uid,code,data,updated_at:new Date().toISOString()},{onConflict:'user_id'}))},
+  async restore(code){return chk(await sb.rpc('restore_save',{p_code:code}))},
+  async playerPut(row){return chk(await sb.from('players').upsert({user_id:uid,...row,updated_at:new Date().toISOString()},{onConflict:'user_id'}))},
+  async top(col,flt){let q=sb.from('players').select('user_id,nick,title,av,pow,glory,tower,camp,crypt,clan_dmg,clan_week,heroes,leg');if(flt)q=q.eq(flt[0],flt[1]);return chk(await q.order(col,{ascending:false}).limit(100))},
+  async rankOf(col,v,flt){let q=sb.from('players').select('user_id',{count:'exact',head:true}).gt(col,v);if(flt)q=q.eq(flt[0],flt[1]);const r=await q;if(r.error)throw r.error;return (r.count||0)+1},
+  async checkout(item){const {data,error}=await sb.functions.invoke('checkout',{body:{item}});if(error){let m='';try{m=(await error.context.json()).error}catch(e){}const er=new Error(m||error.message);er.status=error.context&&error.context.status;throw er}return data},
+  async purchases(){return chk(await sb.from('purchases').select('id,item').eq('user_id',uid).eq('claimed',false))},
+  async claim(id){return chk(await sb.rpc('claim_purchase',{p_id:id}))},
+  async opps(g){return chk(await sb.from('players').select('user_id,nick,title,av,glory,pow,team').neq('user_id',uid).not('team','is',null).gte('glory',Math.max(0,g-250)).lte('glory',g+350).order('updated_at',{ascending:false}).limit(40))},
+  async guildTop(w){return chk(await sb.rpc('guild_top',{w}))},
+  async me(){return chk(await sb.from('members').select('*').eq('user_id',uid).maybeSingle())},
+  async list(){return chk(await sb.from('guilds').select('id,name,motto,created_at,members(count)').order('created_at',{ascending:false}).limit(50)).map(g=>({...g,n:(g.members&&g.members[0]&&g.members[0].count)||0}))},
+  async guild(id){return chk(await sb.from('guilds').select('*').eq('id',id).single())},
+  async members(id){return chk(await sb.from('members').select('*').eq('guild_id',id).order('pts',{ascending:false}))},
+  async chat(id){return chk(await sb.from('chat').select('*').eq('guild_id',id).order('id',{ascending:false}).limit(60)).reverse()},
+  async gifts(){return chk(await sb.from('gifts').select('*').eq('to_user',uid).eq('claimed',false))},
+  async sentToday(){return chk(await sb.from('gifts').select('id,to_user').eq('from_user',uid).eq('day',new Date().toISOString().slice(0,10)))},
+  async create(name,motto,row){const g=chk(await sb.from('guilds').insert({name,motto}).select().single());try{await this.join(g.id,row)}catch(e){await sb.from('guilds').delete().eq('id',g.id);throw e}return g},
+  async join(gid,row){return chk(await sb.from('members').insert({guild_id:gid,...row}).select().single())},
+  async leave(){return chk(await sb.from('members').delete().eq('user_id',uid))},
+  async kick(u){return chk(await sb.from('members').delete().eq('user_id',u))},
+  async transfer(gid,u){return chk(await sb.from('guilds').update({owner:u}).eq('id',gid))},
+  async delGuild(gid){return chk(await sb.from('guilds').delete().eq('id',gid))},
+  async push(row){return chk(await sb.from('members').update(row).eq('user_id',uid))},
+  async send(gid,nick,body){return chk(await sb.from('chat').insert({guild_id:gid,nick,body}))},
+  async gift(gid,nick,to){return chk(await sb.from('gifts').insert({guild_id:gid,from_nick:nick,to_user:to}))},
+  async claim(id){return chk(await sb.from('gifts').update({claimed:true}).eq('id',id).eq('claimed',false).select())},
+  watch(gid,h){subs.forEach(c=>sb.removeChannel(c));subs=[];if(!gid)return;
+   subs.push(sb.channel('g-'+gid).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat',filter:'guild_id=eq.'+gid},p=>h.chat(p.new)).on('postgres_changes',{event:'*',schema:'public',table:'members',filter:'guild_id=eq.'+gid},()=>h.members()).on('postgres_changes',{event:'INSERT',schema:'public',table:'gifts',filter:'to_user=eq.'+uid},()=>h.gifts()).subscribe())}}}
+const NET=window.__NET_MOCK||sbImpl();
+const gRow=()=>{const tm=S.heroes.filter(h=>S.team.includes(h.uid));const a=ACH&&S.title&&ACH.find(x=>x[0]===S.title);return {nick:(S.name||'Commandant').slice(0,18),title:a?a[5]:'',lvl:Math.max(1,...S.heroes.map(h=>h.lvl)),pow:tm.reduce((s,h)=>s+power(h),0),week:wk(),pts:(S.gp&&S.gp.week===wk())?S.gp.pts:0}};
+function gpAdd(k,n){if(!GP[k])return;if(!S.gp||S.gp.week!==wk())S.gp={week:wk(),pts:0};S.gp.pts+=GP[k]*(n||1);gPushSoon()}
+let gPushT=null;function gPushSoon(){if(G.st!=='in')return;clearTimeout(gPushT);gPushT=setTimeout(()=>{NET.push({...gRow(),seen_at:new Date().toISOString()}).catch(()=>{})},4000)}
+async function gRefresh(){const id=G.me&&G.me.guild_id;if(!id)return;const [g,m,c,f,s]=await Promise.all([NET.guild(id),NET.members(id),NET.chat(id),NET.gifts(),NET.sentToday()]);Object.assign(G,{guild:g,members:m,chat:c,gifts:f,sent:s})}
+async function gStart(){if(G.st==='loading')return;G.st='loading';G.err='';try{await NET.init();G.me=await NET.me();if(G.me){G.st='in';await gRefresh();NET.watch(G.me.guild_id,{chat:m=>{if(!G.chat.some(x=>x.id===m.id))G.chat.push(m);G.chat=G.chat.slice(-80);if(view==='guild')gChatDraw()},members:async()=>{G.members=await NET.members(G.me.guild_id);G.me=G.members.find(x=>x.user_id===NET.uid())||null;if(!G.me){G.st='out';NET.watch(null)}if(view==='guild')vGuild()},gifts:async()=>{G.gifts=await NET.gifts();if(view==='guild')vGuild()}});gPushSoon()}else{G.st='out';G.list=await NET.list()}}catch(e){G.st='off';G.err=(e&&(e.message||e.msg||e.error_description||e.code))||String(e);console.error('guilde',e)}if(view==='guild')vGuild()}
+const gWeekPts=()=>G.members.filter(m=>m.week===wk()).reduce((a,m)=>a+m.pts,0);
+function gChatDraw(){const box=document.getElementById('gchat');if(!box)return;const me=NET.uid();box.innerHTML=G.chat.length?G.chat.map(m=>`<div class="gmsg ${m.user_id===me?'mine':''}"><b>${esc(m.nick)}</b><span>${esc(m.body)}</span><small>${new Date(m.created_at).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="muted small">Aucun message. Dis bonjour à ta guilde.</p>';box.scrollTop=box.scrollHeight}
+let gPlace=null,guildImg=null;
+const GPL=[['conseil','Salle du conseil','Quête et membres',23,42,'img/bg1.jpg'],['taverne','La Taverne du Pendu','Chat de guilde',77,44,'img/bg5.jpg'],['comptoir','Le Comptoir','Cadeaux',22,88,'img/bg3.jpg'],['gouffre','Le Gouffre','Boss de clan',74,88,'img/bg4.jpg']];
+(function(){const im=new Image();im.onload=()=>{guildImg='img/guilde.jpg';if(view==='guild'&&!gPlace)vGuild()};im.src='img/guilde.jpg'})();
+function vGuild(){const V=$('#view');setBg(guildImg||'img/bg1.jpg');if(G.st==='idle')gStart();const inG=!['idle','loading','off','out'].includes(G.st),g=G.guild||{};
+ if(!gPlace){let dq=false;if(inG){try{const wp=gWeekPts();S.gq=S.gq&&S.gq.week===wk()?S.gq:{week:wk(),got:[]};dq=GQT.some((t,k)=>wp>=t.p&&!S.gq.got.includes(k))}catch(e){}}
+  const dots={conseil:dq,comptoir:inG&&(G.gifts||[]).length>0,gouffre:false},sub=inG?`${esc(g.motto)||'Une guilde de Morvane.'} · ${G.members.length}/20 membres`:G.st==='out'?'Tu n’as pas encore de guilde. Entre dans la Salle du conseil pour en rejoindre une ou fonder la tienne.':G.st==='off'?'Le serveur des guildes est injoignable pour l’instant. Le Gouffre reste ouvert.':'Connexion à Morvane…';
+  V.innerHTML=guildImg?`<div class="hub img ghub" style="background-image:url('${guildImg}')"><div class="hubfog"></div><div class="ghtitle"><h2>${inG?esc(g.name):'Quartier des guildes'}</h2><p>${sub}</p></div>${GPL.map(([v,n,sb,x,y])=>`<button class="hspot" data-gp="${v}" style="left:${x}%;top:${y}%">${dots[v]?'<i class="hdot"></i>':''}<span class="hlab"><b>${n}</b><small>${sb}</small></span></button>`).join('')}<button class="hnext hprev" data-v="hub"><i>‹</i><small>Retour à la</small><b>Carte de Morvane</b></button></div>`
+   :`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">${inG?esc(g.name):'Quartier des guildes'}</h2><p class="lore" style="margin:6px 0 0">${sub}</p></div></div><div class="gtiles">${GPL.map(([v,n,sb,x,y,img])=>`<button class="gtile" data-gp="${v}" style="background-image:url('${img}')">${dots[v]?'<i class="gdot"></i>':''}<span class="gtl"><b>${n}</b><small>${sb}</small></span></button>`).join('')}</div>`;return}
+ const P=GPL.find(p=>p[0]===gPlace),back=`<div class="hbar gbar"><button data-gp="">‹ ${inG?esc(g.name):'Quartier des guildes'}</button><b class="gpt">${P[1]}</b></div>`;
+ if(gPlace==='gouffre'){V.innerHTML=back+`<div class="dgrid">${clanPanel()}</div>`;return}
+ if(!inG){gOld();V.innerHTML=back+V.innerHTML;return}
+ const me=NET.uid(),chief=g.owner===me,wp=gWeekPts(),sent=(G.sent||[]),left=3-sent.length;S.gq=S.gq&&S.gq.week===wk()?S.gq:{week:wk(),got:[]};
+ const head=`<div class="cxhead"><div><h2 style="font-size:clamp(26px,3.4vw,38px)">${P[1]}</h2><p class="lore" style="margin:6px 0 0">${esc(g.name)} · ${G.members.length}/20 membres</p></div>${gPlace==='conseil'?`<div><button data-gleave="1" class="mini-b">${G.leaveArm?'Confirmer le départ':'Quitter la guilde'}</button></div>`:''}</div>`;
+ const mem=(gift,kick)=>G.members.map(m=>`<div class="opp"><div><b>${esc(m.nick)}</b>${m.user_id===g.owner?' <span class="tl">Chef</span>':''}${m.title?` <span class="muted small">${esc(m.title)}</span>`:''}<br><span class="muted small">Niv. ${m.lvl} · puissance ${fmt(m.pow)} · ${m.week===wk()?m.pts:0} pts</span></div><div class="row-btn">${m.user_id!==me?`${gift?`<button data-ggift="${esc(m.user_id)}" ${left<1||sent.some(x=>x.to_user===m.user_id)?'disabled':''}>Cadeau</button>`:''}${kick&&chief?`<button data-gkick="${esc(m.user_id)}" class="mini-b">Exclure</button>`:''}`:''}</div></div>`).join('');
+ let body='';
+ if(gPlace==='conseil')body=`<section class="panel" style="margin-top:12px"><h3>Quête de guilde de la semaine</h3><p class="muted small" style="margin:0 0 6px">Chaque victoire rapporte des points à toute la guilde : combat 1, Crypte 2, arène 2, Tour 2, boss 3, boss de clan 3. Tes points cette semaine : <b>${(S.gp&&S.gp.week===wk())?S.gp.pts:0}</b>.</p><div class="xp"><i style="width:${Math.min(100,wp/GQT[2].p*100)}%;background:var(--gold)"></i></div><div class="row-btn">${GQT.map((t,k)=>`<button data-gq="${k}" ${wp<t.p||S.gq.got.includes(k)?'disabled':''}>${S.gq.got.includes(k)?'Récupéré':`${fmt(Math.min(wp,t.p))}/${t.p} · ${rwTxt(t.r)}`}</button>`).join('')}</div></section><section class="panel" style="margin-top:12px"><h3>Membres</h3>${mem(false,true)}</section>`;
+ if(gPlace==='taverne')body=`<section class="panel" style="margin-top:12px"><h3>Chat</h3><div id="gchat" class="gchat"></div><div class="gsend"><input id="gmsg" maxlength="300" placeholder="Écris à ta guilde…" class="ginp"><button class="prim" data-gsend="1">Envoyer</button></div><p class="small muted" style="margin:4px 0 0">Sois respectueux. Le chef peut exclure un membre.</p></section>`;
+ if(gPlace==='comptoir')body=`<section class="panel" style="margin-top:12px;${G.gifts.length?'border-color:var(--gold)':''}"><h3>Cadeaux reçus</h3>${G.gifts.length?G.gifts.map(f=>`<div class="opp"><div><b>${esc(f.from_nick)}</b> t’envoie ${GIFT} ombres</div><button class="prim" data-gclaim="${f.id}">Récupérer</button></div>`).join(''):'<p class="muted small">Rien pour l’instant.</p>'}</section><section class="panel" style="margin-top:12px"><h3>Offrir</h3><p class="muted small" style="margin:0 0 6px">Cadeaux restants aujourd’hui : ${left}/3 (${GIFT} ombres chacun, offerts par Morvane).</p>${mem(true,false)}</section>`;
+ V.innerHTML=back+head+body;if(gPlace==='taverne')gChatDraw()}
+function gOld(){setBg('img/bg1.jpg');const V=$('#view');
+ if(G.st==='idle'){gStart();}
+ if(G.st==='idle'||G.st==='loading'){V.innerHTML='<h2>Guilde</h2><p class="lore">Connexion à Morvane…</p>';return}
+ if(G.st==='off'){V.innerHTML=`<h2>Guilde</h2><section class="panel"><p>${G.err==='config'?'Le multijoueur n’est pas encore branché sur un serveur.':'Impossible de joindre le serveur des guildes.'}</p><p class="muted small">${G.err==='config'?'Il sera actif dès que le serveur Supabase sera configuré.':'Les guildes fonctionnent sur la version en ligne du jeu. Vérifie ta connexion puis réessaie.'}</p>${G.err&&G.err!=='config'?`<p class="small" style="font-family:monospace;color:var(--gold)">Détail : ${esc(G.err)}</p>`:''}<button data-gretry="1">Réessayer</button></section>`;return}
+ if(G.st==='out'){const L=G.list||[];V.innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">Guildes</h2><p class="lore" style="margin:6px 0 0">Rejoins d’autres commandants : un chat, des cadeaux chaque jour et une quête de guilde chaque semaine.</p></div></div>
+  ${S.name?'':'<p class="small" style="color:var(--gold)">Choisis d’abord ton nom de commandant dans le Menu.</p>'}
+  <div class="dgrid"><section class="panel"><h3>Fonder une guilde</h3><input id="gname" maxlength="24" placeholder="Nom (3 à 24 lettres)" class="ginp"><input id="gmotto" maxlength="80" placeholder="Devise (facultatif)" class="ginp"><button class="prim" data-gcreate="1" ${S.name?'':'disabled'}>Fonder</button><p class="small" id="gerr" style="color:var(--blood)"></p></section>
+  <section class="panel"><h3>Rejoindre</h3>${L.length?L.map(g=>`<div class="opp"><div><b>${esc(g.name)}</b> <span class="muted small">${g.n}/20</span><br><span class="muted small">${esc(g.motto)}</span></div><button data-gjoin="${esc(g.id)}" ${g.n>=20||!S.name?'disabled':''}>Rejoindre</button></div>`).join(''):'<p class="muted small">Aucune guilde pour l’instant. Fonde la première.</p>'}<div class="row-btn"><button data-glist="1">Actualiser</button></div></section></div>`;return}
+ const g=G.guild||{},me=NET.uid(),chief=g.owner===me,wp=gWeekPts(),sent=(G.sent||[]),left=3-sent.length;S.gq=S.gq&&S.gq.week===wk()?S.gq:{week:wk(),got:[]};
+ V.innerHTML=`<div class="cxhead"><div><h2 style="font-size:clamp(28px,4vw,44px)">${esc(g.name)}</h2><p class="lore" style="margin:6px 0 0">${esc(g.motto)||'Une guilde de Morvane.'} · ${G.members.length}/20 membres</p></div><div><button data-gleave="1" class="mini-b">${G.leaveArm?'Confirmer le départ':'Quitter la guilde'}</button></div></div>
+ <section class="panel" style="margin-top:12px"><h3>Quête de guilde de la semaine</h3><p class="muted small" style="margin:0 0 6px">Chaque victoire rapporte des points à toute la guilde : combat 1, Crypte 2, arène 2, Tour 2, boss 3, boss de clan 3. Tes points cette semaine : <b>${(S.gp&&S.gp.week===wk())?S.gp.pts:0}</b>.</p>
+  <div class="xp"><i style="width:${Math.min(100,wp/GQT[2].p*100)}%;background:var(--gold)"></i></div><div class="row-btn">${GQT.map((t,k)=>`<button data-gq="${k}" ${wp<t.p||S.gq.got.includes(k)?'disabled':''}>${S.gq.got.includes(k)?'Récupéré':`${fmt(Math.min(wp,t.p))}/${t.p} · ${rwTxt(t.r)}`}</button>`).join('')}</div></section>
+ ${G.gifts.length?`<section class="panel" style="margin-top:12px;border-color:var(--gold)"><h3>Cadeaux reçus</h3>${G.gifts.map(f=>`<div class="opp"><div><b>${esc(f.from_nick)}</b> t’envoie ${GIFT} ombres</div><button class="prim" data-gclaim="${f.id}">Récupérer</button></div>`).join('')}</section>`:''}
+ <div class="dgrid" style="margin-top:12px"><section class="panel"><h3>Chat</h3><div id="gchat" class="gchat"></div><div class="gsend"><input id="gmsg" maxlength="300" placeholder="Écris à ta guilde…" class="ginp"><button class="prim" data-gsend="1">Envoyer</button></div><p class="small muted" style="margin:4px 0 0">Sois respectueux. Le chef peut exclure un membre.</p></section>
+ <section class="panel"><h3>Membres</h3><p class="muted small" style="margin:0 0 6px">Cadeaux restants aujourd’hui : ${left}/3 (${GIFT} ombres chacun, offerts par Morvane).</p>${G.members.map(m=>`<div class="opp"><div><b>${esc(m.nick)}</b>${m.user_id===g.owner?' <span class="tl">Chef</span>':''}${m.title?` <span class="muted small">${esc(m.title)}</span>`:''}<br><span class="muted small">Niv. ${m.lvl} · puissance ${fmt(m.pow)} · ${m.week===wk()?m.pts:0} pts</span></div><div class="row-btn">${m.user_id!==me?`<button data-ggift="${esc(m.user_id)}" ${left<1||sent.some(x=>x.to_user===m.user_id)?'disabled':''}>Cadeau</button>${chief?`<button data-gkick="${esc(m.user_id)}" class="mini-b">Exclure</button>`:''}`:''}</div></div>`).join('')}</section></div>`;
+ if(document.getElementById('gchat'))gChatDraw()}
+async function gAct(fn,okMsg){if(G.busy)return;G.busy=true;try{await fn();if(okMsg)toast(okMsg)}catch(e){const m=(e&&e.message)||'Erreur';toast(/duplicate|unique/i.test(m)?'Ce nom est déjà pris.':/row-level/i.test(m)?'Action refusée.':m)}G.busy=false;if(view==='guild')vGuild()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||view!=='guild')return;const d=t.dataset;
+ if(d.gretry){G.st='idle';vGuild()}
+ if(d.glist)gAct(async()=>{G.list=await NET.list()});
+ if(d.gcreate){const n=$('#gname').value.trim(),m=$('#gmotto').value.trim();if(n.length<3){$('#gerr').textContent='Le nom doit faire au moins 3 lettres.';return}gAct(async()=>{await NET.create(n,m,gRow());G.st='idle';await gStart()},'Guilde fondée')}
+ if(d.gjoin)gAct(async()=>{await NET.join(d.gjoin,gRow());G.st='idle';await gStart()},'Bienvenue dans la guilde');
+ if(d.gleave){if(!G.leaveArm){G.leaveArm=1;return vGuild()}G.leaveArm=0;gAct(async()=>{const g=G.guild,me=NET.uid(),others=G.members.filter(m=>m.user_id!==me);if(g&&g.owner===me){if(others.length)await NET.transfer(g.id,others[0].user_id);else{await NET.delGuild(g.id)}}await NET.leave().catch(()=>{});NET.watch(null);Object.assign(G,{me:null,guild:null,members:[],chat:[],gifts:[]});G.st='out';G.list=await NET.list()},'Tu as quitté la guilde')}
+ if(d.gsend){const i=$('#gmsg'),v=i.value.trim();if(!v)return;i.value='';gAct(async()=>{await NET.send(G.me.guild_id,(S.name||'Commandant').slice(0,18),v.slice(0,300))})}
+ if(d.ggift)gAct(async()=>{await NET.gift(G.me.guild_id,(S.name||'Commandant').slice(0,18),d.ggift);G.sent=await NET.sentToday()},'Cadeau envoyé');
+ if(d.gclaim)gAct(async()=>{const r=await NET.claim(+d.gclaim);if(r&&r.length){S.om+=GIFT;save();renderRes()}G.gifts=await NET.gifts()},'+'+GIFT+' ombres');
+ if(d.gkick)gAct(async()=>{await NET.kick(d.gkick);G.members=await NET.members(G.me.guild_id)},'Membre exclu');
+ if(d.gq!==undefined){const k=+d.gq,tq=GQT[k];if(gWeekPts()>=tq.p&&!S.gq.got.includes(k)){S.gq.got.push(k);give(tq.r);save();renderRes();toast('Récompense de guilde : '+rwTxt(tq.r));vGuild()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gmsg'){const b=document.querySelector('[data-gsend]');if(b)b.click()}});
+
+
