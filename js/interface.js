@@ -48,7 +48,7 @@ function vAch(){setBg('img/bg1.jpg');S.ach=S.ach||{};const done=ACH.filter(a=>S.
 /* ---------- infobulle de combat ---------- */
 let utipU=null,utipEl=null;
 function utipDraw(){if(!utipEl||!utipU||!B){if(utipEl)utipEl.style.display='none';return}const u=utipU,sh=u.fx.filter(f=>f.t==='shield').reduce((a,f)=>a+f.v,0),hp=Math.max(0,Math.round(u.hp));
- utipEl.innerHTML=`<div class="ut-h"><b>${u.n}</b><span style="color:${AFF[u.aff].c}">◆ ${AFF[u.aff].n}</span></div><small>Niv. ${u.lvl}${u.boss?' · Boss':''}${u.side==='a'?'':' · ennemi'}</small>
+ utipEl.innerHTML=`<div class="ut-h"><b>${u.n}</b><span style="color:${AFF[u.aff].c}">◆ ${AFF[u.aff].n}</span></div><small>${tx('Niv.')} ${u.lvl}${u.boss?' · Boss':''}${u.side==='a'?'':' · ennemi'}</small>
  <div class="ut-hp"><i style="width:${hp/u.maxhp*100}%"></i>${sh?`<em style="width:${Math.min(100,sh/u.maxhp*100)}%"></em>`:''}</div><div class="ut-row"><span>PV</span><b>${fmt(hp)} / ${fmt(u.maxhp)}${sh?` <span style="color:#9fd0ff">+${fmt(sh)}</span>`:''}</b></div>
  <div class="ut-row"><span>ATQ</span><b>${fmt(Math.round(u.atk))}</b><span>DÉF</span><b>${fmt(Math.round(u.def))}</b><span>VIT</span><b>${Math.round(u.spd)}</b></div>
  <div class="ut-row"><span>Jauge</span><b>${Math.min(100,Math.round(u.tm/10))} %</b></div>
