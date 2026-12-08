@@ -31,6 +31,6 @@ function applyLang(){
  if(fs)fs.textContent=tx(document.fullscreenElement?'set.fs.exit':'set.fs');
  if(l)l.textContent=tx('set.lang',{v:LANGS[LANG]});
 }
-function setLang(c){if(!LANGS[c])return;LANG=c;try{localStorage.setItem('cendres-lang',c)}catch(e){}applyLang();try{if(typeof go==='function'&&typeof view!=='undefined'&&view&&view!=='combat')go(view)}catch(e){}}
+function setLang(c){if(!LANGS[c])return;LANG=c;try{localStorage.setItem('cendres-lang',c)}catch(e){}applyLang();location.reload()}
 document.addEventListener('DOMContentLoaded',applyLang);
 document.addEventListener('click',e=>{if(e.target.closest('#lang'))setLang(LANG==='fr'?'en':'fr')});
