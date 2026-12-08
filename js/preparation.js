@@ -1,30 +1,30 @@
 /* ---------- page de préparation (choix de l’équipe avant combat) ---------- */
 let PREP=null;
 function prepOpen(cfg){PREP=cfg;go('prep')}
-function prepCamp(si){const st=STG[si],dd=S.diff||0,D=DIF[dd];prepOpen({kicker:`Campagne · ${CH[st.ch].n} · <span style="color:${D.c}">${D.n}</span>`,title:`${st.ch+1}-${st.k+1} ${st.n}`,bg:`img/bg${st.ch+1}.jpg`,
+function prepCamp(si){const st=STG[si],dd=S.diff||0,D=DIF[dd];prepOpen({kicker:`${tx('Campagne')} · ${CH[st.ch].n} · <span style="color:${D.c}">${D.n}</span>`,title:`${st.ch+1}-${st.k+1} ${st.n}`,bg:`img/bg${st.ch+1}.jpg`,
  foes:st.e.map((id,k)=>({img:EN[id].look.img,n:EN[id].n,lvl:dlvl(si,dd)+(st.boss&&!k?2:0),boss:st.boss&&!k,tip:st.boss&&!k?EN[id].tip:''})),rw:campRw(si,dd),cost:`${campCost(si,dd)} ${ICO.en}`,
  stars:((S.stars||{})[dd+'|'+si])||0,go:()=>startBattle(si),back:'camp'})}
 function vPrep(){const c=PREP;if(!c)return go('hub');setBg(c.bg||'img/bg1.jpg');
  const team=S.team.map(u=>S.heroes.find(h=>h.uid===u)).filter(Boolean),pw=team.reduce((a,h)=>a+power(h),0),syn=synTxt(team.map(h=>h.id));
- const slots=[0,1,2,3].map(k=>{const h=team[k];if(!h)return `<button class="prs vide" data-tmopen="1"><span>+</span><small>Ajouter</small></button>`;const b=H[h.id];return `<button class="prs" data-tmopen="1" style="--rc:${RAR[b.rar].c};--ac:${AFF[b.aff].c}"><img src="${hImg(h)}" alt=""><u title="${AFF[b.aff].n}"></u><b>${b.n.split(/[ ,]/)[0]}</b><small>Niv. ${h.lvl}</small></button>`}).join('');
+ const slots=[0,1,2,3].map(k=>{const h=team[k];if(!h)return `<button class="prs vide" data-tmopen="1"><span>+</span><small>${tx('Ajouter')}</small></button>`;const b=H[h.id];return `<button class="prs" data-tmopen="1" style="--rc:${RAR[b.rar].c};--ac:${AFF[b.aff].c}"><img src="${hImg(h)}" alt=""><u title="${AFF[b.aff].n}"></u><b>${b.n.split(/[ ,]/)[0]}</b><small>${tx('Niv.')} ${h.lvl}</small></button>`}).join('');
  const pres=[...Array(NPRE).keys()].map(k=>{const hs=preH(k);if(!hs.length)return '';const on=hs.length===S.team.length&&hs.every((h,i)=>h.uid===S.team[i]);return `<button class="prp ${on?'on':''}" data-prl="${k}"><b>${esc(preN(k))}</b><i>${hs.map(x=>`<img src="${hImg(x)}" alt="">`).join('')}</i></button>`}).join('');
- $('#view').innerHTML=`<div class="prep"><div class="prh"><button data-prepback="1">‹ Retour</button><div><small class="prk">${c.kicker||''}</small><h2>${c.title}</h2>${c.sub?`<p class="lore">${c.sub}</p>`:''}</div>${c.stars!==undefined?`<i class="vst prst">${[0,1,2].map(k=>`<img src="img/${k<c.stars?'vic_etoile':'vic_etoile_vide'}.webp" alt="">`).join('')}</i>`:''}</div>
- <div class="prg"><section class="panel prt"><div class="prtt"><h3>Ton équipe</h3><span>Puissance <b>${fmt(pw)}</b></span></div><div class="prslots">${slots}</div>
-  <p class="${syn?'syn':'muted'} small prsyn">${syn?'Synergies : '+syn:'Astuce : 2 héros ou plus d’une même famille donnent une synergie.'}</p>
-  <div class="prpre">${pres||`<span class="muted small">Aucune équipe enregistrée. Crée tes équipes par défaut dans <button class="lnk" data-go="heros">Héros</button>.</span>`}</div>
-  <div class="row-btn"><button data-tmopen="1">Composer l’équipe</button>${pres?`<button class="ghost" data-go="heros">Gérer mes équipes</button>`:''}</div></section>
- <section class="panel prf"><h3>Adversaires</h3><div class="prfoes">${c.foes.map(f=>`<div class="prfo ${f.boss?'boss':''}" title="${esc(f.n)}${f.tip?' · '+esc(f.tip):''}"><img src="${f.img}" alt=""><b>${f.n}</b><small>${f.boss?'Boss · ':''}Niv. ${f.lvl}</small></div>`).join('')}</div>${c.rule?`<p class="prrule">${c.rule}</p>`:''}
-  <h3>Récompenses</h3><div class="prrw">${c.rw.map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</div>
-  <button class="prim prgo" data-prepgo="1" ${team.length&&!c.lock?'':'disabled'}>${c.btn||'Combattre'}${c.cost?` · ${c.cost}`:''}</button>${c.lock?`<p class="muted small">${c.lock}</p>`:''}</section></div></div>`}
+ $('#view').innerHTML=`<div class="prep"><div class="prh"><button data-prepback="1">${tx('‹ Retour')}</button><div><small class="prk">${c.kicker||''}</small><h2>${c.title}</h2>${c.sub?`<p class="lore">${c.sub}</p>`:''}</div>${c.stars!==undefined?`<i class="vst prst">${[0,1,2].map(k=>`<img src="img/${k<c.stars?'vic_etoile':'vic_etoile_vide'}.webp" alt="">`).join('')}</i>`:''}</div>
+ <div class="prg"><section class="panel prt"><div class="prtt"><h3>${tx('Ton équipe')}</h3><span>${tx('Puissance ')}<b>${fmt(pw)}</b></span></div><div class="prslots">${slots}</div>
+  <p class="${syn?'syn':'muted'} small prsyn">${syn?tx('Synergies : ')+syn:tx('Astuce : 2 héros ou plus d’une même famille donnent une synergie.')}</p>
+  <div class="prpre">${pres||`<span class="muted small">${tx('Aucune équipe enregistrée. Crée tes équipes par défaut dans ')}<button class="lnk" data-go="heros">${tx('Héros')}</button>.</span>`}</div>
+  <div class="row-btn"><button data-tmopen="1">${tx('Composer l’équipe')}</button>${pres?`<button class="ghost" data-go="heros">${tx('Gérer mes équipes')}</button>`:''}</div></section>
+ <section class="panel prf"><h3>${tx('Adversaires')}</h3><div class="prfoes">${c.foes.map(f=>`<div class="prfo ${f.boss?'boss':''}" title="${esc(f.n)}${f.tip?' · '+esc(f.tip):''}"><img src="${f.img}" alt=""><b>${f.n}</b><small>${f.boss?'Boss · ':''}${tx('Niv.')} ${f.lvl}</small></div>`).join('')}</div>${c.rule?`<p class="prrule">${c.rule}</p>`:''}
+  <h3>${tx('Récompenses')}</h3><div class="prrw">${c.rw.map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</div>
+  <button class="prim prgo" data-prepgo="1" ${team.length&&!c.lock?'':'disabled'}>${c.btn||tx('Combattre')}${c.cost?` · ${c.cost}`:''}</button>${c.lock?`<p class="muted small">${c.lock}</p>`:''}</section></div></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.prep){if(e.target.closest('[data-story]'))return;e.stopImmediatePropagation();$('#modal').classList.add('hide');const [k,a]=d.prep.split('|');if(k==='camp')return prepCamp(+a);if(k==='tower')return prepTower(+a);if(k==='dun'){const [f,fl]=a.split(',');return prepDun(f,+fl)}if(k==='arena')return prepArena(+a);return}
  if(d.prepgo!==undefined){e.stopImmediatePropagation();if(PREP&&PREP.go)PREP.go();return}
  if(d.prepback!==undefined){e.stopImmediatePropagation();const b=PREP&&PREP.back;if(PREP&&PREP.ft)fosTab=PREP.ft;return go(b||'hub')}
- if(d.prl!==undefined){e.stopImmediatePropagation();const hs=preH(+d.prl);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.prl)+' chargée')}return go(view)}
+ if(d.prl!==undefined){e.stopImmediatePropagation();const hs=preH(+d.prl);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.prl)+tx(' chargée'))}return go(view)}
  if(d.pedit!==undefined){e.stopImmediatePropagation();return openTeam(d.pedit==='def'?'def':+d.pedit)}
- if(d.pren!==undefined){e.stopImmediatePropagation();const k=+d.pren,n=prompt('Nom de l’équipe',preN(k));if(n&&n.trim()){S.presetN=S.presetN||[];S.presetN[k]=n.trim().slice(0,20);save()}return go(view)}
- if(d.pclr!==undefined){e.stopImmediatePropagation();const k=+d.pclr;if(confirm('Vider '+preN(k)+' ?')){S.presets[k]=null;save()}return go(view)}
- if(d.puse!==undefined){e.stopImmediatePropagation();const hs=preH(+d.puse);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.puse)+' devient ton équipe active')}return go(view)}
+ if(d.pren!==undefined){e.stopImmediatePropagation();const k=+d.pren,n=prompt(tx('Nom de l’équipe'),preN(k));if(n&&n.trim()){S.presetN=S.presetN||[];S.presetN[k]=n.trim().slice(0,20);save()}return go(view)}
+ if(d.pclr!==undefined){e.stopImmediatePropagation();const k=+d.pclr;if(confirm(tx('Vider ')+preN(k)+' ?')){S.presets[k]=null;save()}return go(view)}
+ if(d.puse!==undefined){e.stopImmediatePropagation();const hs=preH(+d.puse);if(hs.length){S.team=hs.map(h=>h.uid);save();play('shield');toast(preN(+d.puse)+tx(' devient ton équipe active'))}return go(view)}
 },true);
 const CMAP={0:{img:'img/camp_1.jpg',pos:[[50,80],[35,67.5],[52,59.5],[65,52.5],[28.5,42],[66,32],[46,24.5],[67,12]]},1:{img:'img/camp_2.jpg',pos:[[65,82],[24.5,68],[77.5,57],[23.5,50],[77.5,40.7],[33,32.7],[79.5,23.7],[65,13]]},2:{img:'img/camp_3.jpg',pos:[[72,83],[21,73],[77,59.8],[24,50],[74.5,41.3],[40,32.5],[74.5,23],[66,13]]},3:{img:'img/camp_4.jpg',pos:[[26,86],[25,70],[76,62],[22,54],[76,42],[26,35],[76,24],[52,13]]},4:{img:'img/camp_5.jpg',pos:[[38,90],[37,74],[70,63],[32,56],[74,45],[32,37],[69,28],[63,14]]},5:{img:'img/camp_6.jpg',pos:[[38,92],[77,81],[42,69],[76,60],[32,51],[77,42],[42,33],[70,16]]}};
 function chMap(ci,P,team){const m=CMAP[ci],idx=STG.map((s,i)=>s.ch===ci?i:-1).filter(i=>i>=0),cur=idx.indexOf(P),lead=team[0];
@@ -51,12 +51,12 @@ function sumCine(k,n,res,best){
  o.innerHTML=`<div class="cst"><i class="cbg"></i><i class="cwg"></i><i class="cond"></i><i class="cpil"><i></i></i>
   <div class="csh"><i class="csg"></i><div class="csb"><img src="img/eclat_${k}.webp" alt=""><img class="ek1" src="img/eclat_${k}_k1.webp" alt=""><img class="ek2" src="img/eclat_${k}_k2.webp" alt=""><img class="ek3" src="img/eclat_${k}_k3.webp" alt=""><i class="ccr" style="-webkit-mask-image:${em};mask-image:${em}">${crackSvg()}</i></div></div>
   <i class="cfr"></i><div class="cbits" style="--em:url(${absU('img/eclat_'+k+'.webp')})">${bits}</div></div>
-  <i class="cfl"></i><p class="ctx">${k==='te'?'L’éclat terne':'L’éclat sanglant'} frémit…</p><div class="crev"></div><small class="cskip">Toucher pour passer</small>`;
+  <i class="cfl"></i><p class="ctx">${k==='te'?tx('L’éclat terne'):tx('L’éclat sanglant')} frémit…</p><div class="crev"></div><small class="cskip">${tx('Toucher pour passer')}</small>`;
  document.body.appendChild(o);
  const ctx=o.querySelector('.ctx'),say=(s,c)=>{ctx.textContent=s;ctx.style.color=c||'';ctx.classList.remove('pop');void ctx.offsetWidth;ctx.classList.add('pop')};
  const card=x=>`<div class="sc ${x.rar}" style="--rc:${RAR[x.rar].c}"><img src="${H[x.h.id].look.img}" alt=""><div class="scn">${rstars(H[x.h.id].rar)}<b>${H[x.h.id].n}</b><small>${RAR[x.rar].n} · ${FAC[H[x.h.id].fac]}</small></div><span class="scb ${x.nw?'nw':''}">${x.note}</span></div>`;
  let revealed=false,doneB=false;
- const btns=()=>{if(doneB)return;doneB=true;o.classList.add('end');o.querySelector('.crev').insertAdjacentHTML('beforeend',`<div class="row-btn cbtn"><button class="prim" data-sclose="1">Continuer</button>${S[k]>=n?`<button data-sum="${k}" data-n="${n}">Encore ×${n} (${S[k]})</button>`:''}</div>`)};
+ const btns=()=>{if(doneB)return;doneB=true;o.classList.add('end');o.querySelector('.crev').insertAdjacentHTML('beforeend',`<div class="row-btn cbtn"><button class="prim" data-sclose="1">${tx('Continuer')}</button>${S[k]>=n?`<button data-sum="${k}" data-n="${n}">Encore ×${n} (${S[k]})</button>`:''}</div>`)};
  const done=()=>{summoning=false;lastSum=res.slice(0,n>1?10:1).map(x=>`<div>${hc(x.h)}</div>`);if(n===1)lastSum.push(`<div><b style="color:${RAR[best.rar].c};font-family:Cinzel,serif;font-size:22px">${RAR[best.rar].n}</b><br><span>${best.note}</span></div>`);if(view==='inv')vInv()};
  const reveal=fast=>{if(revealed)return;revealed=true;done();o.classList.add('rev');o.style.setProperty('--rc',RAR[best.rar].c);if(fast){ctx.textContent='';o.classList.add('wg','pil')}if(!fast){play('reveal',best.rar);if(bi>=3){play('boom');shake(8)}}
   const rv=o.querySelector('.crev');
@@ -81,8 +81,8 @@ function sumCine(k,n,res,best){
  const final=()=>{cineT.forEach(clearTimeout);cineT=[];o.classList.add('fin');if(!revealed)reveal(true);else{o.querySelectorAll('.cflip').forEach(c=>c.classList.add('on'));const c1=o.querySelector('.cone');if(c1){c1.classList.remove('cpr');c1.classList.add('on','fast','tear')}ctx.textContent='';btns()}};
  o.addEventListener('click',e=>{if(e.target.closest('button')||doneB)return;final()});
  play('summon');T(()=>o.classList.add('s1'),50);
- [1100,1700,2300].forEach((ms,j)=>T(()=>{o.classList.add('k'+(j+1));noise(.12+j*.05,1800-j*400,.08+j*.05);tone(180+j*90,120+j*60,.25,'square',.04);shake(2+j*2);if(j===2)say('Il se fissure…')},ms));
- T(()=>{o.classList.add('brk');say((k==='te'?'L’éclat terne':'L’éclat sanglant')+' se brise !');noise(.5,900,.25);tone(880,220,.6,'sawtooth',.05);shake(9)},2900);
+ [1100,1700,2300].forEach((ms,j)=>T(()=>{o.classList.add('k'+(j+1));noise(.12+j*.05,1800-j*400,.08+j*.05);tone(180+j*90,120+j*60,.25,'square',.04);shake(2+j*2);if(j===2)say(tx('Il se fissure…'))},ms));
+ T(()=>{o.classList.add('brk');say((k==='te'?tx('L’éclat terne'):tx('L’éclat sanglant'))+tx(' se brise !'));noise(.5,900,.25);tone(880,220,.6,'sawtooth',.05);shake(9)},2900);
  T(()=>{o.classList.add('spl');tone(220,110,.8,'sine',.08)},3550);
  const t0=3900,ST=700;
  steps.forEach((r,j)=>T(()=>{o.style.setProperty('--rc',RAR[r].c);const w=o.querySelector('.cond');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');o.classList.add('wg');
