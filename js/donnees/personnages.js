@@ -319,6 +319,10 @@ mecano:["Purification","Retire un effet négatif d’un allié à chacun de ses 
 chaudron:["Coup de grâce","+30 % de dégâts contre les cibles sous 50 % de PV.",'execute'],
 bricolo:["Riposte","25 % de chances de contre-attaquer quand il est frappé.",'counter']
 });
+for(const k in EN){const n=EN[k].n;Object.defineProperty(EN[k],'n',{get(){return tx(n)},enumerable:true})}
+for(const k in MECHT){const v=MECHT[k];Object.defineProperty(MECHT,k,{get(){return tx(v)},enumerable:true})}
+for(const k in FXN){const a=FXN[k],x=a[0],y=a[1];Object.defineProperty(a,0,{get(){return tx(x)},enumerable:true});Object.defineProperty(a,1,{get(){return tx(y)},enumerable:true})}
+for(const k in AFF){const v=AFF[k].n;Object.defineProperty(AFF[k],'n',{get(){return tx(v)},enumerable:true})}
 for(const k in PAS){const a=PAS[k],n=a[0],d=a[1];Object.defineProperty(a,0,{get(){return tx(n)},enumerable:true});Object.defineProperty(a,1,{get(){return tx(d)},enumerable:true})}
 for(const k in H){const r=H[k].role;Object.defineProperty(H[k],'role',{get(){return tx('role.'+r)},enumerable:true})}
 for(const k in RAR){const c=RAR[k];Object.defineProperty(c,'n',{get(){return tx('rar.'+k)},enumerable:true})}
