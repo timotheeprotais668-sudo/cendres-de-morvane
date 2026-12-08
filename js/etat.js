@@ -16,7 +16,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const QP=[{id:'win',n:'Gagner 5 combats',g:5,r:{om:300}},{id:'boss',n:'Vaincre un boss de campagne',g:1,r:{gem:3}},{id:'sum',n:'Invoquer 2 héros',g:2,r:{om:250}},{id:'up',n:'Améliorer 3 fois un objet',g:3,r:{om:300}},{id:'dun',n:'Terminer 3 étages de la Crypte',g:3,r:{gem:3}},{id:'arena',n:'Gagner 2 combats d’arène',g:2,r:{om:400}},{id:'inf',n:'Infuser 3 niveaux',g:3,r:{om:200}}];
 const LOGIN=[{te:1,om:200},{te:1,om:300},{te:1,om:400},{te:1,om:500},{te:1,om:600},{te:1,om:800},{te:1,gem:15}];
-const rwTxt=r=>Object.entries(r).map(([k,v])=>k==='om'?`${fmt(v)} ombres`:k==='te'?`${v} éclat${v>1?'s':''} terne${v>1?'s':''}`:k==='ess'?`${v} essences`:k==='gem'?`${v} gemme${v>1?'s':''}`:`${v} éclat${v>1?'s':''} sanglant${v>1?'s':''}`).join(', ');
+const rwTxt=r=>Object.entries(r).map(([k,v])=>`${k==='om'?fmt(v):v} ${tx('rw.'+(k==='om'||k==='te'||k==='ess'||k==='gem'?k:'sa')+(v>1||k==='om'||k==='ess'?'':'1'))}`).join(', ');
 const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const CLB=['prevot','nebreuse','azhrak'];const clanId=()=>CLB[Math.floor(new Date(wk()).getTime()/6048e5)%3];
 const CTI=[{d:15000,r:{om:600}},{d:50000,r:{gem:2,ess:5}},{d:120000,r:{gem:4,ess:10}},{d:300000,r:{gem:8,ess:15}},{d:750000,r:{gem:12,ess:25}},{d:2e6,r:{gem:20,ess:40}}];
