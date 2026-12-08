@@ -90,7 +90,7 @@ async function gStart(){if(G.st==='loading')return;G.st='loading';G.err='';G.t=D
    reqs:async()=>{if(gStaff()){await gOpt('reqs',()=>NET.reqs(gid));gRedraw(['','conseil'])}}});gPushSoon()}
  else{G.st='out';S.glv=0;G.list=await NET.list(G.q);await gOpt('req',()=>NET.myReq())}}catch(e){G.st='off';G.err=(e&&(e.message||e.msg||e.error_description||e.code))||String(e);console.error('guilde',e)}if(view==='guild')vGuild()}
 const gWeekPts=()=>G.members.filter(m=>m.week===wk()).reduce((a,m)=>a+m.pts,0);
-const gTime=d=>new Date(d).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
+const gTime=d=>new Date(d).toLocaleTimeString(LANG==='en'?'en-GB':'fr-CH',{hour:'2-digit',minute:'2-digit'});
 function gChatDraw(){const box=document.getElementById('gchat');if(!box)return;const me=NET.uid();box.innerHTML=G.chat.length?G.chat.map(m=>m.kind==='sys'?`<div class="gmsg sys"><span>${esc(m.body)}</span><small>${gTime(m.created_at)}</small></div>`:`<div class="gmsg ${m.user_id===me?'mine':''}"><b>${esc(m.nick)}</b><span>${esc(m.body)}</span><small>${gTime(m.created_at)}</small></div>`).join(''):'<p class="muted small">Aucun message. Dis bonjour à ta guilde.</p>';box.scrollTop=box.scrollHeight}
 /* fenêtre de récompenses, même style que l’écran de victoire */
 function gReward(head,sub,lines){const ic=l=>{const t=l.replace(/<[^>]+>/g,'');return /sceau/.test(t)?SEAL:/ombre/.test(t)?ICO.om:/essence/.test(t)?ICO.ess:/gemme/.test(t)?ICO.gem:/sanglant/.test(t)?ICO.sa:/éclat/i.test(t)?ICO.te:/braise/.test(t)?ICO.en:/objet|épique|légendaire/i.test(t)?'<img class="rwi" src="img/r_objet.webp" alt="">':RWCOF};
