@@ -8,7 +8,7 @@ const RAR={c:{n:'Commun',c:'#8d8780',i:0},r:{n:'Rare',c:'#5d97b8',i:1},e:{n:'Ép
 const MECHT={shield:'Se couvre d’un bouclier de sang tous les 3 tours.',roots:'Fait pousser des ronces qui le protègent.',shift:'Change d’affinité tous les 2 tours.',reflect:'Miroir d’os : tous les 3 tours, renvoie 35 % des dégâts reçus pendant un tour. Frappez avec prudence.',curse:'Malédiction : tous les 3 tours, empoisonne toute l’équipe et ralentit sa jauge de tour.',timer:'Compte à rebours : après 8 de ses tours, il entre en rage et frappe de plus en plus fort.'},CMECH=['shield','reflect','roots','curse','shift','timer'];
 const FXN={reflect:['Mir','Miroir d’os'],stun:['Étd','Étourdi'],poison:['Psn','Poison'],defdown:['Déf↓','Armure brisée'],atkup:['Atq↑','Fureur'],spdup:['Vit↑','Hâte'],weak:['Atq↓','Affaibli'],regen:['Rég','Régénération'],shield:['Bcl','Bouclier'],taunt:['Prv','Provocation']};
 const BAD=['stun','poison','defdown','weak'];
-const sk=(n,d,o)=>Object.assign({n,d,cd:0,tg:'e',m:0,hits:1,fx:[]},o);
+const sk=(n,d,o)=>Object.defineProperties(Object.assign({cd:0,tg:'e',m:0,hits:1,fx:[]},o),{n:{get(){return tx(n)},enumerable:true},d:{get(){return tx(d)},enumerable:true}});
 const H={
 tibalt:{n:'Tibalt le Fossoyeur',aff:'fer',fac:'suaire',rar:'c',role:'Défense',look:{h:'heaume',w:'pelle',cl:'#2b2a30'},hp:1050,atk:80,def:95,spd:92,sk:[
  sk('Coup de pelle','Frappe un ennemi.',{m:1}),
@@ -319,6 +319,7 @@ mecano:["Purification","Retire un effet négatif d’un allié à chacun de ses 
 chaudron:["Coup de grâce","+30 % de dégâts contre les cibles sous 50 % de PV.",'execute'],
 bricolo:["Riposte","25 % de chances de contre-attaquer quand il est frappé.",'counter']
 });
+for(const k in PAS){const a=PAS[k],n=a[0],d=a[1];Object.defineProperty(a,0,{get(){return tx(n)},enumerable:true});Object.defineProperty(a,1,{get(){return tx(d)},enumerable:true})}
 for(const k in H){const r=H[k].role;Object.defineProperty(H[k],'role',{get(){return tx('role.'+r)},enumerable:true})}
 for(const k in RAR){const c=RAR[k];Object.defineProperty(c,'n',{get(){return tx('rar.'+k)},enumerable:true})}
 for(const k in FAC){FAC[k]=null;Object.defineProperty(FAC,k,{get(){return tx('fac.'+k)},enumerable:true,configurable:true})}
